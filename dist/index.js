@@ -4,7 +4,6 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { CallToolRequestSchema, ListToolsRequestSchema, } from "@modelcontextprotocol/sdk/types.js";
 import * as fs from "node:fs";
 import * as path from "node:path";
-import * as zlib from "node:zlib";
 const VERSION = "0.2.0";
 const HF_BASE_URL = process.env.QURAN_MD_BASE_URL ||
     "https://huggingface.co/datasets/bravesigma/quran-md-data/resolve/main";
@@ -38,29 +37,20 @@ async function getJsonl(name) {
         .filter((l) => l.trim())
         .map((l) => JSON.parse(l));
 }
-async function getGzJsonl(name) {
-    if (LOCAL_DATA_DIR) {
-        const p = path.join(LOCAL_DATA_DIR, "data", name);
-        if (fs.existsSync(p)) {
-            return zlib
-                .gunzipSync(fs.readFileSync(p))
-                .toString("utf-8")
-                .split("\n")
-                .filter((l) => l.trim())
-                .map((l) => JSON.parse(l));
+// words data is sharded into plain-text parts under the HF 10MiB git limit;
+// data/words_manifest.json lists the parts in order with sha256.
+async function getWords() {
+    const manifestText = await fetchDataFile("data/words_manifest.json");
+    const manifest = JSON.parse(manifestText);
+    const out = [];
+    for (const part of manifest.parts) {
+        const text = await fetchDataFile(`data/${part.file}`);
+        for (const line of text.split("\n")) {
+            if (line.trim())
+                out.push(JSON.parse(line));
         }
     }
-    const url = `${HF_BASE_URL}/data/${name}`;
-    const res = await fetch(url);
-    if (!res.ok)
-        throw new Error(`Failed to fetch ${url} (${res.status})`);
-    const buf = Buffer.from(await res.arrayBuffer());
-    return zlib
-        .gunzipSync(buf)
-        .toString("utf-8")
-        .split("\n")
-        .filter((l) => l.trim())
-        .map((l) => JSON.parse(l));
+    return out;
 }
 // Every tool response carries provenance and consensus_level (Phase 7 rule).
 const PROVENANCE = {
@@ -202,7 +192,7 @@ async function startMcpServer() {
                 const surah = Number(args?.surah);
                 const ayah = Number(args?.ayah);
                 const vk = `${surah}:${ayah}`;
-                const words = await getGzJsonl("words.jsonl.gz");
+                const words = await getWords();
                 const mine = words.filter((w) => w.ref.startsWith(`${vk}:`));
                 const allEdges = await getJsonl("xref_edges.jsonl");
                 const lexical = allEdges.filter((e) => e.from === vk && e.source === "lexical");
