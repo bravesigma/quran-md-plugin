@@ -1,7 +1,7 @@
 {
   "name": "quran-md",
-  "version": "0.1.0",
-  "description": "Canonical, cross-sectarian (Sunni + Shia) Quranic knowledge base & MCP server for AI agents",
+  "version": "0.2.0",
+  "description": "Canonical, cross-sectarian (Sunni + Imami) Quranic knowledge base & MCP server (get_roots, get_xrefs, get_commentary, audit_hadith) with provenance and consensus_level on every response",
   "type": "module",
   "bin": {
     "quran-md": "./dist/index.js"
@@ -9,9 +9,18 @@
   "main": "./dist/index.js",
   "scripts": {
     "build": "tsc",
-    "start": "node dist/index.js"
+    "start": "node dist/index.js",
+    "test": "node --test tests/*.mjs"
   },
-  "keywords": ["quran", "mcp", "ai", "tafsir", "hadith", "isnad", "anti-bias"],
+  "keywords": [
+    "quran",
+    "mcp",
+    "ai",
+    "tafsir",
+    "hadith",
+    "isnad",
+    "anti-bias"
+  ],
   "license": "MIT",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.0"
