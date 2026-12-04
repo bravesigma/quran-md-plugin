@@ -7,8 +7,9 @@ import {
 } from "@modelcontextprotocol/sdk/types.js";
 import * as fs from "node:fs";
 import * as path from "node:path";
+import { createHash } from "node:crypto";
 
-const VERSION = "0.2.0";
+const VERSION = "0.3.0";
 
 const HF_BASE_URL =
   process.env.QURAN_MD_BASE_URL ||
@@ -47,6 +48,67 @@ async function getJsonl(name: string): Promise<any[]> {
     .split("\n")
     .filter((l) => l.trim())
     .map((l) => JSON.parse(l));
+}
+
+// Live re-verification of a commentary unit's citation: the quote must be a
+// verbatim substring of the sha256-pinned substrate file, and the file's own
+// sha256 must still match the stamp recorded at ingest time. This is the same
+// contract verify.py (G1/G2) enforces on the data repo, exposed as a tool.
+export async function verifyVerseUnits(
+  ayahKey: string,
+  workFilter?: string
+): Promise<any> {
+  const units = await getJsonl("commentary_units.jsonl");
+  let mine = units.filter(
+    (u) => u.span?.start === ayahKey || u.span?.end === ayahKey
+  );
+  if (workFilter) {
+    mine = mine.filter((u) => u.work === workFilter);
+  }
+  const results = [];
+  for (const u of mine) {
+    const srcId: string = u.quote_location?.source_id || "";
+    const stampedSha: string = u.quote_location?.source_sha256 || "";
+    let shaMatch = false;
+    let quoteVerbatim = false;
+    let fileBytes = 0;
+    let error: string | undefined;
+    try {
+      const content = await fetchDataFile(srcId);
+      fileBytes = Buffer.byteLength(content, "utf-8");
+      shaMatch =
+        createHash("sha256").update(content, "utf-8").digest("hex") ===
+        stampedSha;
+      quoteVerbatim = content.includes(u.quote_ar);
+    } catch (e: any) {
+      error = e.message;
+    }
+    results.push({
+      unit_id: u.id,
+      work: u.work,
+      tradition: u.tradition,
+      span: u.span,
+      quote_chars: (u.quote_ar || "").length,
+      source_id: srcId,
+      source_bytes: fileBytes,
+      sha_match: shaMatch,
+      quote_verbatim: quoteVerbatim,
+      verdict: shaMatch && quoteVerbatim ? "PASS" : "FAIL",
+      error,
+    });
+  }
+  const nPass = results.filter((r) => r.verdict === "PASS").length;
+  return {
+    ayah: ayahKey,
+    work_filter: workFilter || null,
+    units_checked: results.length,
+    pass: nPass,
+    fail: results.length - nPass,
+    all_pass: results.length > 0 && nPass === results.length,
+    results,
+    contract:
+      "PASS = quote_ar is a verbatim substring of the cited substrate file AND the file sha256 matches the ingest-time stamp (same contract as verify.py G1/G2).",
+  };
 }
 
 // words data is sharded into plain-text parts under the HF 10MiB git limit;
@@ -159,6 +221,19 @@ async function startMcpServer() {
         },
       },
       {
+        name: "verify_quote",
+        description:
+          "Live anti-hallucination check: re-verifies every stored commentary unit for a verse — quote_ar must be a verbatim substring of its sha256-pinned substrate file, and the file sha256 must match the ingest-time stamp. Same contract as the dataset's verify.py G1/G2, exposed as a tool. Returns per-unit PASS/FAIL verdicts.",
+        inputSchema: {
+          type: "object",
+          properties: {
+            ayah: { type: "string", description: "Verse key, e.g. '36:5'" },
+            work: { type: "string", description: "Optional work filter, e.g. tafsir_tabari" },
+          },
+          required: ["ayah"],
+        },
+      },
+      {
         name: "list_coverage",
         description:
           "Honest coverage disclosure: which surahs/verses are ingested, per-source commentary-unit counts, and per-source verses WITHOUT a unit (honest gaps, never guessed). Call this before get_verse on verses you have not confirmed are covered.",
@@ -195,6 +270,17 @@ async function startMcpServer() {
         const data = await getVerseJson(surah, ayah);
         return {
           content: [{ type: "text", text: JSON.stringify(wrap(data), null, 2) }],
+        };
+      }
+
+      if (name === "verify_quote") {
+        const ayahKey = String(args?.ayah || "");
+        const workFilter = args?.work ? String(args.work) : undefined;
+        const rep = await verifyVerseUnits(ayahKey, workFilter);
+        return {
+          content: [
+            { type: "text", text: JSON.stringify(wrap(rep), null, 2) },
+          ],
         };
       }
 
@@ -439,6 +525,19 @@ async function main() {
     return;
   }
 
+  if (cmd === "verify") {
+    const ayahKey = args[1] || "";
+    if (!ayahKey.includes(":")) {
+      console.error("usage: quran-md verify <surah:ayah> [--work <id>]");
+      process.exit(2);
+    }
+    const wi = args.indexOf("--work");
+    const workFilter = wi >= 0 ? args[wi + 1] : undefined;
+    const rep = await verifyVerseUnits(ayahKey, workFilter);
+    console.log(JSON.stringify(rep, null, 2));
+    process.exit(rep.all_pass ? 0 : 1);
+  }
+
   if (cmd && cmd.includes(":")) {
     const [s, a] = cmd.split(":").map(Number);
     const data = await getVerseJson(s, a);
@@ -451,6 +550,7 @@ Usage:
   npx quran-md mcp           Start MCP server (for Claude, Cursor, Windsurf, etc.)
   npx quran-md init          Download root quran.md manifest into current folder
   npx quran-md sources       Print the license manifest (per-source state)
+  npx quran-md verify 36:5   Live-verify every stored citation for a verse (exit 1 on any FAIL)
   npx quran-md <surah:ayah>  Fetch canonical JSON for a verse (e.g. 6:74)`);
 }
 
