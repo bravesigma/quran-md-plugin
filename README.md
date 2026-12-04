@@ -30,6 +30,15 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.3.3 — Al-Mizan in the manifest
+
+The dataset moved `tafsir_al_mizan` from `exclude_until_resolved` to
+`use_with_notice` (2026-12-05): the Arabic original was ingested as a third Imami
+witness under a jurisdiction-limited public-domain analysis (US public domain via
+no-restoration; protected in Iran until 2031). The `sources` tool now reports the
+new state; the English translation (`tafsir_al_mizan_translation_en`) stays
+`exclude_entirely`. Test updated accordingly; 9/9 PASS.
+
 ## v0.3.0 — verify_quote: anti-hallucination as a tool
 
 `verify_quote` (MCP tool) / `verify <surah:ayah>` (CLI) re-verifies every stored

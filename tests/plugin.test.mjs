@@ -39,7 +39,11 @@ test("CLI sources tool prints license manifest with per-source states", () => {
   const data = JSON.parse(r.stdout);
   assert.ok(data.sources.length >= 20);
   const almizan = data.sources.find((s) => s.id === "tafsir_al_mizan");
-  assert.equal(almizan.state, "exclude_until_resolved");
+  // 2026-12-05: the Arabic original was ingested under a jurisdiction-limited
+  // PD analysis (US public domain via no-restoration; protected in Iran until
+  // 2031) and moved exclude_until_resolved -> use_with_notice; the English
+  // translation below stays exclude_entirely.
+  assert.equal(almizan.state, "use_with_notice");
   const almizanEn = data.sources.find((s) => s.id === "tafsir_al_mizan_translation_en");
   assert.equal(almizanEn.state, "exclude_entirely");
 });
