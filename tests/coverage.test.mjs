@@ -54,6 +54,16 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.deepEqual([...surahs].sort((a, b) => a - b),
       Object.keys(cov.surahs).sort((a, b) => a - b),
       "surah keys match coverage_summary (order-insensitive)");
+    assert.ok(surahs.includes("72"), "al-Jinn (72) present after the 2026-12-05 expansion");
+    const s72 = payload.surahs["72"];
+    assert.equal(s72.name_en, "Al-Jinn");
+    assert.equal(s72.ayahs.length, 28);
+    assert.equal(s72.units_per_work.tafsir_tabari, 27, "tabari 27 (upstream 404 on 72:2)");
+    assert.equal(s72.units_per_work.tafsir_ibn_kathir_ar, 28);
+    assert.equal(s72.units_per_work.tafsir_qurtubi, 28);
+    assert.equal(s72.units_per_work.tafsir_majma_albayan, 28, "majma 28 (vol 10 pp. 550-564)");
+    assert.equal(s72.units_per_work.tafsir_al_qummi, 22, "qummi 22 (6 honest gaps: 72:5 no pericope + 5 no-anchor)");
+    assert.ok(s72.verses_without_unit.tafsir_al_qummi.length === 6, "qummi honest gap 6");
     assert.ok(surahs.includes("71"), "an-Nuh (71) present after the 2026-12-05 expansion");
     const s71 = payload.surahs["71"];
     assert.equal(s71.name_en, "Nuh");
