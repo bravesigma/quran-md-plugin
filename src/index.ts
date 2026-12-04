@@ -159,6 +159,12 @@ async function startMcpServer() {
         },
       },
       {
+        name: "list_coverage",
+        description:
+          "Honest coverage disclosure: which surahs/verses are ingested, per-source commentary-unit counts, and per-source verses WITHOUT a unit (honest gaps, never guessed). Call this before get_verse on verses you have not confirmed are covered.",
+        inputSchema: { type: "object", properties: {} },
+      },
+      {
         name: "audit_hadith",
         description:
           "Isnad/Matn audit for hadith records linked to a verse: per-criteria-set checks (sunni_classical, imami_classical — never merged into one score), typed matn claims, ghayb rule applied, 'ard 'ala al-Quran as shared test. Unresolved is a valid result.",
@@ -189,6 +195,28 @@ async function startMcpServer() {
         const data = await getVerseJson(surah, ayah);
         return {
           content: [{ type: "text", text: JSON.stringify(wrap(data), null, 2) }],
+        };
+      }
+
+      if (name === "list_coverage") {
+        const text = await fetchDataFile("data/coverage_summary.json");
+        const cov = JSON.parse(text);
+        return {
+          content: [
+            {
+              type: "text",
+              text: JSON.stringify(
+                wrap({
+                  verse_count: cov.verse_count,
+                  generated_on: cov.generated_on,
+                  surahs: cov.surahs,
+                  note: "verses_without_unit = honest gaps (no unit in that source for those verses); known_upstream_gaps = source itself lacks the content upstream",
+                }),
+                null,
+                2
+              ),
+            },
+          ],
         };
       }
 
