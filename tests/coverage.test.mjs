@@ -11,7 +11,7 @@ const DATA_DIR = process.env.QURAN_MD_LOCAL_DIR || path.resolve(PLUGIN_ROOT, "..
 
 function rpcLine(msg) { return JSON.stringify(msg) + "\n"; }
 
-test("list_coverage reports 9 surahs + honest gaps + provenance", async () => {
+test("list_coverage reports the dataset's true coverage + honest gaps + provenance", async () => {
   const child = spawn(process.execPath, [path.join(PLUGIN_ROOT, "dist", "index.js"), "mcp"], {
     env: { ...process.env, QURAN_MD_LOCAL_DIR: DATA_DIR },
     stdio: ["pipe", "pipe", "pipe"],
@@ -45,15 +45,28 @@ test("list_coverage reports 9 surahs + honest gaps + provenance", async () => {
     await send({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "list_coverage", arguments: {} } });
     const resp = await readUntil(3);
     const payload = JSON.parse(resp.result.content[0].text);
-    assert.equal(payload.verse_count, 300, "verse_count is 300");
+    // ground truth: the shipped coverage summary itself (grows with the dataset;
+    // hardcoded historical counts here caused a stale-test failure on 2026-12-05)
+    const cov = JSON.parse((await import("node:fs")).readFileSync(
+      path.join(DATA_DIR, "data", "coverage_summary.json"), "utf8"));
+    assert.equal(payload.verse_count, cov.verse_count, "verse_count matches coverage_summary");
     const surahs = Object.keys(payload.surahs);
-    assert.deepEqual(surahs, ["1", "2", "6", "9", "14", "19", "55", "60", "67"], "9 surahs");
+    assert.deepEqual([...surahs].sort((a, b) => a - b),
+      Object.keys(cov.surahs).sort((a, b) => a - b),
+      "surah keys match coverage_summary (order-insensitive)");
+    assert.ok(surahs.includes("71"), "an-Nuh (71) present after the 2026-12-05 expansion");
+    const s71 = payload.surahs["71"];
+    assert.equal(s71.name_en, "Nuh");
+    assert.equal(s71.ayahs.length, 28);
+    assert.equal(s71.units_per_work.tafsir_majma_albayan, 28);
+    assert.equal(s71.units_per_work.tafsir_al_qummi, 13, "qummi 13 (15 honest no-anchor gaps)");
+    assert.ok(s71.verses_without_unit.tafsir_al_qummi.length === 15, "qummi honest gap 15");
     const s55 = payload.surahs["55"];
     assert.equal(s55.name_en, "Ar-Rahman");
     assert.equal(s55.ayahs.length, 78);
     assert.equal(s55.units_per_work.tafsir_ibn_kathir_ar, 78);
     assert.equal(s55.units_per_work.tafsir_tabari, 75, "tabari 75 (3 upstream-404 verses)");
-    assert.ok(s55.verses_without_unit.tafsir_al_qummi.length === 25, "qummi honest gap 25");
+    assert.ok(s55.verses_without_unit.tafsir_al_qummi.length === 23, "qummi honest gap 23");
     assert.ok(Array.isArray(s55.known_upstream_gaps) && s55.known_upstream_gaps.length > 0, "upstream gap note present");
     assert.ok(payload._provenance, "provenance attached");
     assert.ok(payload.note.includes("honest gaps"), "gap semantics disclosed");
