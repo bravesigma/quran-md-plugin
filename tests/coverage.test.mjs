@@ -91,6 +91,18 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal(s1.units_per_work.tafsir_majma_albayan, 7);
     assert.equal(s1.units_per_work.tafsir_al_qummi, 5, "qummi 5 (honest gaps 1:2 + 1:5)");
     assert.deepEqual([...s1.verses_without_unit.tafsir_al_qummi].sort((a, b) => a - b), [2, 5], "qummi honest gap [2,5]");
+    // Al-Mizan on Al-Mumtahanah (2026-12-05): 13/13 bracketed-anchored, vol 19 pp. 225-246
+    assert.ok(surahs.includes("60"), "Al-Mumtahanah (60) present");
+    const s60 = payload.surahs["60"];
+    assert.equal(s60.name_en, "Al-Mumtahanah");
+    assert.equal(s60.ayahs.length, 13);
+    assert.equal(s60.units_per_work.tafsir_al_mizan, 13, "al-mizan 13 (vol 19 pp. 225-246, all bracketed-anchored)");
+    assert.equal(s60.units_per_work.tafsir_tabari, 13);
+    assert.equal(s60.units_per_work.tafsir_ibn_kathir_ar, 13);
+    assert.equal(s60.units_per_work.tafsir_qurtubi, 13);
+    assert.equal(s60.units_per_work.tafsir_majma_albayan, 13);
+    assert.equal(s60.units_per_work.tafsir_al_qummi, 9, "qummi 9 (honest gaps 60:2/5/6/9)");
+    assert.deepEqual([...s60.verses_without_unit.tafsir_al_qummi].sort((a, b) => a - b), [2, 5, 6, 9], "qummi honest gap [2,5,6,9]");
     assert.ok(payload._provenance, "provenance attached");
     assert.ok(payload.note.includes("honest gaps"), "gap semantics disclosed");
   } finally { child.kill(); }
