@@ -78,6 +78,19 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal(s55.units_per_work.tafsir_tabari, 75, "tabari 75 (3 upstream-404 verses)");
     assert.ok(s55.verses_without_unit.tafsir_al_qummi.length === 23, "qummi honest gap 23");
     assert.ok(Array.isArray(s55.known_upstream_gaps) && s55.known_upstream_gaps.length > 0, "upstream gap note present");
+    // Al-Mizan on Al-Fatihah (2026-12-05): the Ismailian print titles the section
+    // 'سورة الحمد'; all six works now carry units for surah 1, Qummi honest gap 1:2/1:5
+    assert.ok(surahs.includes("1"), "Al-Fatihah (1) present");
+    const s1 = payload.surahs["1"];
+    assert.equal(s1.name_en, "Al-Fatihah");
+    assert.equal(s1.ayahs.length, 7);
+    assert.equal(s1.units_per_work.tafsir_al_mizan, 7, "al-mizan 7 (surah الحمد vol 1 pp.15-42, 3/7 bracketed anchors + 4 merged flags)");
+    assert.equal(s1.units_per_work.tafsir_tabari, 7);
+    assert.equal(s1.units_per_work.tafsir_ibn_kathir_ar, 7);
+    assert.equal(s1.units_per_work.tafsir_qurtubi, 7);
+    assert.equal(s1.units_per_work.tafsir_majma_albayan, 7);
+    assert.equal(s1.units_per_work.tafsir_al_qummi, 5, "qummi 5 (honest gaps 1:2 + 1:5)");
+    assert.deepEqual([...s1.verses_without_unit.tafsir_al_qummi].sort((a, b) => a - b), [2, 5], "qummi honest gap [2,5]");
     assert.ok(payload._provenance, "provenance attached");
     assert.ok(payload.note.includes("honest gaps"), "gap semantics disclosed");
   } finally { child.kill(); }

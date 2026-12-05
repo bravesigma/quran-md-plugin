@@ -30,6 +30,15 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.3.4 — Al-Mizan reaches Al-Fatihah
+
+The dataset extended the Al-Mizan ingestion to surah 1 (2026-12-05): 7 more units,
+so Al-Fatihah is now the first surah where **all six works** carry units (Tabari,
+Ibn Kathir, Qurtubi, Majma', Qummi 5/7 with the documented 1:2/1:5 honest gaps, and
+Al-Mizan 7/7 — the Ismailian print titles the section "سورة الحمد", vol 1 pp.
+15–42, 3/7 bracketed-anchored + 4 merged-segment flags). `list_coverage` coverage
+asserts extended accordingly; 9/9 tests PASS.
+
 ## v0.3.3 — Al-Mizan in the manifest
 
 The dataset moved `tafsir_al_mizan` from `exclude_until_resolved` to
