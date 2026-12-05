@@ -62,21 +62,21 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal(s72.units_per_work.tafsir_ibn_kathir_ar, 28);
     assert.equal(s72.units_per_work.tafsir_qurtubi, 28);
     assert.equal(s72.units_per_work.tafsir_majma_albayan, 28, "majma 28 (vol 10 pp. 550-564)");
-    assert.equal(s72.units_per_work.tafsir_al_qummi, 22, "qummi 22 (6 honest gaps: 72:5 no pericope + 5 no-anchor)");
-    assert.ok(s72.verses_without_unit.tafsir_al_qummi.length === 6, "qummi honest gap 6");
+    assert.equal(s72.units_per_work.tafsir_al_qummi, 27, "qummi 27 after phase4c recovery (5 merged pericope-bounded units, honest merged flags); 72:5 no TOC pericope = the only gap");
+    assert.ok(s72.verses_without_unit.tafsir_al_qummi.length === 1, "qummi honest gap 1 (72:5 no pericope)");
     assert.ok(surahs.includes("71"), "an-Nuh (71) present after the 2026-12-05 expansion");
     const s71 = payload.surahs["71"];
     assert.equal(s71.name_en, "Nuh");
     assert.equal(s71.ayahs.length, 28);
     assert.equal(s71.units_per_work.tafsir_majma_albayan, 28);
-    assert.equal(s71.units_per_work.tafsir_al_qummi, 13, "qummi 13 (15 honest no-anchor gaps)");
-    assert.ok(s71.verses_without_unit.tafsir_al_qummi.length === 15, "qummi honest gap 15");
+    assert.equal(s71.units_per_work.tafsir_al_qummi, 27, "qummi 27 after phase4c recovery (14 merged pericope-bounded units); 71:16 no TOC pericope = the only gap");
+    assert.ok(s71.verses_without_unit.tafsir_al_qummi.length === 1, "qummi honest gap 1 (71:16 no pericope)");
     const s55 = payload.surahs["55"];
     assert.equal(s55.name_en, "Ar-Rahman");
     assert.equal(s55.ayahs.length, 78);
     assert.equal(s55.units_per_work.tafsir_ibn_kathir_ar, 78);
     assert.equal(s55.units_per_work.tafsir_tabari, 75, "tabari 75 (3 upstream-404 verses)");
-    assert.ok(s55.verses_without_unit.tafsir_al_qummi.length === 23, "qummi honest gap 23");
+    assert.ok(s55.verses_without_unit.tafsir_al_qummi.length === 2, "qummi honest gap 2 after phase4c recovery (55:14/15 no TOC pericope)");
     assert.ok(Array.isArray(s55.known_upstream_gaps) && s55.known_upstream_gaps.length > 0, "upstream gap note present");
     // Al-Mizan on Al-Fatihah (2026-12-05): the Ismailian print titles the section
     // 'سورة الحمد'; all six works now carry units for surah 1, Qummi honest gap 1:2/1:5
@@ -89,8 +89,15 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal(s1.units_per_work.tafsir_ibn_kathir_ar, 7);
     assert.equal(s1.units_per_work.tafsir_qurtubi, 7);
     assert.equal(s1.units_per_work.tafsir_majma_albayan, 7);
-    assert.equal(s1.units_per_work.tafsir_al_qummi, 5, "qummi 5 (honest gaps 1:2 + 1:5)");
+    assert.equal(s1.units_per_work.tafsir_al_qummi, 5, "qummi 5 (honest gaps 1:2 + 1:5 — no TOC pericope, recovery does not apply)");
     assert.deepEqual([...s1.verses_without_unit.tafsir_al_qummi].sort((a, b) => a - b), [2, 5], "qummi honest gap [2,5]");
+    // 7th work, Tafsir Kenz al-Daqa'iq (phase4d): riwayat-class Imami witness,
+    // FULL coverage on surahs 1-2's ingested verses
+    assert.equal(s1.units_per_work.tafsir_kenz_al_daqaiq, 7, "kenz 7/7 on Fatihah (page-grain windows, eshia book 12022 vol 1 pp. 23-70)");
+    assert.ok(surahs.includes("2"), "Al-Baqarah (2) present");
+    const s2 = payload.surahs["2"];
+    assert.equal(s2.units_per_work.tafsir_kenz_al_daqaiq, 55, "kenz 55/55 on the Baqarah ingested set (eshia book 12022 vol 1 pp. 71-701)");
+    assert.equal((s2.verses_without_unit.tafsir_kenz_al_daqaiq || []).length, 0, "kenz zero honest gaps on surah 2 (key omitted when gapless)");
     // Al-Mizan on Al-Mumtahanah (2026-12-05): 13/13 bracketed-anchored, vol 19 pp. 225-246
     assert.ok(surahs.includes("60"), "Al-Mumtahanah (60) present");
     const s60 = payload.surahs["60"];
@@ -103,6 +110,7 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal(s60.units_per_work.tafsir_majma_albayan, 13);
     assert.equal(s60.units_per_work.tafsir_al_qummi, 9, "qummi 9 (honest gaps 60:2/5/6/9)");
     assert.deepEqual([...s60.verses_without_unit.tafsir_al_qummi].sort((a, b) => a - b), [2, 5, 6, 9], "qummi honest gap [2,5,6,9]");
+    assert.ok(payload.surahs["1"].units_per_work.tafsir_kenz_al_daqaiq >= 7 || payload.surahs["2"].units_per_work.tafsir_kenz_al_daqaiq >= 55, "kenz units visible via list_coverage");
     assert.ok(payload._provenance, "provenance attached");
     assert.ok(payload.note.includes("honest gaps"), "gap semantics disclosed");
   } finally { child.kill(); }
