@@ -91,6 +91,10 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal(s1.units_per_work.tafsir_majma_albayan, 7);
     assert.equal(s1.units_per_work.tafsir_al_qummi, 5, "qummi 5 (honest gaps 1:2 + 1:5 — no TOC pericope, recovery does not apply)");
     assert.deepEqual([...s1.verses_without_unit.tafsir_al_qummi].sort((a, b) => a - b), [2, 5], "qummi honest gap [2,5]");
+    // 8th work, Tafsir al-Ayyashi (phase4e): earliest riwayat-class Imami witness,
+    // 7/7 on Fatihah; the Rasuli print covers surahs 1-18 only (incomplete edition,
+    // honest work gaps on 19/36/55/60/67/71/72)
+    assert.equal(s1.units_per_work.tafsir_al_ayyashi, 7, "ayyashi 7/7 on Fatihah (eshia book 12013 vol 1 pp. 19-24, head-verified)");
     // 7th work, Tafsir Kenz al-Daqa'iq (phase4d): riwayat-class Imami witness,
     // FULL coverage on surahs 1-2's ingested verses
     assert.equal(s1.units_per_work.tafsir_kenz_al_daqaiq, 7, "kenz 7/7 on Fatihah (page-grain windows, eshia book 12022 vol 1 pp. 23-70)");
@@ -110,6 +114,7 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal(s60.units_per_work.tafsir_majma_albayan, 13);
     assert.equal(s60.units_per_work.tafsir_al_qummi, 9, "qummi 9 (honest gaps 60:2/5/6/9)");
     assert.deepEqual([...s60.verses_without_unit.tafsir_al_qummi].sort((a, b) => a - b), [2, 5, 6, 9], "qummi honest gap [2,5,6,9]");
+    assert.equal((s60.verses_without_unit.tafsir_al_ayyashi || []).length, 13, "ayyashi work-scope gap: all 13 surah-60 verses (print ends at surah 18, editor statement vol2 p354)");
     assert.ok(payload.surahs["1"].units_per_work.tafsir_kenz_al_daqaiq >= 7 || payload.surahs["2"].units_per_work.tafsir_kenz_al_daqaiq >= 55, "kenz units visible via list_coverage");
     assert.ok(payload._provenance, "provenance attached");
     assert.ok(payload.note.includes("honest gaps"), "gap semantics disclosed");
