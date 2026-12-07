@@ -30,6 +30,22 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.3.6 — Al-Mizan reaches Maryam (98/98)
+
+Dataset-driven update (2026-12-08, session 12): Al-Mizan filled Maryam — surah 19
+ingested from eshia book 12016 vol 14 pp.5–117 (head «سورة مريم مكية وهي ثمان
+وتسعون آية» verified at the top of p.5; the Taha head at p.118 pins the end;
+span located by content walk after the stride locator returned a documented
+cross-quote false positive at vol 13 p.190). `list_coverage` now reports
+**al-mizan 98/98 for surah 19 — the largest single-surah Al-Mizan fill to date**
+(92 bracketed-anchored + 6 honest merged flags; al_mizan is gapless on this
+surah so verses_without_unit omits the key). Surah-19 asserts added: qummi 89
+with the honest gap [32,33,35-38,58,63,64] asserted as deepEqual, ayyashi 0
+(all 98 = work-scope gap, print ends at surah 18). New extraction lesson recorded
+in the dataset SPANS[19]: the degenerate NEXT_OPENER cut for 20:1 (single word
+'طه') fired on a Dahr 76:22 cross-quote «شراباً طهوراً» — removed in favor of
+structural span-end enforcement (Fatihah precedent). 9/9 tests PASS.
+
 ## v0.3.5 — Al-Mizan reaches al-An'am
 
 Dataset-driven update (2026-12-07, session 10): Al-Mizan filled its al-An'am gap —

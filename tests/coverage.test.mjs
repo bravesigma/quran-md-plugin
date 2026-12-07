@@ -130,6 +130,24 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal(s60.units_per_work.tafsir_al_qummi, 9, "qummi 9 (honest gaps 60:2/5/6/9)");
     assert.deepEqual([...s60.verses_without_unit.tafsir_al_qummi].sort((a, b) => a - b), [2, 5, 6, 9], "qummi honest gap [2,5,6,9]");
     assert.equal((s60.verses_without_unit.tafsir_al_ayyashi || []).length, 13, "ayyashi work-scope gap: all 13 surah-60 verses (print ends at surah 18, editor statement vol2 p354)");
+    // Al-Mizan on Maryam (2026-12-08): 98/98 units — the largest Al-Mizan surah
+    // to date, via eshia 12016 vol 14 pp. 5-117 (head "( سورة مريم مكية وهي
+    // ثمان وتسعون آية )" verified at the top of p.5; Taha head p.118 pins the
+    // end). 92/98 bracketed-anchored + 6 honest merged flags (19:1 opener
+    // group block + 19:27/48/92/94/95 unquoted-in-span). Degenerate-opener
+    // lesson recorded: no NEXT_OPENER cut for 20:1 ('طه' — any quote
+    // containing a ط→ه sequence fires it; span-end enforcement instead).
+    // al_mizan is gapless for surah 19, so verses_without_unit carries no
+    // tafsir_al_mizan key (omitted when gapless — documented tolerance).
+    assert.ok(surahs.includes("19"), "Maryam (19) present after the 2026-12-08 Al-Mizan fill");
+    const s19 = payload.surahs["19"];
+    assert.equal(s19.name_en, "Maryam");
+    assert.equal(s19.ayahs.length, 98);
+    assert.equal(s19.units_per_work.tafsir_al_mizan, 98, "al-mizan 98/98 (vol 14 pp. 5-117, 92 bracketed-anchored + 6 honest merged flags)");
+    assert.equal(s19.verses_without_unit.tafsir_al_mizan, undefined, "al-mizan gapless on surah 19 (key omitted)");
+    assert.equal(s19.units_per_work.tafsir_al_qummi, 89, "qummi 89 (honest gaps 19:32/33/35-38/58/63/64)");
+    assert.deepEqual([...s19.verses_without_unit.tafsir_al_qummi].sort((a, b) => a - b), [32, 33, 35, 36, 37, 38, 58, 63, 64], "qummi honest gap [32,33,35-38,58,63,64]");
+    assert.equal((s19.verses_without_unit.tafsir_al_ayyashi || []).length, 98, "ayyashi work-scope gap: all 98 surah-19 verses (print ends at surah 18, editor statement vol2 p354)");
     assert.ok(payload.surahs["1"].units_per_work.tafsir_kenz_al_daqaiq >= 7 || payload.surahs["2"].units_per_work.tafsir_kenz_al_daqaiq >= 55, "kenz units visible via list_coverage");
     assert.ok(payload._provenance, "provenance attached");
     assert.ok(payload.note.includes("honest gaps"), "gap semantics disclosed");
