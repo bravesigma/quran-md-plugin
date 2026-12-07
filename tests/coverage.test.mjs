@@ -130,24 +130,42 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal(s60.units_per_work.tafsir_al_qummi, 9, "qummi 9 (honest gaps 60:2/5/6/9)");
     assert.deepEqual([...s60.verses_without_unit.tafsir_al_qummi].sort((a, b) => a - b), [2, 5, 6, 9], "qummi honest gap [2,5,6,9]");
     assert.equal((s60.verses_without_unit.tafsir_al_ayyashi || []).length, 13, "ayyashi work-scope gap: all 13 surah-60 verses (print ends at surah 18, editor statement vol2 p354)");
-    // Al-Mizan on Maryam (2026-12-08): 98/98 units — the largest Al-Mizan surah
+    // Al-Mizan on Maryam (2026-12-08): 97/98 units — the largest Al-Mizan surah
     // to date, via eshia 12016 vol 14 pp. 5-117 (head "( سورة مريم مكية وهي
     // ثمان وتسعون آية )" verified at the top of p.5; Taha head p.118 pins the
-    // end). 92/98 bracketed-anchored + 6 honest merged flags (19:1 opener
-    // group block + 19:27/48/92/94/95 unquoted-in-span). Degenerate-opener
-    // lesson recorded: no NEXT_OPENER cut for 20:1 ('طه' — any quote
-    // containing a ط→ه sequence fires it; span-end enforcement instead).
-    // al_mizan is gapless for surah 19, so verses_without_unit carries no
-    // tafsir_al_mizan key (omitted when gapless — documented tolerance).
+    // end). 92/98 bracketed-anchored + 5 honest merged flags; 19:48 became an
+    // honest gap when the merged extraction gained the containment contract
+    // (2026-12-08: every produced unit now provably contains its own ayah —
+    // segments that cannot are SKIPPED as honest gaps, never shipped).
+    // Degenerate-opener lesson recorded: no NEXT_OPENER cut for 20:1 ('طه' —
+    // any quote containing a ط→ه sequence fires it; span-end enforcement
+    // instead). qummi 89 with the honest gap [32,33,35-38,58,63,64] asserted
+    // as deepEqual; ayyashi 0 (all 98 = work-scope gap, print ends at surah
+    // 18).
     assert.ok(surahs.includes("19"), "Maryam (19) present after the 2026-12-08 Al-Mizan fill");
     const s19 = payload.surahs["19"];
     assert.equal(s19.name_en, "Maryam");
     assert.equal(s19.ayahs.length, 98);
-    assert.equal(s19.units_per_work.tafsir_al_mizan, 98, "al-mizan 98/98 (vol 14 pp. 5-117, 92 bracketed-anchored + 6 honest merged flags)");
-    assert.equal(s19.verses_without_unit.tafsir_al_mizan, undefined, "al-mizan gapless on surah 19 (key omitted)");
+    assert.equal(s19.units_per_work.tafsir_al_mizan, 97, "al-mizan 97/98 (vol 14 pp. 5-117, 92 bracketed-anchored + 5 merged-with-ayah; 19:48 honest gap under the containment contract)");
+    assert.deepEqual([...s19.verses_without_unit.tafsir_al_mizan].sort((a, b) => a - b), [48], "al-mizan honest gap [48] (ay printed split by apparatus in-span)");
     assert.equal(s19.units_per_work.tafsir_al_qummi, 89, "qummi 89 (honest gaps 19:32/33/35-38/58/63/64)");
     assert.deepEqual([...s19.verses_without_unit.tafsir_al_qummi].sort((a, b) => a - b), [32, 33, 35, 36, 37, 38, 58, 63, 64], "qummi honest gap [32,33,35-38,58,63,64]");
     assert.equal((s19.verses_without_unit.tafsir_al_ayyashi || []).length, 98, "ayyashi work-scope gap: all 98 surah-19 verses (print ends at surah 18, editor statement vol2 p354)");
+    // Al-Mizan on Baqarah (2026-12-08): 41/55 of the ingested 2:1-141 target
+    // set, via eshia 12016 vol 1 pp. 43-314 (head verified at the top of p.43,
+    // 2026-12-05; 2:142 "سيقول السفهاء" first needle hit at p.315 pins the
+    // end). 20 bracketed-anchored + 21 merged-with-ayah; 14 honest gaps
+    // (2:5/13/14/16/20/27/33/125/126/127/129/133/135/140 — ayat the print
+    // splits with inline apparatus or discusses without a printable run).
+    // This fill drove the 2026-12-08 extraction hardening: locus-based merged
+    // bracketing + the containment contract (every produced unit provably
+    // contains its own ayah; anything else is an honest skipped gap).
+    assert.ok(surahs.includes("2"), "Baqarah (2) present after the 2026-12-08 Al-Mizan fill");
+    const s2am = payload.surahs["2"];
+    assert.equal(s2am.name_en, "Al-Baqarah");
+    assert.equal(s2am.ayahs.length, 55);
+    assert.equal(s2am.units_per_work.tafsir_al_mizan, 41, "al-mizan 41/55 (vol 1 pp. 43-314, 20 bracketed-anchored + 21 merged-with-ayah)");
+    assert.deepEqual([...s2am.verses_without_unit.tafsir_al_mizan].sort((a, b) => a - b), [5, 13, 14, 16, 20, 27, 33, 125, 126, 127, 129, 133, 135, 140], "al-mizan honest gaps under the containment contract");
     assert.ok(payload.surahs["1"].units_per_work.tafsir_kenz_al_daqaiq >= 7 || payload.surahs["2"].units_per_work.tafsir_kenz_al_daqaiq >= 55, "kenz units visible via list_coverage");
     assert.ok(payload._provenance, "provenance attached");
     assert.ok(payload.note.includes("honest gaps"), "gap semantics disclosed");

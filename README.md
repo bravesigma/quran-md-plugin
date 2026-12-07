@@ -30,6 +30,20 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.3.7 — Al-Mizan reaches al-Baqarah + the containment contract
+
+Dataset-driven update (2026-12-08, session 13): Al-Mizan filled its Baqarah
+range — 41/55 of the ingested 2:1-141 target set from eshia book 12016 vol 1
+pp.43-314 (head verified at the top of p.43; 2:142 "سيقول السفهاء" first
+needle hit at p.315 pins the end; volume map corrected: vols 1-2 carry all of
+Baqarah). The fill drove an extraction hardening: locus-based merged
+bracketing + the **containment contract** — every produced unit now provably
+contains its own ayah verbatim; segments that cannot are SKIPPED as honest
+gaps (never shipped with a wrong window). Under the contract surah-19 went
+97/98 (19:48 honest gap) and surah-2 reports 41/55 with 14 honest gaps.
+`list_coverage` asserts: s2 al-mizan 41 with the 14-ref gap deepEqual; s19
+al-mizan 97 with gap [48]. 9/9 tests PASS.
+
 ## v0.3.6 — Al-Mizan reaches Maryam (98/98)
 
 Dataset-driven update (2026-12-08, session 12): Al-Mizan filled Maryam — surah 19
