@@ -54,6 +54,21 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.deepEqual([...surahs].sort((a, b) => a - b),
       Object.keys(cov.surahs).sort((a, b) => a - b),
       "surah keys match coverage_summary (order-insensitive)");
+    // Al-Mizan on al-An'am (2026-12-07, session 10): surah-6 range 74-90 filled
+    // via eshia 12016 vol 7 pp.165-267 — span located by a 6:74->6:91 anchor
+    // bracket walk; vol 6 of the same book proven = Baqarah 2:120-242 by
+    // deterministic host-text identification (the earlier locator's vol-6 return
+    // was a cross-reference bisect boundary, not a head). Cleanest full-range
+    // extraction after al-Mulk: all 17 target verses bracketed-anchored, zero
+    // merged flags.
+    assert.ok(surahs.includes("6"), "al-An'am (6) present after the 2026-12-07 Al-Mizan fill");
+    const s6 = payload.surahs["6"];
+    assert.equal(s6.name_en, "Al-An'am");
+    assert.equal(s6.ayahs.length, 17);
+    assert.equal(s6.units_per_work.tafsir_al_mizan, 17, "al-mizan 17 (vol 7 pp.165-267, all bracketed-anchored, zero merged flags)");
+    assert.equal(s6.units_per_work.tafsir_al_ayyashi, 11, "ayyashi 11 (anchor-match ceiling on 6 verses)");
+    assert.deepEqual([...s6.verses_without_unit.tafsir_al_ayyashi].sort((a, b) => a - b), [80, 81, 83, 86, 87, 88], "ayyashi honest gap [80,81,83,86,87,88]");
+    assert.equal(s6.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz 0 (hosted 1407 print covers surahs 1-4 only — honest work gap)");
     assert.ok(surahs.includes("72"), "al-Jinn (72) present after the 2026-12-05 expansion");
     const s72 = payload.surahs["72"];
     assert.equal(s72.name_en, "Al-Jinn");

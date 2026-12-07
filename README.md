@@ -30,6 +30,19 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.3.5 — Al-Mizan reaches al-An'am
+
+Dataset-driven update (2026-12-07, session 10): Al-Mizan filled its al-An'am gap —
+surah 6 range 74–90 ingested from eshia book 12016 vol 7 pp.165–267 (span located
+by a 6:74→6:91 anchor bracket walk; vol 6 of the same book was proven to be
+Baqarah 2:120–242 by deterministic host-text identification — the earlier
+locator's vol-6 return was a cross-reference bisect boundary, not a surah head).
+`list_coverage` now reports **al-mizan 17/17 for surah 6** — all 17 target verses
+bracketed-anchored, zero merged flags (cleanest full-range extraction after
+al-Mulk). Surah-6 asserts added: ayyashi 11 with the honest anchor-ceiling gap
+[80,81,83,86,87,88] asserted as deepEqual, and kenz 0 with the honest work-scope
+comment (the hosted 1407 print covers surahs 1–4 only). 9/9 tests PASS.
+
 ## v0.3.4 — Al-Mizan reaches Al-Fatihah
 
 The dataset extended the Al-Mizan ingestion to surah 1 (2026-12-05): 7 more units,
