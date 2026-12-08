@@ -30,6 +30,15 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.6.0 — Full Sunni-side fill: surahs 3+4 now carry BOTH traditions (session 17)
+
+Surahs 3 and 4 had ZERO Sunni units (both onboardings were Kenz-only). Filled:
+1,128 new PD Arabic units via api.quran.com (Tabari 200+176, Ibn Kathir
+200+176, Qurtubi 200+176); the four known Tabari 404s (55:36/51/53, 72:2)
+remain the only honest Sunni gaps dataset-wide. Sunni 1,313 -> 2,441; total
+KB 3,058 -> 4,186. s3/s4 asserts extended to the Sunni works + a
+both-traditions check on An-Nisa. 9/9 tests PASS.
+
 ## v0.5.0 — Kenz reaches An-Nisa: queue item 4 CLOSED (session 17)
 
 Surah 4 (An-Nisa) onboarded end-to-end — 176 verses scaffolded (api.quran.com

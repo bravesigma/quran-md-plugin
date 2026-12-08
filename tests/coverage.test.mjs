@@ -198,6 +198,10 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal(s3.ayahs.length, 200);
     assert.equal(s3.units_per_work.tafsir_kenz_al_daqaiq, 200, "kenz 200/200 on al-Imran (vol2 pp. 8-334, all anchored, zero honest gaps)");
     assert.ok(!(s3.verses_without_unit || {}).tafsir_kenz_al_daqaiq, "kenz zero per-verse gaps on Ali 'Imran");
+    // session-17 Sunni-side fill: the full PD Arabic Sunni side now covers ALL 14 surahs.
+    assert.equal(s3.units_per_work.tafsir_tabari, 200, "tabari 200/200 on al-Imran (session-17 Sunni fill)");
+    assert.equal(s3.units_per_work.tafsir_ibn_kathir_ar, 200, "ibn kathir 200/200 on al-Imran (session-17 Sunni fill)");
+    assert.equal(s3.units_per_work.tafsir_qurtubi, 200, "qurtubi 200/200 on al-Imran (session-17 Sunni fill)");
     assert.ok(payload._provenance, "provenance attached");
     assert.ok(payload.note.includes("honest gaps"), "gap semantics disclosed");
     // Kenz al-Daqa'iq reaches An-Nisa (2026-12-08, session 17 — queue item 4 surah 2 of 3+4):
@@ -214,5 +218,10 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal(s4.ayahs.length, 176);
     assert.equal(s4.units_per_work.tafsir_kenz_al_daqaiq, 176, "kenz 176/176 on an-Nisa (vol2 pp. 335-703, all anchored, zero honest gaps)");
     assert.ok(!(s4.verses_without_unit || {}).tafsir_kenz_al_daqaiq, "kenz zero per-verse gaps on An-Nisa");
+    assert.equal(s4.units_per_work.tafsir_tabari, 176, "tabari 176/176 on an-Nisa (session-17 Sunni fill)");
+    assert.equal(s4.units_per_work.tafsir_ibn_kathir_ar, 176, "ibn kathir 176/176 on an-Nisa (session-17 Sunni fill)");
+    assert.equal(s4.units_per_work.tafsir_qurtubi, 176, "qurtubi 176/176 on an-Nisa (session-17 Sunni fill)");
+    const sunni4 = s4.units_per_work.tafsir_tabari + s4.units_per_work.tafsir_ibn_kathir_ar + s4.units_per_work.tafsir_qurtubi;
+    assert.ok(sunni4 > 0 && s4.units_per_work.tafsir_kenz_al_daqaiq > 0, "An-Nisa carries BOTH traditions side by side");
   } finally { child.kill(); }
 });
