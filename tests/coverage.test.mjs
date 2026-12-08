@@ -166,6 +166,18 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal(s2am.ayahs.length, 55);
     assert.equal(s2am.units_per_work.tafsir_al_mizan, 41, "al-mizan 41/55 (vol 1 pp. 43-314, 20 bracketed-anchored + 21 merged-with-ayah)");
     assert.deepEqual([...s2am.verses_without_unit.tafsir_al_mizan].sort((a, b) => a - b), [5, 13, 14, 16, 20, 27, 33, 125, 126, 127, 129, 133, 135, 140], "al-mizan honest gaps under the containment contract");
+    // Majma' al-Bayan on Ya-Sin (2026-12-08, session 15 — queue item 2): the
+    // 2026-12-04 stub audit (vols 2/3/7/8 serving 91-byte stubs) is superseded
+    // — the vol-8 TAIL serves content again (p500 = Luqman, p680 = 36:83,
+    // p740 = Sad); the volume TOC at out-of-range p860 pins BOTH span ends
+    // (يس 646 / الصافات 681). 83/83 units: 57 bracketed-anchored + 26
+    // merged-with-neighbor honest flags.
+    assert.ok(surahs.includes("36"), "Ya-Sin (36) present");
+    const s36 = payload.surahs["36"];
+    assert.equal(s36.name_en, "Ya-Sin");
+    assert.equal(s36.ayahs.length, 83);
+    assert.equal(s36.units_per_work.tafsir_majma_albayan, 83, "majma 83/83 (vol 8 pp. 646-680 TOC-pinned: يس 646 / الصافات 681; 57 anchored + 26 honest merged flags)");
+    assert.ok(!(s36.verses_without_unit || {}).tafsir_majma_albayan, "majma zero per-verse gaps on Ya-Sin");
     assert.ok(payload.surahs["1"].units_per_work.tafsir_kenz_al_daqaiq >= 7 || payload.surahs["2"].units_per_work.tafsir_kenz_al_daqaiq >= 55, "kenz units visible via list_coverage");
     assert.ok(payload._provenance, "provenance attached");
     assert.ok(payload.note.includes("honest gaps"), "gap semantics disclosed");

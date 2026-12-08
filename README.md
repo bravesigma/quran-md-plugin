@@ -30,6 +30,14 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.3.8 — Majma' al-Bayan reaches Ya-Sin (queue item 2)
+
+Dataset surah-036-majma session-15: 83/83 Ya-Sin Majma' units via eshia 86854
+vol 8 pp. 646-680 (TOC-pinned both ends: يس 646 / الصافات 681; the 2026-12-04
+stub audit superseded — the vol-8 tail serves content again). 57 anchored +
+26 merged-with-neighbor honest flags; list_coverage asserts added for surah 36
+(majma 83, zero per-verse gaps). Dataset total 2,681 units (imami 1,368).
+
 ## v0.3.7 — Al-Mizan reaches al-Baqarah + the containment contract
 
 Dataset-driven update (2026-12-08, session 13): Al-Mizan filled its Baqarah
