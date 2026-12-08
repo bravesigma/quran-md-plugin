@@ -151,21 +151,26 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal(s19.units_per_work.tafsir_al_qummi, 89, "qummi 89 (honest gaps 19:32/33/35-38/58/63/64)");
     assert.deepEqual([...s19.verses_without_unit.tafsir_al_qummi].sort((a, b) => a - b), [32, 33, 35, 36, 37, 38, 58, 63, 64], "qummi honest gap [32,33,35-38,58,63,64]");
     assert.equal((s19.verses_without_unit.tafsir_al_ayyashi || []).length, 98, "ayyashi work-scope gap: all 98 surah-19 verses (print ends at surah 18, editor statement vol2 p354)");
-    // Al-Mizan on Baqarah (2026-12-08): 41/55 of the ingested 2:1-141 target
+    // Al-Mizan on Baqarah (2026-12-08): 42/55 of the ingested 2:1-141 target
     // set, via eshia 12016 vol 1 pp. 43-314 (head verified at the top of p.43,
     // 2026-12-05; 2:142 "سيقول السفهاء" first needle hit at p.315 pins the
-    // end). 20 bracketed-anchored + 21 merged-with-ayah; 14 honest gaps
-    // (2:5/13/14/16/20/27/33/125/126/127/129/133/135/140 — ayat the print
+    // end). 20 bracketed-anchored + 22 merged-with-ayah; 13 honest gaps
+    // (2:5/13/14/16/20/27/33/125/126/127/129/133/140 — ayat the print
     // splits with inline apparatus or discusses without a printable run).
     // This fill drove the 2026-12-08 extraction hardening: locus-based merged
     // bracketing + the containment contract (every produced unit provably
     // contains its own ayah; anything else is an honest skipped gap).
+    // Session 16: multi-occurrence candidate loci + whitespace-free
+    // containment fallback recovered 2:135 (its text sat verbatim in the
+    // 2:133-141 group block p.309 all along; the spaced matcher missed it
+    // because the transcription writes 'تهتد وا'). The contract is unchanged:
+    // the stored quote is still a raw verbatim substring (G2-checked).
     assert.ok(surahs.includes("2"), "Baqarah (2) present after the 2026-12-08 Al-Mizan fill");
     const s2am = payload.surahs["2"];
     assert.equal(s2am.name_en, "Al-Baqarah");
     assert.equal(s2am.ayahs.length, 55);
-    assert.equal(s2am.units_per_work.tafsir_al_mizan, 41, "al-mizan 41/55 (vol 1 pp. 43-314, 20 bracketed-anchored + 21 merged-with-ayah)");
-    assert.deepEqual([...s2am.verses_without_unit.tafsir_al_mizan].sort((a, b) => a - b), [5, 13, 14, 16, 20, 27, 33, 125, 126, 127, 129, 133, 135, 140], "al-mizan honest gaps under the containment contract");
+    assert.equal(s2am.units_per_work.tafsir_al_mizan, 42, "al-mizan 42/55 (vol 1 pp. 43-314, 20 bracketed-anchored + 22 merged-with-ayah; 2:135 nospace-locus recovery)");
+    assert.deepEqual([...s2am.verses_without_unit.tafsir_al_mizan].sort((a, b) => a - b), [5, 13, 14, 16, 20, 27, 33, 125, 126, 127, 129, 133, 140], "al-mizan honest gaps under the containment contract (2:135 recovered session 16)");
     // Majma' al-Bayan on Ya-Sin (2026-12-08, session 15 — queue item 2): the
     // 2026-12-04 stub audit (vols 2/3/7/8 serving 91-byte stubs) is superseded
     // — the vol-8 TAIL serves content again (p500 = Luqman, p680 = 36:83,

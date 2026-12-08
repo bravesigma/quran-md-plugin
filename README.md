@@ -30,6 +30,16 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.3.9 — Al-Mizan 2:135 nospace-locus recovery (session 16)
+
+Extraction machinery hardened in the dataset repo: multi-occurrence candidate
+loci + whitespace-free containment fallback. 2:135 recovered (42/55 now; its
+text sat verbatim in the 2:133-141 group block p.309 all along — the spaced
+matcher missed it because the uncorrected transcription writes 'تهتد وا').
+The containment contract is unchanged; the stored quote stays a raw verbatim
+substring. s2 asserts re-baselined: al-mizan 42, honest gap 13 refs.
+Dataset total 2,682 units (imami 1,369, Al-Mizan 420).
+
 ## v0.3.8 — Majma' al-Bayan reaches Ya-Sin (queue item 2)
 
 Dataset surah-036-majma session-15: 83/83 Ya-Sin Majma' units via eshia 86854
