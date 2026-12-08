@@ -30,6 +30,17 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.5.0 — Kenz reaches An-Nisa: queue item 4 CLOSED (session 17)
+
+Surah 4 (An-Nisa) onboarded end-to-end — 176 verses scaffolded (api.quran.com
+v4), arabic_text fold-verified 176/176 against the stored sha256-anchored
+Tanzil uthmani (zero mismatches), corpus morphology re-ingested (815 verse
+files), Kenz vol2 pp. 335-703 (an-Nisa, span pre-wired session 16) extracted
+— 176/176 units anchored, ZERO honest gaps. Kenz 262 -> 438; dataset
+2,882 -> 3,058 units (imami 1,745), 14 surahs, 815 verses. SFT train layer
+expanded 407 -> 783 (surah 3 backfilled +200, surah 4 +176; flats rebuilt).
+verify.py G1-G6 PASS; QA battery ALL PASS (re-baselined); plugin 9/9.
+
 ## v0.4.0 — Kenz reaches Ali 'Imran: first new-surah onboarding (session 16)
 
 Queue item 4 partial: surah 3 (Ali 'Imran) onboarded end-to-end — 200 verses

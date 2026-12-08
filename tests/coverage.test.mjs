@@ -200,5 +200,19 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.ok(!(s3.verses_without_unit || {}).tafsir_kenz_al_daqaiq, "kenz zero per-verse gaps on Ali 'Imran");
     assert.ok(payload._provenance, "provenance attached");
     assert.ok(payload.note.includes("honest gaps"), "gap semantics disclosed");
+    // Kenz al-Daqa'iq reaches An-Nisa (2026-12-08, session 17 — queue item 4 surah 2 of 3+4):
+    // surah 4 verses 1-176 scaffolded (api.quran.com v4, arabic_text fold-verified
+    // 176/176 against the stored sha256-anchored Tanzil uthmani, zero mismatches)
+    // + morphology re-ingested (815 verse files) + Kenz vol2 pp. 335-703 (an-Nisa
+    // section, span pre-wired session 16, head-marker basis in spans.json) —
+    // 176/176 units anchored, ZERO honest gaps (the riwayat compilation quotes
+    // every verse). Kenz 262 -> 438; dataset total 2,882 -> 3,058
+    // (imami 1,569 -> 1,745); 14 surahs / 815 verses.
+    assert.ok(payload.surahs.includes ? payload.surahs.includes("4") : payload.surahs["4"], "An-Nisa (4) present after the session-17 onboarding");
+    const s4 = payload.surahs["4"];
+    assert.equal(s4.name_en, "An-Nisa");
+    assert.equal(s4.ayahs.length, 176);
+    assert.equal(s4.units_per_work.tafsir_kenz_al_daqaiq, 176, "kenz 176/176 on an-Nisa (vol2 pp. 335-703, all anchored, zero honest gaps)");
+    assert.ok(!(s4.verses_without_unit || {}).tafsir_kenz_al_daqaiq, "kenz zero per-verse gaps on An-Nisa");
   } finally { child.kill(); }
 });
