@@ -184,6 +184,20 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal(s36.units_per_work.tafsir_majma_albayan, 83, "majma 83/83 (vol 8 pp. 646-680 TOC-pinned: يس 646 / الصافات 681; 57 anchored + 26 honest merged flags)");
     assert.ok(!(s36.verses_without_unit || {}).tafsir_majma_albayan, "majma zero per-verse gaps on Ya-Sin");
     assert.ok(payload.surahs["1"].units_per_work.tafsir_kenz_al_daqaiq >= 7 || payload.surahs["2"].units_per_work.tafsir_kenz_al_daqaiq >= 55, "kenz units visible via list_coverage");
+    // Kenz al-Daqa'iq reaches Ali 'Imran (2026-12-08, session 16 — queue item 4):
+    // first new-surah onboarding beyond the original 12 — surah 3 verses 1-200
+    // scaffolded (api.quran.com meta, page_number field after the API's
+    // by_key chapter-object removal; arabic_text fold-verified 200/200 against
+    // the stored Tanzil uthmani) + morphology attached + Kenz vol2 pp. 8-334
+    // (al-Imran section, page-chrome header boundaries verified) — 200/200
+    // units anchored, ZERO honest gaps (the riwayat compilation quotes every
+    // verse). Kenz 62 -> 262.
+    assert.ok(payload.surahs.includes ? payload.surahs.includes("3") : payload.surahs["3"], "Ali 'Imran (3) present after the session-16 onboarding");
+    const s3 = payload.surahs["3"];
+    assert.equal(s3.name_en, "Ali 'Imran");
+    assert.equal(s3.ayahs.length, 200);
+    assert.equal(s3.units_per_work.tafsir_kenz_al_daqaiq, 200, "kenz 200/200 on al-Imran (vol2 pp. 8-334, all anchored, zero honest gaps)");
+    assert.ok(!(s3.verses_without_unit || {}).tafsir_kenz_al_daqaiq, "kenz zero per-verse gaps on Ali 'Imran");
     assert.ok(payload._provenance, "provenance attached");
     assert.ok(payload.note.includes("honest gaps"), "gap semantics disclosed");
   } finally { child.kill(); }

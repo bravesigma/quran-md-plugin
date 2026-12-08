@@ -30,6 +30,16 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.4.0 — Kenz reaches Ali 'Imran: first new-surah onboarding (session 16)
+
+Queue item 4 partial: surah 3 (Ali 'Imran) onboarded end-to-end — 200 verses
+scaffolded (api.quran.com; scaffold fixed for the by_key chapter-object removal
+via page_number + /chapters), arabic_text fold-verified 200/200 against the
+stored Tanzil, corpus morphology attached, Kenz vol2 pp. 8-334 (al-Imran,
+page-chrome header boundaries) extracted — 200/200 units anchored, ZERO honest
+gaps. Kenz 62 -> 262; dataset 2,682 -> 2,882 units (imami 1,569), 13 surahs,
+639 verses. s3 asserts added (kenz 200, gapless). 9/9 tests PASS.
+
 ## v0.3.9 — Al-Mizan 2:135 nospace-locus recovery (session 16)
 
 Extraction machinery hardened in the dataset repo: multi-occurrence candidate
