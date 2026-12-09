@@ -164,6 +164,28 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal(s78.units_per_work.tafsir_al_mizan, 40, "al-mizan 40/40 (37 anchored + 3 merged, vol 20 pp.158-178, first 79:1 refs p.179)");
     assert.equal(s78.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
     assert.equal(s78.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+    // Surah 79 (An-Nazi'at) onboarded 2026-12-10 (session 21): spans probe-walked
+    // BEFORE fetch (diag_walk_s78.py reused) — Majma vol 10 pp.649-660 (79 head
+    // TOP p.649, 46 ayat matching Tanzil; Abasa head TOP p.661), Mizan vol 20
+    // pp.179-198 (first 79:1 refs p.179; Abasa head at char 2 of p.199, print
+    // count 42 vs Tanzil 40 noted honestly), Qummi span override 402-404 with
+    // the PROGRAMMATICALLY-extracted Abasa head-line cut needle mid-p.404
+    // (diacritic-order trap: the typed spelling does not match the served page)
+    // -> 25 anchored + 9 merged recoveries = 34/46, 12 honest gaps. Sunni fill
+    // 46x3 with zero new 404s; Ayyashi/Kenz unchanged = honest work-scope.
+    assert.ok(surahs.includes("79"), "An-Nazi'at (79) present after session-21 onboarding");
+    const s79 = payload.surahs["79"];
+    assert.equal(s79.name_en, "An-Nazi'at");
+    assert.equal(s79.ayahs.length, 46);
+    assert.equal(s79.units_per_work.tafsir_tabari, 46, "tabari 46/46 (no new upstream 404s)");
+    assert.equal(s79.units_per_work.tafsir_ibn_kathir_ar, 46, "ibn kathir 46/46 (no new upstream 404s)");
+    assert.equal(s79.units_per_work.tafsir_qurtubi, 46, "qurtubi 46/46");
+    assert.equal(s79.units_per_work.tafsir_majma_albayan, 46, "majma 46/46 (24 anchored + merged flags, vol 10 pp.649-660, Abasa head p.661)");
+    assert.equal(s79.units_per_work.tafsir_al_qummi, 34, "qummi 34/46 (25 anchored + 9 merged recoveries; span override 402-404, head-line cut mid-p.404)");
+    assert.deepEqual([...s79.verses_without_unit.tafsir_al_qummi].sort((a, b) => a - b), [5, 15, 17, 18, 19, 20, 21, 22, 31, 37, 38, 39], "qummi honest gaps [5,15,17-22,31,37-39]");
+    assert.equal(s79.units_per_work.tafsir_al_mizan, 46, "al-mizan 46/46 (39 anchored + 7 merged, vol 20 pp.179-198, Abasa head p.199)");
+    assert.equal(s79.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
+    assert.equal(s79.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
     // 8th work, Tafsir al-Ayyashi (phase4e): earliest riwayat-class Imami witness,
     // 7/7 on Fatihah; the Rasuli print covers surahs 1-18 only (incomplete edition,
     // honest work gaps on 19/36/55/60/67/71/72)
