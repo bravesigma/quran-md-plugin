@@ -106,6 +106,24 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal(s1.units_per_work.tafsir_majma_albayan, 7);
     assert.equal(s1.units_per_work.tafsir_al_qummi, 5, "qummi 5 (honest gaps 1:2 + 1:5 — no TOC pericope, recovery does not apply)");
     assert.deepEqual([...s1.verses_without_unit.tafsir_al_qummi].sort((a, b) => a - b), [2, 5], "qummi honest gap [2,5]");
+    // Surah 76 (Al-Insan) onboarded 2026-12-09 (session 18): first surah beyond
+    // the hosted Kenz scope; all works except Kenz/Ayyashi carry it. The Ismailian
+    // print titles the section 'سورة الدهر' (ad-Dahr) — head verified vol 20 p.119,
+    // Mursalat head p.144 pins the end; Majma vol 10 pp.608-626 probe-walked.
+    assert.ok(surahs.includes("76"), "Al-Insan (76) present after session-18 onboarding");
+    const s76 = payload.surahs["76"];
+    assert.equal(s76.name_en, "Al-Insan");
+    assert.equal(s76.ayahs.length, 31);
+    assert.equal(s76.units_per_work.tafsir_tabari, 31, "tabari 31/31 (api.quran.com)");
+    assert.equal(s76.units_per_work.tafsir_ibn_kathir_ar, 31);
+    assert.equal(s76.units_per_work.tafsir_qurtubi, 31);
+    assert.equal(s76.units_per_work.tafsir_majma_albayan, 31, "majma 31/31 (23 anchored + 8 merged-with-neighbor, vol 10 pp.608-626)");
+    assert.equal(s76.units_per_work.tafsir_al_qummi, 23, "qummi 23 (16 anchored + 7 merged recoveries; 8 no-TOC-pericope honest gaps)");
+    assert.ok(s76.verses_without_unit.tafsir_al_qummi.length === 8, "qummi honest gap 8 (76:4,9,10,11,12,29,30,31)");
+    assert.equal(s76.units_per_work.tafsir_al_mizan, 30, "al-mizan 30/31 (vol 20 pp.119-143, head-verified سورة الدهر; honest gap 76:16)");
+    assert.ok(s76.verses_without_unit.tafsir_al_mizan.length === 1, "al-mizan honest gap 1 (76:16)");
+    assert.equal(s76.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
+    assert.equal(s76.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
     // 8th work, Tafsir al-Ayyashi (phase4e): earliest riwayat-class Imami witness,
     // 7/7 on Fatihah; the Rasuli print covers surahs 1-18 only (incomplete edition,
     // honest work gaps on 19/36/55/60/67/71/72)
