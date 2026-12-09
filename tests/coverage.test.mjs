@@ -124,6 +124,24 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.ok(s76.verses_without_unit.tafsir_al_mizan.length === 1, "al-mizan honest gap 1 (76:16)");
     assert.equal(s76.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
     assert.equal(s76.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+    // Surah 77 (Al-Mursalat) onboarded 2026-12-09 (session 19): span starts
+    // evidence-adjacent to session-18 boundaries (Mizan Mursalat head p.144;
+    // Majma 77 opens p.628 after the p.627 divider). Qummi = single-page
+    // pericope vol 2 p.400 (TOC-pinned, 78 opens 401): 19 anchored + 30
+    // phase4c merged recoveries, honest gap 77:13. Sunni 404s honest.
+    assert.ok(surahs.includes("77"), "Al-Mursalat (77) present after session-19 onboarding");
+    const s77 = payload.surahs["77"];
+    assert.equal(s77.name_en, "Al-Mursalat");
+    assert.equal(s77.ayahs.length, 50);
+    assert.equal(s77.units_per_work.tafsir_tabari, 48, "tabari 48/50 (upstream 404s 77:16, 77:17 retried live twice, honest)");
+    assert.equal(s77.units_per_work.tafsir_ibn_kathir_ar, 47, "ibn kathir 47/50 (upstream 404s 77:14, 77:18, 77:23, honest)");
+    assert.equal(s77.units_per_work.tafsir_qurtubi, 50, "qurtubi 50/50");
+    assert.equal(s77.units_per_work.tafsir_majma_albayan, 50, "majma 50/50 (27 anchored + 23 merged-with-neighbor, vol 10 pp.628-636, 78 head p.637)");
+    assert.equal(s77.units_per_work.tafsir_al_qummi, 49, "qummi 49/50 (19 anchored + 30 merged recoveries; vol 2 p.400 single-page pericope)");
+    assert.deepEqual([...s77.verses_without_unit.tafsir_al_qummi].sort((a, b) => a - b), [13], "qummi honest gap [13]");
+    assert.equal(s77.units_per_work.tafsir_al_mizan, 50, "al-mizan 50/50 (43 anchored + 7 merged, vol 20 pp.144-157, head p.144 verified; 78:1 first refs p.158)");
+    assert.equal(s77.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
+    assert.equal(s77.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
     // 8th work, Tafsir al-Ayyashi (phase4e): earliest riwayat-class Imami witness,
     // 7/7 on Fatihah; the Rasuli print covers surahs 1-18 only (incomplete edition,
     // honest work gaps on 19/36/55/60/67/71/72)
