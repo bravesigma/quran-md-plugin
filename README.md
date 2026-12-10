@@ -30,6 +30,20 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.10.0 — Abasa (80) joins the KB: 19 surahs / 1,024 verses / KB 5,757 (session 22)
+
+s80 asserts cover all works: Sunni 42/42/42 (zero new upstream 404s), Majma
+42/42 (24 anchored + merged flags, vol 10 pp.661-669), Qummi 41/42 (20
+anchored + 21 merged recoveries via the QUMMI_SPAN_OVERRIDES machinery with
+the PROGRAMMATICALLY-extracted Takwir head-line cut needle at p.407 top —
+spelled سِورَةُ التَّكْوِيرُ kasra/damma with no '81 ' print marker; honest
+gap 80:18), Al-Mizan 41/42 (31 anchored + 10 merged, vol 20 pp.199-212,
+END_CUT '( سورة التكوير' mid-p.212 char 1013; honest gap 80:16), Kenz/Ayyashi
+0 = honest work-scope. SUBSTRATE CORRECTION: the sha256-anchored Tanzil
+uthmani substrate counts 42 ayat for surah 80 (Kufan split: غبرة/قترة =
+separate ayat 40+41) — the classical prints' 42 MATCHES the substrate
+(scaffold gate 42/42, zero mismatches). v0.9.0 -> 0.10.0; suite 9/9 PASS.
+
 ## v0.6.0 — Full Sunni-side fill: surahs 3+4 now carry BOTH traditions (session 17)
 
 Surahs 3 and 4 had ZERO Sunni units (both onboardings were Kenz-only). Filled:

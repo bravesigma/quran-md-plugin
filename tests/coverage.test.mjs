@@ -186,6 +186,36 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal(s79.units_per_work.tafsir_al_mizan, 46, "al-mizan 46/46 (39 anchored + 7 merged, vol 20 pp.179-198, Abasa head p.199)");
     assert.equal(s79.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
     assert.equal(s79.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+    // Surah 80 (Abasa) onboarded 2026-12-10 (session 22): spans probe-walked
+    // BEFORE fetch (diag_walk_s78.py reused) — Majma vol 10 pp.661-669 (Abasa
+    // head TOP p.661, print count 42; Takwir head TOP p.670), Mizan vol 20
+    // pp.199-212 (Abasa head TOP p.199; Takwir head MID-p.212 char 1013 ->
+    // END_CUT '( سورة التكوير' keeps the 80 tail), Qummi span override 404-407
+    // with the PROGRAMMATICALLY-extracted Takwir head-line cut needle at p.407
+    // char 0 — spelled سِورَةُ التَّكْوِيرُ (kasra on س, damma-ending, NO '81 '
+    // print marker; diacritic-order trap again) -> 20 anchored + 21 merged
+    // recoveries = 41/42, honest gap 80:18. SUBSTRATE CORRECTION (session 22):
+    // the sha256-anchored Tanzil uthmani substrate has 42 ayat for surah 80
+    // (ووجوه يومئذ عليها غبرة / ترهقها قترة = ayat 40+41 separate, Kufan
+    // count) — the classical prints' '42' MATCHES the substrate; the
+    // session-21 'print 42 vs Tanzil 40' note described the standard Hafs
+    // mushaf count from memory, not the substrate; scaffold gate 42/42 zero
+    // mismatches. Sunni fill 42x3 with zero new 404s; Ayyashi/Kenz unchanged
+    // = honest work-scope.
+    assert.ok(surahs.includes("80"), "Abasa (80) present after session-22 onboarding");
+    const s80 = payload.surahs["80"];
+    assert.equal(s80.name_en, "'Abasa");
+    assert.equal(s80.ayahs.length, 42);
+    assert.equal(s80.units_per_work.tafsir_tabari, 42, "tabari 42/42 (no new upstream 404s)");
+    assert.equal(s80.units_per_work.tafsir_ibn_kathir_ar, 42, "ibn kathir 42/42 (no new upstream 404s)");
+    assert.equal(s80.units_per_work.tafsir_qurtubi, 42, "qurtubi 42/42");
+    assert.equal(s80.units_per_work.tafsir_majma_albayan, 42, "majma 42/42 (24 anchored + merged flags, vol 10 pp.661-669, Takwir head p.670)");
+    assert.equal(s80.units_per_work.tafsir_al_qummi, 41, "qummi 41/42 (20 anchored + 21 merged recoveries; span override 404-407, Takwir head-line cut top-p.407 kasra/damma spelling)");
+    assert.deepEqual([...s80.verses_without_unit.tafsir_al_qummi].sort((a, b) => a - b), [18], "qummi honest gap [18]");
+    assert.equal(s80.units_per_work.tafsir_al_mizan, 41, "al-mizan 41/42 (31 anchored + 10 merged, vol 20 pp.199-212, END_CUT at Takwir head mid-p.212)");
+    assert.deepEqual([...s80.verses_without_unit.tafsir_al_mizan].sort((a, b) => a - b), [16], "mizan honest gap [16]");
+    assert.equal(s80.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
+    assert.equal(s80.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
     // 8th work, Tafsir al-Ayyashi (phase4e): earliest riwayat-class Imami witness,
     // 7/7 on Fatihah; the Rasuli print covers surahs 1-18 only (incomplete edition,
     // honest work gaps on 19/36/55/60/67/71/72)
