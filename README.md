@@ -30,6 +30,24 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.12.0 — Al-Infitar (82) joins the KB: 21 surahs / 1,072 verses / KB 6,038 (session 24)
+
+s82 asserts cover all works: Tabari 18/19 (82:2 upstream by_ayah 404 — retried +
+direct API confirmed twice, recorded honest gap), Ibn Kathir 19/19, Qurtubi
+19/19, Majma 19/19 (8 anchored + merged flags, vol 10 pp.679-683, Infitar head
+TOP p.679, p.684 205-byte divider excluded per the session-18 precedent,
+Mutaffifin head opens p.685), Qummi 18/19 (16 anchored + 2 merged recoveries;
+session-24 HEAD-cut machinery added to QUMMI_SPAN_OVERRIDES — the Infitar head
+sits MID-p.409 with the 81:29 tail preceding it, keep-FROM-needle-onward, same
+needle string as OVERRIDES[81]["cut"] one line two roles; honest gap 82:11),
+Al-Mizan 19/19 (17 anchored + 2 merged, vol 20 pp.222-229, HEAD_CUT
+'( سورة الانفطار' — same needle as END_CUT[81], one line two roles — plus
+END_CUT '( سورة المطففين' char 547 of p.229, print count 36 = Tanzil surah-83
+count, NEXT_OPENER (83,1); both needles count=1 pre-fetch gate PASS), Kenz/
+Ayyashi 0 = honest work-scope. Ayah count derived from the pinned Tanzil
+substrate FIRST (19 ayat; all three print heads agree); scaffold gate 19/19,
+zero mismatches. v0.11.0 -> 0.12.0; suite 9/9 PASS.
+
 ## v0.11.0 — At-Takwir (81) joins the KB: 20 surahs / 1,053 verses / KB 5,926 (session 23)
 
 s81 asserts cover all works: Tabari 28/29 (81:9 upstream by_ayah 404 — retried +

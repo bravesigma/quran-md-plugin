@@ -1,6 +1,6 @@
 {
   "name": "quran-md",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "Canonical, cross-sectarian (Sunni + Imami) Quranic knowledge base & MCP server (get_roots, get_xrefs, get_commentary, audit_hadith) with provenance and consensus_level on every response",
   "type": "module",
   "bin": {
