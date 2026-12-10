@@ -277,6 +277,41 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal(s82.units_per_work.tafsir_al_mizan, 19, "al-mizan 19/19 (17 anchored + 2 merged, vol 20 pp.222-229, HEAD_CUT at Infitar head p.222 + END_CUT at Mutaffifin head p.229)");
     assert.equal(s82.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
     assert.equal(s82.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+    // Surah 83 (Al-Mutaffifin) onboarded 2026-12-10 (session 25): ayah count derived
+    // from the pinned Tanzil substrate FIRST (sura index=83 -> 36 ayat) — all three
+    // print heads agree (Qummi '83' marker + 'سُورَةُ الْمُطَفِّفِينَ مَكِّيَّةٌ
+    // [1] آيَاتُهَا سِتٌّ وَ ثَلَاثُونَ 36' MID-p.410 via folded-coordinate
+    // extraction — typed forms count=0, the diacritic-order trap; Majma 'المطففين
+    // مكية و آياتها ست و ثل' TOP p.685; Mizan '( سورة المطففين مكية أو مدنية وهي
+    // ست وثلاثون آية )' char 547 MID-p.229); scaffold 36/36 fold-verified zero
+    // mismatches, mushaf pages 587-589. Spans probe-walked BEFORE fetch: Qummi TOC
+    // plan (410,411) overridden by TWO served-text facts — the 82 theology tail
+    // precedes the 83 head MID-p.410 -> head-cut needle (keep-FROM-needle-onward),
+    // AND 83 commentary runs onto p.412 (the هَلْ جُوزِيَ الْكُفَّارُ بحث tail)
+    // before the Inshiqaq head at char 895 -> hi=412 + cut needle (keep-BEFORE);
+    // BOTH needles extracted programmatically via folded-coordinate back-mapping,
+    // count=1 pre-fetch gate PASS; Majma vol 10 pp.685-694 (head TOP p.685, 83:36
+    // the LAST ayah on p.694, Inshiqaq head opens p.695 — no cut); Mizan vol 20
+    // pp.229-240 (HEAD_CUT '( سورة المطففين' — same needle as END_CUT[82] one line
+    // two roles; END_CUT '( سورة الانشقاق' char 1241 of p.240, print count 25 =
+    // Tanzil surah-84 count; NEXT_OPENER (84,1)). Sunni fill 108 fetches with ZERO
+    // new 404s; Qummi 24 anchored + 12 merged recoveries = 36/36 ZERO honest gaps
+    // (first full-Qummi surah since 4); Mizan honest gaps 83:5 (no >=2-word
+    // printable run) + 83:16 (non-contiguous).
+    assert.ok(surahs.includes("83"), "Al-Mutaffifin (83) present after session-25 onboarding");
+    const s83 = payload.surahs["83"];
+    assert.equal(s83.name_en, "Al-Mutaffifin");
+    assert.equal(s83.ayahs.length, 36);
+    assert.equal(s83.units_per_work.tafsir_tabari, 36, "tabari 36/36 (zero new upstream 404s)");
+    assert.equal(s83.units_per_work.tafsir_ibn_kathir_ar, 36, "ibn kathir 36/36");
+    assert.equal(s83.units_per_work.tafsir_qurtubi, 36, "qurtubi 36/36");
+    assert.equal(s83.units_per_work.tafsir_majma_albayan, 36, "majma 36/36 (23 anchored + 13 merged, vol 10 pp.685-694, head TOP p.685, Inshiqaq head opens p.695)");
+    assert.equal(s83.units_per_work.tafsir_al_qummi, 36, "qummi 36/36 (24 anchored + 12 pericope-bounded merged recoveries, ZERO honest gaps; (410,412) head-cut at the Mutaffifin head MID-p.410 + cut at the Inshiqaq head char 895 of p.412)");
+    assert.equal((s83.verses_without_unit.tafsir_al_qummi || []).length, 0, "qummi zero honest gaps on surah 83 (key omitted when gapless)");
+    assert.equal(s83.units_per_work.tafsir_al_mizan, 34, "al-mizan 34/36 (32 anchored + 2 merged, vol 20 pp.229-240, HEAD_CUT at Mutaffifin head p.229 + END_CUT at Inshiqaq head p.240)");
+    assert.deepEqual([...s83.verses_without_unit.tafsir_al_mizan].sort((a, b) => a - b), [5, 16], "mizan honest gaps [5 (no >=2-word run), 16 (non-contiguous)]");
+    assert.equal(s83.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
+    assert.equal(s83.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
     // 8th work, Tafsir al-Ayyashi (phase4e): earliest riwayat-class Imami witness,
     // 7/7 on Fatihah; the Rasuli print covers surahs 1-18 only (incomplete edition,
     // honest work gaps on 19/36/55/60/67/71/72)
