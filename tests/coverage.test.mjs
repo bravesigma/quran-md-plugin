@@ -216,6 +216,35 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.deepEqual([...s80.verses_without_unit.tafsir_al_mizan].sort((a, b) => a - b), [16], "mizan honest gap [16]");
     assert.equal(s80.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
     assert.equal(s80.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+    // Surah 81 (At-Takwir) onboarded 2026-12-10 (session 23): ayah count derived
+    // from the pinned Tanzil substrate FIRST (sura index=81 -> 29 ayat; surah 82
+    // -> 19) — all three print heads agree (Qummi 'تسع و عشرون 29' p.407 char 0,
+    // Majma 'تسع و عش' TOP p.670, Mizan 'تسع وعشرون آية' char 1013 MID-p.212);
+    // scaffold 29/29 fold-verified zero mismatches. Spans probe-walked BEFORE
+    // fetch: Qummi TOC hi=408 would have truncated 81:22-29 (commentary runs
+    // through p.409) -> span override 407-409, Infitar head-line cut needle
+    // extracted PROGRAMMATICALLY from served p.409 ('82 سُورَةُ الْإِنْفِطَارِ
+    // مَكِّيَّةٌ', folded-coordinate detection + fold_with_map back-mapping);
+    // Majma vol 10 pp.670-678 page-aligned end (Infitar head opens p.679); Mizan
+    // vol 20 pp.212-222 with HEAD_CUT '( سورة التكوير' (same needle as
+    // END_CUT[80], one line two roles) + END_CUT '( سورة الانفطار' on p.222 (NO
+    // head on p.223 — it opens with the Takwir closing formula then 82:1
+    // directly). Tabari 81:9 upstream by_ayah 404 = recorded honest gap.
+    assert.ok(surahs.includes("81"), "At-Takwir (81) present after session-23 onboarding");
+    const s81 = payload.surahs["81"];
+    assert.equal(s81.name_en, "At-Takwir");
+    assert.equal(s81.ayahs.length, 29);
+    assert.equal(s81.units_per_work.tafsir_tabari, 28, "tabari 28/29 (81:9 upstream by_ayah 404, retried + direct API confirmed, recorded honest gap)");
+    assert.deepEqual([...s81.verses_without_unit.tafsir_tabari].sort((a, b) => a - b), [9], "tabari honest gap [9]");
+    assert.equal(s81.units_per_work.tafsir_ibn_kathir_ar, 29, "ibn kathir 29/29");
+    assert.equal(s81.units_per_work.tafsir_qurtubi, 29, "qurtubi 29/29");
+    assert.equal(s81.units_per_work.tafsir_majma_albayan, 29, "majma 29/29 (8 anchored + merged flags, vol 10 pp.670-678, Infitar head opens p.679)");
+    assert.equal(s81.units_per_work.tafsir_al_qummi, 27, "qummi 27/29 (21 anchored + 6 merged recoveries; span override 407-409, TOC hi=408 would have truncated 81:22-29)");
+    assert.deepEqual([...s81.verses_without_unit.tafsir_al_qummi].sort((a, b) => a - b), [14, 26], "qummi honest gaps [14 (no TOC pericope), 26]");
+    assert.equal(s81.units_per_work.tafsir_al_mizan, 27, "al-mizan 27/29 (24 anchored + 3 merged 81:9/19/21, vol 20 pp.212-222, HEAD_CUT + END_CUT at Infitar head p.222)");
+    assert.deepEqual([...s81.verses_without_unit.tafsir_al_mizan].sort((a, b) => a - b), [8, 29], "mizan honest gaps [8, 29 (apparatus-split)]");
+    assert.equal(s81.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
+    assert.equal(s81.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
     // 8th work, Tafsir al-Ayyashi (phase4e): earliest riwayat-class Imami witness,
     // 7/7 on Fatihah; the Rasuli print covers surahs 1-18 only (incomplete edition,
     // honest work gaps on 19/36/55/60/67/71/72)

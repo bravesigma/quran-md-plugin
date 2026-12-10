@@ -30,6 +30,22 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.11.0 — At-Takwir (81) joins the KB: 20 surahs / 1,053 verses / KB 5,926 (session 23)
+
+s81 asserts cover all works: Tabari 28/29 (81:9 upstream by_ayah 404 — retried +
+direct API confirmed, recorded honest gap), Ibn Kathir 29/29, Qurtubi 29/29,
+Majma 29/29 (8 anchored + merged flags, vol 10 pp.670-678, Infitar head opens
+p.679 — page-aligned end), Qummi 27/29 (21 anchored + 6 merged recoveries via
+the QUMMI_SPAN_OVERRIDES machinery — the TOC hi=408 would have truncated
+81:22-29, override extends to 409 with the PROGRAMMATICALLY-extracted Infitar
+head-line cut needle from served p.409; honest gaps 81:14 no-TOC-pericope +
+81:26), Al-Mizan 27/29 (24 anchored + 3 merged 81:9/19/21, vol 20 pp.212-222,
+HEAD_CUT '( سورة التكوير' — same needle as END_CUT[80], one line two roles —
+plus END_CUT '( سورة الانفطار' on p.222, NO head on p.223; honest gaps 81:8 +
+81:29 apparatus-split), Kenz/Ayyashi 0 = honest work-scope. Ayah count derived
+from the pinned Tanzil substrate FIRST (29 ayat; all three print heads agree);
+scaffold gate 29/29, zero mismatches. v0.10.0 -> 0.11.0; suite 9/9 PASS.
+
 ## v0.10.0 — Abasa (80) joins the KB: 19 surahs / 1,024 verses / KB 5,757 (session 22)
 
 s80 asserts cover all works: Sunni 42/42/42 (zero new upstream 404s), Majma
