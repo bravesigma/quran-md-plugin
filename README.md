@@ -30,6 +30,37 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.20.0 — Al-Balad (90) joins the KB: 29 surahs / 1,267 verses / KB 7,190 (session 32)
+
+s90 asserts cover all works: Tabari 20/20, Ibn Kathir 20/20, Qurtubi 20/20
+(ZERO new upstream 404s — the eleven documented 404s are all pre-90, retried,
+honest), Majma 20/20 (11 anchored + 9 merged, vol 10 pp.743-751, Balad head
+TOP p.743 char 6 — a 495-byte pure head page, refs pp.744-751 incl. 90:20 the
+LAST ayah on p.751, Shams head opens p.752 — a 792-byte page — no cut), Qummi
+20/20 (16 anchored + 4 pericope-bounded merged recoveries 90:3/9/13/14 — the
+FOURTH full-Qummi surah after 83/84/86, ZERO honest gaps; head-ONLY override,
+the session-29 surah-87 class: the marker'd head '90 سُورَةُ الْبَلَدِ
+مَكِّيّةٌ' MID-p.422 char 740 (the session-31 pinned evidence, extracted via
+folded coordinates, typed forms count=0 — the documented extract-never-type
+trap; the 89:27-28 tail precedes on the same page -> "head" key
+keep-FROM-needle, the session-23 surah-81 class; byte-identical to
+OVERRIDES[89].cut — one line two roles), NO hi override (the TOC's next
+pericope 91:1-4 starts p.424 -> plan end 423) and NO end cut — the
+marker-less Shams head 'سُورَةُ الشَّمْسِ مَكِّيَّةٌ آيَاتُهَا خَمْسَ
+عَشْرَةَ 15' sits at CHAR 0 of p.424 OUTSIDE the TOC plan end, print count 15
+= Tanzil surah-91), Al-Mizan 20/20 (18 anchored + 2 merged 90:14/90:15, vol
+20 pp.288-295, HEAD_CUT '( سورة البلد' — the same needle as END_CUT[89], one
+line two roles, byte-identity asserted — + END_CUT '( سورة الشمس' char 1194
+of p.295 MID-PAGE, NEXT_OPENER (91,1), the (91,8) quote on p.292 is a
+Balad-discussion cross-reference; both needles count=1 in the pp.288-295
+blob, pre-fetch gate 25/25 PASS). Sunni text-substrate rebuild 3,729 -> 3,789
+ran BEFORE the eshia fetches (the Mizan fetcher self-seeds its per-verse
+targets from the Sunni text/ substrates). Imami restore: Qummi 1,161, Majma
+891, Mizan 865, Ayyashi 46, Kenz 438 -> 3,401. SFT 1,215 -> 1,235 (TRAIN
+set refreshed to 25 surahs), flats 1,235/32/364/32. Data-repo gates:
+verify.py G1-G6 PASS (1,267 raw files), QA battery re-baselined
+(1,267/1,235/29) ALL PASS + surah-90 integrity block 2s.
+
 ## v0.19.0 — Al-Fajr (89) joins the KB: 28 surahs / 1,247 verses / KB 7,070 (session 31)
 
 s89 asserts cover all works: Tabari 30/30, Ibn Kathir 30/30, Qurtubi 30/30

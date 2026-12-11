@@ -544,6 +544,41 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal((s89.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 89 (key omitted when gapless)");
     assert.equal(s89.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
     assert.equal(s89.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+    // Session 32 (2026-12-12): Al-Balad (90) joins the KB — 29 surahs /
+    // 1,267 verses / KB 7,190. Ayah count 20 (substrate-derived FIRST, all
+    // three print heads agree: Qummi marker'd '90 سُورَةُ الْبَلَدِ
+    // مَكِّيّةٌ آيَاتُهَا عِشْرُونَ 20' MID-p.422 char 740, Majma '(90)
+    // سورة البلد مكية و آياتها عشرون' TOP p.743 char 6 495-byte pure head
+    // page, Mizan '( سورة البلد مكية وهي عشرون آية )' char 444 MID-p.288).
+    // Sunni fill 60 fetches with ZERO new upstream 404s (the eleven
+    // documented keys are all pre-90, retried, honest); the Sunni
+    // text-substrate rebuild ran BEFORE the eshia fetches (the Mizan
+    // fetcher self-seeds its per-verse targets from the Sunni text/
+    // substrates); Qummi 16 anchored + 4 pericope-bounded merged
+    // recoveries 90:3/9/13/14 = 20/20 (ZERO honest gaps — the FOURTH
+    // full-Qummi surah after 83/84/86; head-ONLY override, the session-29
+    // surah-87 class: head byte-identical to OVERRIDES[89].cut one line
+    // two roles, NO hi override, NO end cut — the marker-less Shams head
+    // sits at char 0 of p.424 outside the TOC plan end 423); Majma
+    // 11 anchored + 9 merged = 20/20 (vol 10 pp.743-751, 90:20 the LAST
+    // ayah on p.751, Shams head opens p.752 — no cut); Mizan 18 anchored +
+    // 2 merged 90:14/90:15 = 20/20 (vol 20 pp.288-295, HEAD_CUT at Balad
+    // head p.288 one line two roles with END_CUT[89], END_CUT at Shams
+    // head p.295 MID-PAGE, NEXT_OPENER (91,1)).
+    assert.ok(surahs.includes("90"), "Al-Balad (90) present after session-32 onboarding");
+    const s90 = payload.surahs["90"];
+    assert.equal(s90.name_en, "Al-Balad");
+    assert.equal(s90.ayahs.length, 20);
+    assert.equal(s90.units_per_work.tafsir_tabari, 20, "tabari 20/20 (zero new upstream 404s)");
+    assert.equal(s90.units_per_work.tafsir_ibn_kathir_ar, 20, "ibn kathir 20/20 (zero new upstream 404s)");
+    assert.equal(s90.units_per_work.tafsir_qurtubi, 20, "qurtubi 20/20");
+    assert.equal(s90.units_per_work.tafsir_majma_albayan, 20, "majma 20/20 (11 anchored + 9 merged, vol 10 pp.743-751, head TOP p.743 char 6, 90:20 the LAST ayah on p.751, Shams head opens p.752 792-byte page — no cut)");
+    assert.equal(s90.units_per_work.tafsir_al_qummi, 20, "qummi 20/20 (16 anchored + 4 pericope-bounded merged recoveries 90:3/9/13/14 — the FOURTH full-Qummi surah after 83/84/86; head-ONLY override (session-29 surah-87 class) — head '90 سُورَةُ الْبَلَدِ مَكِّيّةٌ' MID-p.422 char 740 (marker'd, keep-FROM-needle: the 89:27-28 tail precedes), byte-identical to OVERRIDES[89].cut, NO hi override, NO end cut — the marker-less Shams head sits at char 0 of p.424 outside the TOC plan end 423)");
+    assert.equal((s90.verses_without_unit.tafsir_al_qummi || []).length, 0, "qummi zero honest gaps on surah 90 (key omitted when gapless)");
+    assert.equal(s90.units_per_work.tafsir_al_mizan, 20, "al-mizan 20/20 (18 anchored + 2 merged 90:14/90:15, vol 20 pp.288-295, HEAD_CUT at Balad head p.288 one line two roles with END_CUT[89], END_CUT at Shams head p.295 MID-PAGE char 1194, NEXT_OPENER (91,1))");
+    assert.equal((s90.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 90 (key omitted when gapless)");
+    assert.equal(s90.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
+    assert.equal(s90.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
     // 8th work, Tafsir al-Ayyashi (phase4e): earliest riwayat-class Imami witness,
     // 7/7 on Fatihah; the Rasuli print covers surahs 1-18 only (incomplete edition,
     // honest work gaps on 19/36/55/60/67/71/72)
