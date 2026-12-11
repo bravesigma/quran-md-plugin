@@ -425,6 +425,45 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal((s86.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 86 (key omitted when gapless)");
     assert.equal(s86.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
     assert.equal(s86.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+    // Surah 87 (Al-A'la) onboarded 2026-12-11 (session 29): ayah count derived
+    // from the pinned Tanzil substrate FIRST (sura index=87 -> 19 ayat) — all
+    // three print heads agree (Qummi '87' marker + 'سُورَةُ الْأَعْلَى
+    // مَكِّيَّةٌ آيَاتُهَا تِسْعَ عَشْرَةَ 19' MID-p.416 char 1123 via
+    // folded-coordinate back-mapping — the folded form spells 'سوره الاعلي',
+    // typed الاعلى count=0, the ى->ي fold trap this session; Majma '(87) سورة
+    // الأعلى مكية و آياتها تسع عشرة (19)' TOP p.717 head-marker char 6; Mizan
+    // '( سورة الأعلى مكية وهي تسع عشرة آية )' char 114 MID-p.263); scaffold
+    // 19/19 fold-verified zero mismatches, mushaf pages 591-592. Spans
+    // probe-walked BEFORE fetch: Qummi (416,417) head-ONLY override — the 87
+    // head sits MID-p.416 with the 86 بحث tail preceding -> head-cut needle
+    // byte-identical to OVERRIDES[86].cut (one line two roles), NO end cut
+    // needed (TOC plan end 417 exact; the MARKER-LESS Ghashiyah head
+    // 'سُورَةُ الْغَاشِيَةٍ' sits at char 0 of p.418 outside the span — the
+    // session-22 Takwir class; print count 26 = Tanzil surah-88); Majma vol 10
+    // pp.717-722 (head TOP p.717, 87 refs pp.719-722 incl. 87:18 max surfaced,
+    // Ghashiyah head opens p.723 431-byte pure head page — no cut); Mizan vol
+    // 20 pp.263-272 (HEAD_CUT '( سورة الأعلى' — same needle as END_CUT[86] one
+    // line two roles; END_CUT '( سورة الغاشية' char 224 of p.272, print count
+    // 26 parsed from the wa-prefixed compound 'ست وعشرون'; NEXT_OPENER (88,1)).
+    // Sunni fill 57 fetches with ZERO new upstream 404s (the eleven documented
+    // keys are all pre-87, retried, honest); Qummi 13 anchored + 5 merged
+    // recoveries 87:5/10/11/16/17 = 18/19 (ONE honest gap 87:2); Majma
+    // 11 anchored + 8 merged = 19/19; Mizan 19/19 anchored ZERO flags (the
+    // first fully-anchored Mizan span since 83).
+    assert.ok(surahs.includes("87"), "Al-A'la (87) present after session-29 onboarding");
+    const s87 = payload.surahs["87"];
+    assert.equal(s87.name_en, "Al-A'la");
+    assert.equal(s87.ayahs.length, 19);
+    assert.equal(s87.units_per_work.tafsir_tabari, 19, "tabari 19/19 (zero new upstream 404s)");
+    assert.equal(s87.units_per_work.tafsir_ibn_kathir_ar, 19, "ibn kathir 19/19 (zero new upstream 404s)");
+    assert.equal(s87.units_per_work.tafsir_qurtubi, 19, "qurtubi 19/19");
+    assert.equal(s87.units_per_work.tafsir_majma_albayan, 19, "majma 19/19 (11 anchored + 8 merged, vol 10 pp.717-722, head TOP p.717 char 6, 87:18 max surfaced ref, Ghashiyah head opens p.723)");
+    assert.equal(s87.units_per_work.tafsir_al_qummi, 18, "qummi 18/19 (13 anchored + 5 pericope-bounded merged recoveries 87:5/10/11/16/17; (416,417) head-only override — head byte-identical to OVERRIDES[86].cut, NO end cut: the marker-less Ghashiyah head sits at char 0 of p.418 outside the exact TOC plan end 417)");
+    assert.deepEqual([...s87.verses_without_unit.tafsir_al_qummi].sort((a, b) => a - b), [2], "qummi honest gap [2] (the Najaf print discusses without reproducing)");
+    assert.equal(s87.units_per_work.tafsir_al_mizan, 19, "al-mizan 19/19 (19 anchored ZERO flags — the first fully-anchored Mizan span since 83, vol 20 pp.263-272, HEAD_CUT at A'la head p.263 + END_CUT at Ghashiyah head p.272)");
+    assert.equal((s87.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 87 (key omitted when gapless)");
+    assert.equal(s87.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
+    assert.equal(s87.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
     // 8th work, Tafsir al-Ayyashi (phase4e): earliest riwayat-class Imami witness,
     // 7/7 on Fatihah; the Rasuli print covers surahs 1-18 only (incomplete edition,
     // honest work gaps on 19/36/55/60/67/71/72)

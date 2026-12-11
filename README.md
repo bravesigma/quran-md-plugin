@@ -30,6 +30,29 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.17.0 — Al-A'la (87) joins the KB: 26 surahs / 1,191 verses / KB 6,739 (session 29)
+
+s87 asserts cover all works: Tabari 19/19, Ibn Kathir 19/19, Qurtubi 19/19
+(ZERO new upstream 404s — the eleven documented 404s are all pre-87, retried,
+honest), Majma 19/19 (11 anchored + 8 merged, vol 10 pp.717-722, A'la head
+TOP p.717 char 6 — head-marker '(87)', 87:18 the max surfaced ref, Ghashiyah
+head opens p.723 — a 431-byte pure head page — no cut), Qummi 18/19 (13
+anchored + 5 pericope-bounded merged recoveries 87:5/10/11/16/17 — ONE honest
+gap 87:2, the Najaf print discusses without reproducing; span (416,417) with
+the head-ONLY override: the head needle byte-identical to OVERRIDES[86]["cut"]
+one line two roles, NO end cut — the TOC plan end 417 is already exact and the
+MARKER-LESS Ghashiyah head 'سُورَةُ الْغَاشِيَةٍ' sits at char 0 of p.418
+outside the span, the session-22 Takwir class; head extracted via folded
+'سوره الاعلي', the typed form count=0 — the ى->ي fold trap this session),
+Al-Mizan 19/19 (19 anchored ZERO flags — the first fully-anchored Mizan span
+since 83, vol 20 pp.263-272, HEAD_CUT '( سورة الأعلى' — same needle as
+END_CUT[86], one line two roles — plus END_CUT '( سورة الغاشية' char 224 of
+p.272, print count 26 = Tanzil surah-88 count parsed from the wa-prefixed
+compound 'ست وعشرون', NEXT_OPENER (88,1); zero honest gaps), Kenz/Ayyashi 0 =
+honest work-scope. Ayah count derived from the pinned Tanzil substrate FIRST
+(19 ayat; all three print heads agree); scaffold gate 19/19, zero mismatches.
+v0.16.0 -> 0.17.0; suite 9/9 PASS.
+
 ## v0.16.0 — At-Tariq (86) joins the KB: 25 surahs / 1,172 verses / KB 6,626 (session 28)
 
 s86 asserts cover all works: Tabari 17/17, Qurtubi 17/17, Ibn Kathir 16/17
