@@ -30,6 +30,27 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.15.0 — Al-Buruj (85) joins the KB: 24 surahs / 1,155 verses / KB 6,525 (session 27)
+
+s85 asserts cover all works: Tabari 22/22, Ibn Kathir 22/22, Qurtubi 22/22
+(ZERO new upstream 404s — the eleven documented 404s are all pre-85, retried,
+honest), Majma 22/22 (14 anchored + 8 merged, vol 10 pp.703-711, Buruj head
+TOP p.703 — a 461-byte pure head page — 85:22 the LAST ayah on p.711, Tariq
+head opens p.712, no cut), Qummi 14/22 (11 anchored + 3 pericope-bounded
+merged recoveries; span (413,415) with the head-cut needle byte-identical to
+OVERRIDES[84]["cut"] one line two roles, plus the cut at the TARIQ head
+'86 سُورَةُ الطَّارِقِ مَكِّيَّةٌ' char 248 of p.415 — print count 17 =
+Tanzil surah-86 count; the session-26 queue note's "A'la" label was a
+mislabel — both needles extracted programmatically via folded-coordinate
+back-mapping, typed forms count=0; 8 honest gaps 6/7/9/16/17/18/19/20 — the
+Najaf print discusses without reproducing), Al-Mizan 22/22 (18 anchored +
+4 merged, vol 20 pp.247-257, HEAD_CUT '( سورة البروج' — same needle as
+END_CUT[84], one line two roles — plus END_CUT '( سورة الطارق' char 1257 of
+p.257, print count 17 = Tanzil surah-86 count, NEXT_OPENER (86,1); zero
+honest gaps), Kenz/Ayyashi 0 = honest work-scope. Ayah count derived from
+the pinned Tanzil substrate FIRST (22 ayat; all three print heads agree);
+scaffold gate 22/22, zero mismatches. v0.14.0 -> 0.15.0; suite 9/9 PASS.
+
 ## v0.14.0 — Al-Inshiqaq (84) joins the KB: 23 surahs / 1,133 verses / KB 6,401 (session 26)
 
 s84 asserts cover all works: Tabari 25/25, Ibn Kathir 25/25, Qurtubi 25/25
