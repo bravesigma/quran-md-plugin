@@ -30,6 +30,36 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.19.0 — Al-Fajr (89) joins the KB: 28 surahs / 1,247 verses / KB 7,070 (session 31)
+
+s89 asserts cover all works: Tabari 30/30, Ibn Kathir 30/30, Qurtubi 30/30
+(ZERO new upstream 404s — the eleven documented 404s are all pre-89, retried,
+honest), Majma 30/30 (18 anchored + 12 merged, vol 10 pp.730-742, Fajr head
+TOP p.730 char 6 — head-marker '(89)', a 671-byte pure head page, first walk
+to p.742 stopped with 89 refs still running and was extended once, Balad head
+opens p.743 — a 495-byte pure head page — no cut), Qummi 26/30 (22 anchored +
+4 pericope-bounded merged recoveries — FOUR honest gaps 89:11/89:12/89:13/89:24
+deepEqual, the Najaf print discusses without reproducing; span (419,422) with
+the marker'd head '89 سُورَةُ الْفَجْرِ مَكِّيَّةٌ' MID-p.419 char 1059 (the
+session-30 pinned evidence, extracted via folded coordinates, typed forms
+count=0 — the documented extract-never-type trap; the 88:22-26 tail precedes
+on the same page -> "head" key keep-FROM-needle, the session-23 surah-81
+class) + cut at the Balad head '90 سُورَةُ الْبَلَدِ مَكِّيّةٌ' MID-p.422
+char 740 (print count 20 = Tanzil surah-90 count; the 89:27-30 pericope
+TOC-starts the SAME page p.422), both needles count=1 in the pp.419-422 blob,
+leak-check p.423 clean), Al-Mizan 30/30 (22 anchored + 4 merged 89:7/11/12/26,
+vol 20 pp.277-288, HEAD_CUT '( سورة الفجر' — same needle as END_CUT[88], one
+line two roles, byte-identity asserted — plus END_CUT '( سورة البلد' char 444
+of p.288 MID-PAGE, print count 20 = Tanzil surah-90 count, NEXT_OPENER (90,1);
+zero honest gaps), Kenz/Ayyashi 0 = honest work-scope. Ayah count derived from
+the pinned Tanzil substrate FIRST (30 ayat; all three print heads agree);
+scaffold gate 30/30, zero mismatches, mushaf pages 593-594. The Sunni
+text-substrate rebuild ran BEFORE the eshia fetches (the Mizan fetcher
+self-seeds its per-verse targets from the Sunni text/ substrates — an initial
+0/30 Mizan pass diagnosed the self-seeding order and the session-30 chain
+order was preserved). Consolidated pre-fetch gate 24/24 PASS before any fetch.
+v0.18.0 -> 0.19.0; suite 9/9 PASS.
+
 ## v0.18.0 — Al-Ghashiyah (88) joins the KB: 27 surahs / 1,217 verses / KB 6,894 (session 30)
 
 s88 asserts cover all works: Tabari 26/26, Ibn Kathir 26/26, Qurtubi 26/26

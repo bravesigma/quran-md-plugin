@@ -503,6 +503,47 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal((s88.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 88 (key omitted when gapless)");
     assert.equal(s88.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
     assert.equal(s88.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+    // Surah 89 (Al-Fajr) onboarded 2026-12-11 (session 31): ayah count derived
+    // from the pinned Tanzil substrate FIRST (sura index=89 -> 30 ayat) — all
+    // three print heads agree (Qummi MARKER'D '89 سُورَةُ الْفَجْرِ مَكِّيَّةٌ
+    // آيَاتُهَا ثَلاثُونَ 30' MID-p.419 char 1059 — the session-30 pinned
+    // evidence, extracted via folded coordinates, typed forms count=0, the
+    // documented extract-never-type trap; Majma '(89) سورة الفجر مكية و آياتها
+    // ثلاثون' TOP p.730 head-marker char 6 (671-byte pure head page, session-30
+    // evidence); Mizan '( سورة الفجر مكية وهي ثلاثون آية )' char 951 MID-p.277);
+    // scaffold 30/30 fold-verified zero mismatches, mushaf pages 593-594. Spans
+    // probe-walked BEFORE fetch: Qummi (419,422) — the 88:22-26 tail precedes the
+    // marker'd Fajr head MID-p.419 -> "head" key (keep-FROM-needle, the
+    // session-23 surah-81 class) + hi=422 with cut at the Balad head '90 سُورَةُ
+    // الْبَلَدِ مَكِّيّةٌ آيَاتُهَا عِشْرُونَ 20' MID-p.422 char 740 (print count
+    // 20 = Tanzil surah-90; the 89:27-30 pericope TOC-starts p.422); both
+    // needles count=1 in the pp.419-422 blob, leak-check p.423 clean; Majma vol 10
+    // pp.730-742 (head TOP p.730, refs pp.732-742, first walk stopped p.742 with
+    // 89 refs running and was extended once, Balad head opens p.743 495-byte pure
+    // head page — no cut); Mizan vol 20 pp.277-288 (HEAD_CUT '( سورة الفجر' —
+    // same needle as END_CUT[88] one line two roles, byte-identity asserted;
+    // END_CUT '( سورة البلد' char 444 of p.288 MID-PAGE; NEXT_OPENER (90,1)).
+    // Sunni fill 90 fetches with ZERO new upstream 404s (the eleven documented
+    // keys are all pre-89, retried, honest); the Sunni text-substrate rebuild ran
+    // BEFORE the eshia fetches (the Mizan fetcher self-seeds its per-verse
+    // targets from the Sunni text/ substrates); Qummi 22 anchored + 4 merged
+    // recoveries = 26/30 (FOUR honest gaps 89:11/89:12/89:13/89:24); Majma
+    // 18 anchored + 12 merged = 30/30; Mizan 22 anchored + 4 merged
+    // 89:7/11/12/26 = 30/30.
+    assert.ok(surahs.includes("89"), "Al-Fajr (89) present after session-31 onboarding");
+    const s89 = payload.surahs["89"];
+    assert.equal(s89.name_en, "Al-Fajr");
+    assert.equal(s89.ayahs.length, 30);
+    assert.equal(s89.units_per_work.tafsir_tabari, 30, "tabari 30/30 (zero new upstream 404s)");
+    assert.equal(s89.units_per_work.tafsir_ibn_kathir_ar, 30, "ibn kathir 30/30 (zero new upstream 404s)");
+    assert.equal(s89.units_per_work.tafsir_qurtubi, 30, "qurtubi 30/30");
+    assert.equal(s89.units_per_work.tafsir_majma_albayan, 30, "majma 30/30 (18 anchored + 12 merged, vol 10 pp.730-742, head TOP p.730 char 6, Balad head opens p.743 495-byte pure head page)");
+    assert.equal(s89.units_per_work.tafsir_al_qummi, 26, "qummi 26/30 (22 anchored + 4 pericope-bounded merged recoveries; (419,422) override — head '89 سُورَةُ الْفَجْرِ مَكِّيَّةٌ' MID-p.419 char 1059 (marker'd, keep-FROM-needle: the 88:22-26 tail precedes), cut at the Balad head '90 سُورَةُ الْبَلَدِ مَكِّيّةٌ' MID-p.422 char 740)");
+    assert.deepEqual([...s89.verses_without_unit.tafsir_al_qummi].sort((a, b) => a - b), [11, 12, 13, 24], "qummi honest gaps [11,12,13,24] (the Najaf print discusses without reproducing)");
+    assert.equal(s89.units_per_work.tafsir_al_mizan, 30, "al-mizan 30/30 (22 anchored + 4 merged 89:7/11/12/26, vol 20 pp.277-288, HEAD_CUT at Fajr head p.277 + END_CUT at Balad head p.288 MID-PAGE)");
+    assert.equal((s89.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 89 (key omitted when gapless)");
+    assert.equal(s89.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
+    assert.equal(s89.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
     // 8th work, Tafsir al-Ayyashi (phase4e): earliest riwayat-class Imami witness,
     // 7/7 on Fatihah; the Rasuli print covers surahs 1-18 only (incomplete edition,
     // honest work gaps on 19/36/55/60/67/71/72)
