@@ -30,6 +30,32 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.18.0 — Al-Ghashiyah (88) joins the KB: 27 surahs / 1,217 verses / KB 6,894 (session 30)
+
+s88 asserts cover all works: Tabari 26/26, Ibn Kathir 26/26, Qurtubi 26/26
+(ZERO new upstream 404s — the eleven documented 404s are all pre-88, retried,
+honest), Majma 26/26 (16 anchored + 10 merged, vol 10 pp.723-729, Ghashiyah
+head TOP p.723 char 6 — head-marker '(88)', 88:26 the LAST ayah surfaced on
+p.729, Fajr head opens p.730 — a 671-byte pure head page — no cut), Qummi
+25/26 (23 anchored + 2 pericope-bounded merged recoveries 88:9/88:12 — ONE
+honest gap 88:10, the Najaf print discusses without reproducing; span (418,419)
+with NO head key — the MARKER-LESS Ghashiyah head 'سُورَةُ الْغَاشِيَةٍ'
+sits at CHAR 0 of served p.418 with nothing preceding it, the session-22
+Takwir class, extracted via folded 'سوره الغاشيه', typed forms count=0 —
+the documented extract-never-type trap; the Fajr head
+'89 سُورَةُ الْفَجْرِ مَكِّيَّةٌ' sits MID-p.419 char 1059 (print count 30
+= Tanzil surah-89 count; the Fajr pericope 1-5 TOC-starts the SAME page) ->
+hi=419 (belt-and-suspenders: the TOC plan end is already 419) + cut needle,
+both needles count=1 in the pp.418-419 blob, leak-check pp.420+ clean),
+Al-Mizan 26/26 (23 anchored + 3 merged 88:6/7/10, vol 20 pp.272-277,
+HEAD_CUT '( سورة الغاشية' — same needle as END_CUT[87], one line two roles,
+byte-identity asserted — plus END_CUT '( سورة الفجر' char 951 of p.277
+MID-PAGE, print count 30 = Tanzil surah-89 count, NEXT_OPENER (89,1); zero
+honest gaps), Kenz/Ayyashi 0 = honest work-scope. Ayah count derived from the
+pinned Tanzil substrate FIRST (26 ayat; all three print heads agree); scaffold
+gate 26/26, zero mismatches. Consolidated pre-fetch gate 24/24 PASS before any
+fetch. v0.17.0 -> 0.18.0; suite 9/9 PASS.
+
 ## v0.17.0 — Al-A'la (87) joins the KB: 26 surahs / 1,191 verses / KB 6,739 (session 29)
 
 s87 asserts cover all works: Tabari 19/19, Ibn Kathir 19/19, Qurtubi 19/19
