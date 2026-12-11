@@ -312,6 +312,43 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.deepEqual([...s83.verses_without_unit.tafsir_al_mizan].sort((a, b) => a - b), [5, 16], "mizan honest gaps [5 (no >=2-word run), 16 (non-contiguous)]");
     assert.equal(s83.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
     assert.equal(s83.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+    // Surah 84 (Al-Inshiqaq) onboarded 2026-12-11 (session 26): ayah count derived
+    // from the pinned Tanzil substrate FIRST (sura index=84 -> 25 ayat) — all three
+    // print heads agree (Qummi '84' marker + 'سُورَةُ الْإِنْشِقَاقِ مَكِّيَّةٌ
+    // آيَاتُهَا خَمْسٌ وَ عِشْرُونَ 25' MID-p.412 char 892 via folded-coordinate
+    // extraction — typed forms count=0, the diacritic-order trap; Majma '(84) سورة
+    // انشقت مكية و آياتها خمس و عشرون (25)' TOP p.695 char 16 — the print's own
+    // apparatus transparently notes the 22/25 Basri-Shami count variant, the
+    // substrate count governs; Mizan '( سورة الانشقاق مكية وهي خمس وعشرون آية )'
+    // char 1241 MID-p.240); scaffold 25/25 fold-verified zero mismatches, mushaf
+    // page 589. Spans probe-walked BEFORE fetch: Qummi (412,413) — the 84 head sits
+    // MID-p.412 with the 83 بحث tail preceding -> head-cut needle byte-identical to
+    // OVERRIDES[83].cut (one line two roles, asserted by probe), AND 84 commentary
+    // runs through p.413 up to the Buruj head '85 سُورَةُ الْبُرُوجِ مَكِّيَّةٌ' at
+    // orig char 1612 -> hi=413 + cut needle (keep-BEFORE); BOTH needles extracted
+    // programmatically via folded-coordinate back-mapping, count=1 pre-fetch gate
+    // PASS; Majma vol 10 pp.695-702 (head TOP p.695, Buruj head opens p.703 — a
+    // 461-byte PURE head page, zero 84 content — no cut); Mizan vol 20 pp.240-247
+    // (HEAD_CUT '( سورة الانشقاق' — same needle as END_CUT[83] one line two roles;
+    // END_CUT '( سورة البروج' char 1479 of p.247, print count 22 = Tanzil surah-85
+    // count; NEXT_OPENER (85,1)). Sunni fill 75 fetches with ZERO new 404s; Qummi
+    // 15 anchored + 10 merged recoveries = 25/25 ZERO honest gaps (SECOND
+    // full-Qummi surah after 83); Majma 12 anchored + 13 merged = 25/25; Mizan
+    // honest gap 84:11 (no >=2-word printable run).
+    assert.ok(surahs.includes("84"), "Al-Inshiqaq (84) present after session-26 onboarding");
+    const s84 = payload.surahs["84"];
+    assert.equal(s84.name_en, "Al-Inshiqaq");
+    assert.equal(s84.ayahs.length, 25);
+    assert.equal(s84.units_per_work.tafsir_tabari, 25, "tabari 25/25 (zero new upstream 404s)");
+    assert.equal(s84.units_per_work.tafsir_ibn_kathir_ar, 25, "ibn kathir 25/25");
+    assert.equal(s84.units_per_work.tafsir_qurtubi, 25, "qurtubi 25/25");
+    assert.equal(s84.units_per_work.tafsir_majma_albayan, 25, "majma 25/25 (12 anchored + 13 merged, vol 10 pp.695-702, head TOP p.695, Buruj head opens p.703 461-byte pure head page)");
+    assert.equal(s84.units_per_work.tafsir_al_qummi, 25, "qummi 25/25 (15 anchored + 10 pericope-bounded merged recoveries, ZERO honest gaps — SECOND full-Qummi surah after 83; (412,413) head-cut byte-identical to OVERRIDES[83].cut + cut at the Buruj head char 1612 of p.413)");
+    assert.equal((s84.verses_without_unit.tafsir_al_qummi || []).length, 0, "qummi zero honest gaps on surah 84 (key omitted when gapless)");
+    assert.equal(s84.units_per_work.tafsir_al_mizan, 24, "al-mizan 24/25 (23 anchored + 1 merged, vol 20 pp.240-247, HEAD_CUT at Inshiqaq head p.240 + END_CUT at Buruj head p.247)");
+    assert.deepEqual([...s84.verses_without_unit.tafsir_al_mizan].sort((a, b) => a - b), [11], "mizan honest gap [11 (no >=2-word printable run)]");
+    assert.equal(s84.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
+    assert.equal(s84.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
     // 8th work, Tafsir al-Ayyashi (phase4e): earliest riwayat-class Imami witness,
     // 7/7 on Fatihah; the Rasuli print covers surahs 1-18 only (incomplete edition,
     // honest work gaps on 19/36/55/60/67/71/72)

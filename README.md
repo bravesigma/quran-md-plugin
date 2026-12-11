@@ -30,6 +30,44 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.14.0 — Al-Inshiqaq (84) joins the KB: 23 surahs / 1,133 verses / KB 6,401 (session 26)
+
+s84 asserts cover all works: Tabari 25/25, Ibn Kathir 25/25, Qurtubi 25/25
+(ZERO new upstream 404s), Majma 25/25 (12 anchored + 13 merged, vol 10
+pp.695-702, Inshiqaq head TOP p.695, Buruj head opens p.703 — a 461-byte pure
+head page with zero 84 content, no cut), Qummi 25/25 (15 anchored + 10
+pericope-bounded merged recoveries, ZERO honest gaps — SECOND full-Qummi
+surah after 83; span (412,413) with the head-cut needle byte-identical to
+OVERRIDES[83]["cut"] one line two roles, plus the cut at the Buruj head
+'85 سُورَةُ الْبُرُوجِ مَكِّيَّةٌ' char 1612 of p.413 — both needles extracted
+programmatically via folded-coordinate back-mapping, typed forms count=0),
+Al-Mizan 24/25 (23 anchored + 1 merged, vol 20 pp.240-247, HEAD_CUT
+'( سورة الانشقاق' — same needle as END_CUT[83], one line two roles — plus
+END_CUT '( سورة البروج' char 1479 of p.247, print count 22 = Tanzil surah-85
+count, NEXT_OPENER (85,1); honest gap 84:11), Kenz/Ayyashi 0 = honest
+work-scope. Ayah count derived from the pinned Tanzil substrate FIRST (25
+ayat; all three print heads agree — Majma's own apparatus transparently
+notes the 22/25 Basri-Shami count variant, the substrate governs); scaffold
+gate 25/25, zero mismatches. v0.13.0 -> 0.14.0; suite 9/9 PASS.
+
+## v0.13.0 — Al-Mutaffifin (83) joins the KB: 22 surahs / 1,108 verses / KB 6,252 (session 25)
+
+s83 asserts cover all works: Tabari 36/36, Ibn Kathir 36/36, Qurtubi 36/36
+(ZERO new upstream 404s), Majma 36/36 (23 anchored + 13 merged, vol 10
+pp.685-694, Mutaffifin head TOP p.685, 83:36 the LAST ayah, Inshiqaq head
+opens p.695 — no cut), Qummi 36/36 (24 anchored + 12 pericope-bounded merged
+recoveries, ZERO honest gaps — first full-Qummi surah since 4; span (410,412)
+with the head-cut at the Mutaffifin head MID-p.410 after the 82 theology tail
++ the cut at the Inshiqaq head char 895 of p.412 — both needles extracted
+programmatically via folded-coordinate back-mapping, typed forms count=0),
+Al-Mizan 34/36 (32 anchored + 2 merged, vol 20 pp.229-240, HEAD_CUT
+'( سورة المطففين' — same needle as END_CUT[82], one line two roles — plus
+END_CUT '( سورة الانشقاق' char 1241 of p.240, print count 25 = Tanzil
+surah-84 count, NEXT_OPENER (84,1); honest gaps 83:5 + 83:16), Kenz/Ayyashi
+0 = honest work-scope. Ayah count derived from the pinned Tanzil substrate
+FIRST (36 ayat; all three print heads agree); scaffold gate 36/36, zero
+mismatches. v0.12.0 -> 0.13.0; suite 9/9 PASS.
+
 ## v0.12.0 — Al-Infitar (82) joins the KB: 21 surahs / 1,072 verses / KB 6,038 (session 24)
 
 s82 asserts cover all works: Tabari 18/19 (82:2 upstream by_ayah 404 — retried +
