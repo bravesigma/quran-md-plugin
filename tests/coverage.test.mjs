@@ -615,6 +615,49 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal((s91.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 91 (key omitted when gapless)");
     assert.equal(s91.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
     assert.equal(s91.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+    // Session 34 (2026-12-13): Al-Layl (92) joins the KB — 31 surahs /
+    // 1,303 verses / KB 7,397. Ayah count 21 (substrate-derived FIRST, all
+    // three print heads agree: Qummi MARKER'D '92 سُورَةُ اللَّيْلِ
+    // مَكِّيَّةٌ آيَاتُهَا إِحْدَى وَ عِشْرُونَ 21' MID-p.425 char 143 —
+    // the needle BYTE-IDENTICAL to OVERRIDES[91].cut one line two roles,
+    // Majma '(92) سورة الليل مكية و آياتها إحدى و عشر' TOP p.757 — the
+    // print's own head-line 'إحدى و عشر' (11) is an upstream print anomaly,
+    // Tanzil surah-92 = 21, informational only, Mizan '( سورة الليل مكية
+    // وهي إحدى وعشرون آية )' char 694 MID-p.301).
+    // Sunni fill 63 fetches with ZERO new upstream 404s (the twelve
+    // documented 404/empty keys are all pre-92, retried, honest); Qummi
+    // 15 anchored with SIX honest gaps 92:4/92:6/92:9/92:13/92:18/92:21
+    // kept (the cat2 merged recovery was attempted 2026-12-13 and none of
+    // the six pericopes is inside the cached pp.425-426 span; head-ONLY
+    // override, the session-32 surah-90 class: the MARKER'D Layl head sits
+    // MID-p.425 with the 91:14-15 tail preceding (keep-FROM-needle), NO hi
+    // override, NO end cut — the MARKER-LESS Dhuha head 'سُورَةُ الضُّحَى
+    // مَكِّيَّةٌ' (print count 11 = Tanzil surah-93) sits at CHAR 0 of
+    // p.427 OUTSIDE the TOC plan end 426; the folded Dhuha needle is
+    // 'سوره الضحي' — the documented ى->ي fold trap, extract-never-type);
+    // Majma 9 anchored + 12 merged = 21/21 (vol 10 pp.757-761, Layl head
+    // TOP p.757 — a 313-byte pure head page — refs pp.759-761 incl. 92:20
+    // the LAST ayah surfaced on p.761, Dhuha head opens p.762 — a 510-byte
+    // pure head page — no cut); Mizan 17 anchored + 4 merged 92:5/92:8/
+    // 92:9/92:10 = 21/21 (vol 20 pp.301-309, HEAD_CUT one line two roles
+    // with END_CUT[91], END_CUT at the Dhuha head p.309 MID-PAGE char 1105,
+    // NEXT_OPENER (93,1)).
+    assert.ok(surahs.includes("92"), "Al-Layl (92) present after session-34 onboarding");
+    const s92 = payload.surahs["92"];
+    assert.equal(s92.name_en, "Al-Layl");
+    assert.equal(s92.ayahs.length, 21);
+    assert.equal(s92.units_per_work.tafsir_tabari, 21, "tabari 21/21 (zero new upstream 404s)");
+    assert.equal(s92.units_per_work.tafsir_ibn_kathir_ar, 21, "ibn kathir 21/21 (zero new upstream 404s)");
+    assert.equal(s92.units_per_work.tafsir_qurtubi, 21, "qurtubi 21/21");
+    assert.equal(s92.units_per_work.tafsir_majma_albayan, 21, "majma 21/21 (9 anchored + 12 merged 92:1/2/3/6/8/9/11/13/16/17/19/21, vol 10 pp.757-761, head TOP p.757 char 6 — a 313-byte pure head page, refs pp.759-761 incl. 92:20 the LAST ayah surfaced on p.761, Dhuha head opens p.762 510-byte pure head page — no cut)");
+    assert.equal(s92.units_per_work.tafsir_al_qummi, 15, "qummi 15/21 (15 anchored 'ns'; head-ONLY override (session-32 surah-90 class) — MARKER'D Layl head '92 سُورَةُ اللَّيْلِ مَكِّيَّةٌ' MID-p.425 char 143 (print count 21 = Tanzil surah-92), the needle BYTE-IDENTICAL to OVERRIDES[91].cut one line two roles, keep-FROM-needle with the 91:14-15 tail preceding, NO hi override, NO end cut — the MARKER-LESS Dhuha head 'سُورَةُ الضُّحَى مَكِّيَّةٌ' (print count 11 = Tanzil surah-93) sits at CHAR 0 of p.427 OUTSIDE the TOC plan end 426; head needle count=1 in the pp.425-426 blob)");
+    assert.deepEqual([...s92.verses_without_unit.tafsir_al_qummi].sort((a, b) => a - b), [4, 6, 9, 13, 18, 21], "qummi honest gaps [4,6,9,13,18,21] deepEqual (cat2 merged recovery attempted 2026-12-13, none of the six pericopes is inside the cached pp.425-426 span)");
+    assert.equal(s92.units_per_work.tafsir_al_mizan, 21, "al-mizan 21/21 (17 anchored + 4 merged 92:5/92:8/92:9/92:10, vol 20 pp.301-309, HEAD_CUT at Layl head p.301 MID-PAGE char 694 one line two roles with END_CUT[91], END_CUT at Dhuha head p.309 MID-PAGE char 1105, NEXT_OPENER (93,1))");
+    assert.equal((s92.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 92 (key omitted when gapless)");
+    assert.equal((s92.verses_without_unit.tafsir_majma_albayan || []).length, 0, "majma zero honest gaps on surah 92 (key omitted when gapless)");
+    assert.equal(s92.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
+    assert.equal(s92.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+
     // 8th work, Tafsir al-Ayyashi (phase4e): earliest riwayat-class Imami witness,
     // 7/7 on Fatihah; the Rasuli print covers surahs 1-18 only (incomplete edition,
     // honest work gaps on 19/36/55/60/67/71/72)

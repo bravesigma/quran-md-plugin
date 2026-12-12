@@ -30,6 +30,39 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.22.0 — Al-Layl (92) joins the KB: 31 surahs / 1,303 verses / KB 7,397 (session 34)
+
+s92 asserts cover all works: Tabari 21/21, Ibn Kathir 21/21, Qurtubi 21/21
+(ZERO new upstream 404s — the twelve documented 404/empty keys are all pre-92,
+retried, honest), Majma 21/21 (9 anchored + 12 merged, vol 10 pp.757-761,
+Layl head TOP p.757 — a 313-byte pure head page — refs pp.759-761 incl. 92:20
+the LAST ayah surfaced on p.761, Dhuha head opens p.762 — a 510-byte pure head
+page — no cut; the print's own Layl head-line 'إحدى و عشر' (11) is an upstream
+print anomaly, Tanzil surah-92 = 21, informational only), Qummi 15/21 (15
+anchored + SIX honest gaps 92:4/6/9/13/18/21 kept — the cat2 merged recovery
+was attempted 2026-12-13 and none of the six pericopes is inside the cached
+pp.425-426 span; head-ONLY override, the session-32 surah-90 class — the
+MARKER'D Layl head sits MID-p.425 char 143 (print count 21 = Tanzil surah-92),
+the needle BYTE-IDENTICAL to OVERRIDES[91].cut one line two roles, NO hi
+override, NO end cut — the MARKER-LESS Dhuha head 'سُورَةُ الضُّحَى مَكِّيَّةٌ'
+(print count 11 = Tanzil surah-93) sits at CHAR 0 of p.427 OUTSIDE the TOC
+plan end 426; the folded Dhuha needle is 'سوره الضحي' — the documented
+ى->ي fold trap, extract-never-type; honest gaps deepEqual [4,6,9,13,18,21]),
+Al-Mizan 21/21 (17 anchored + 4 merged 92:5/8/9/10, vol 20 pp.301-309,
+HEAD_CUT one line two roles with END_CUT[91], END_CUT at the Dhuha head p.309
+MID-PAGE char 1105, NEXT_OPENER (93,1)), Kenz/Ayyashi 0 = honest work-scope.
+Ayah count 21 derived from the pinned Tanzil substrate FIRST; all three print
+heads agree; scaffold 21/21 fold-verified zero mismatches, metadata
+Al-Layl/الليل mushaf pages 595-596; pre-fetch gate 23/23 PASS
+(prefetch_gate_s92.py) BEFORE any fetch; the documented fetch-re-segmentation
+GOTCHA hit and was handled (298 drifted segments reverted via git checkout
+raw/, only the surah-92 report/plan entries re-merged, recovery script
+recover_s92_eshia.py persisted, covering ALL THREE eshia sources).
+verify.py G1-G6 PASS (1,303 raw files); QA battery re-baselined
+(1,303/1,271/31) ALL PASS with a new surah-92 integrity block; SFT train
+1,250 -> 1,271 (+21, surah 92 = TRAIN split), flats 1,271/32/364/32. DPO/probe
+deliberately untouched (documented policy).
+
 ## v0.21.0 — Ash-Shams (91) joins the KB: 30 surahs / 1,282 verses / KB 7,277 (session 33)
 
 s91 asserts cover all works: Tabari 15/15, Ibn Kathir 15/15, Qurtubi 15/15
