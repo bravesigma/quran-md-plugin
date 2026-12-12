@@ -30,6 +30,39 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.21.0 — Ash-Shams (91) joins the KB: 30 surahs / 1,282 verses / KB 7,277 (session 33)
+
+s91 asserts cover all works: Tabari 15/15, Ibn Kathir 15/15, Qurtubi 15/15
+(ZERO new upstream 404s — the twelve documented 404/empty keys are all pre-91,
+retried, honest), Majma 15/15 (5 anchored + 10 merged, vol 10 pp.752-756,
+Shams head TOP p.752 char 6, refs pp.753-756 incl. 91:13/14 the LAST ayahs
+surfaced on p.756, Layl head opens p.757 — a 313-byte pure head page — no cut;
+the print's own Layl head-line 'إحدى و عشر' (11) is an upstream print anomaly,
+Tanzil surah-92 = 21, informational only), Qummi 12/15 (12 anchored with 3
+honest gaps [5,6,13] asserted deepEqual — the cat2 merged recovery was
+attempted 2026-12-13 and none of the three is recoverable from the cached
+span; head+cut override, the session-23 surah-81 class with a SPILL TWIST: the
+TOC plan (424,424) under-counts the 91:14-15 tail which spills onto p.425 up
+to the MARKER'D Layl head '92 سُورَةُ اللَّيْلِ مَكِّيَّةٌ' at orig char 146
+(print 21 = Tanzil surah-92) -> hi=425 + keep-TO cut at the Layl needle,
+byte-identical to the future OVERRIDES[92].head — one line two roles; the
+MARKER-LESS Shams head 'سُورَةُ الشَّمْسِ مَكِّيَّةٌ آيَاتُهَا خَمْسَ
+عَشْرَةَ 15' sits at CHAR 0 of p.424, print count 15 = Tanzil surah-91; both
+needles count=1 in the pp.424-425 blob, leak-checks clean), Al-Mizan 15/15
+(13 anchored + 2 merged 91:5/91:6, vol 20 pp.295-301, HEAD_CUT '( سورة الشمس'
+char 1194 of p.295 MID-PAGE — the same needle as END_CUT[90], one line two
+roles, byte-identity asserted — + END_CUT '( سورة الليل' char 694 of p.301
+MID-PAGE, NEXT_OPENER (92,1), both needles count=1 in the pp.295-301 blob
+pre-fetch gate PASS), Kenz/Ayyashi 0 = honest work-scope. Data session 33:
++87 units, deltas reconcile exactly; the Qummi fetch re-segmentation GOTCHA
+hit (314 drifted committed segments — pages served differently than the
+committed cache) and was handled per the documented procedure: git checkout
+raw/ reverted the drift, only the surah-91 report/plan entries re-merged
+(recover_s91_qummi.py). verify.py G1-G6 PASS (1,282 raw files); QA battery
+re-baselined (1,282/1,250/30) ALL PASS with a new surah-91 integrity block;
+SFT 1,235 -> 1,250 (+15, TRAIN_SURAHS +91). 9/9 tests PASS.
+
+
 ## v0.20.0 — Al-Balad (90) joins the KB: 29 surahs / 1,267 verses / KB 7,190 (session 32)
 
 s90 asserts cover all works: Tabari 20/20, Ibn Kathir 20/20, Qurtubi 20/20

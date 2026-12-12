@@ -579,6 +579,42 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal((s90.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 90 (key omitted when gapless)");
     assert.equal(s90.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
     assert.equal(s90.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+    // Session 33 (2026-12-13): Ash-Shams (91) joins the KB — 30 surahs /
+    // 1,282 verses / KB 7,277. Ayah count 15 (substrate-derived FIRST, all
+    // three print heads agree: Qummi MARKER-LESS 'سُورَةُ الشَّمْسِ
+    // مَكِّيَّةٌ آيَاتُهَا خَمْسَ عَشْرَةَ 15' at CHAR 0 of p.424 — the
+    // session-32 pinned evidence re-verified by the probe, Majma '(91)
+    // سورة الشمس مكية و آياتها خمس عشرة' TOP p.752 char 6, Mizan
+    // '( سورة الشمس مكية وهي خمس عشرة آية )' char 1194 MID-p.295).
+    // Sunni fill 45 fetches with ZERO new upstream 404s (the twelve
+    // documented 404/empty keys are all pre-91, retried, honest); Qummi
+    // 12 anchored with 3 honest gaps 91:5/91:6/91:13 kept (the cat2 merged
+    // recovery was attempted 2026-12-13 and none of the three is
+    // recoverable — the print's TOC pericope for these verses is not inside
+    // the cached pp.424-425 span; head+cut override, the session-23 surah-81
+    // class with a SPILL TWIST: the TOC plan (424,424) under-counts the
+    // 91:14-15 tail which spills onto p.425 up to the MARKER'D Layl head
+    // '92 سُورَةُ اللَّيْلِ مَكِّيَّةٌ' at orig char 146 -> hi=425 + keep-TO
+    // cut at the Layl needle, byte-identical to the future OVERRIDES[92].head
+    // one line two roles); Majma 5 anchored + 10 merged = 15/15 (vol 10
+    // pp.752-756, Layl head opens p.757 — a 313-byte pure head page — no
+    // cut); Mizan 13 anchored + 2 merged 91:5/91:6 = 15/15 (vol 20
+    // pp.295-301, HEAD_CUT one line two roles with END_CUT[90], END_CUT at
+    // the Layl head p.301 MID-PAGE char 694, NEXT_OPENER (92,1)).
+    assert.ok(surahs.includes("91"), "Ash-Shams (91) present after session-33 onboarding");
+    const s91 = payload.surahs["91"];
+    assert.equal(s91.name_en, "Ash-Shams");
+    assert.equal(s91.ayahs.length, 15);
+    assert.equal(s91.units_per_work.tafsir_tabari, 15, "tabari 15/15 (zero new upstream 404s)");
+    assert.equal(s91.units_per_work.tafsir_ibn_kathir_ar, 15, "ibn kathir 15/15 (zero new upstream 404s)");
+    assert.equal(s91.units_per_work.tafsir_qurtubi, 15, "qurtubi 15/15");
+    assert.equal(s91.units_per_work.tafsir_majma_albayan, 15, "majma 15/15 (5 anchored + 10 merged, vol 10 pp.752-756, head TOP p.752 char 6, Layl head opens p.757 313-byte pure head page — no cut)");
+    assert.equal(s91.units_per_work.tafsir_al_qummi, 12, "qummi 12/15 (12 anchored; head+cut override (session-23 surah-81 class with a spill twist) — MARKER-LESS Shams head at CHAR 0 of p.424 'سُورَةُ الشَّمْسِ مَكِّيَّةٌ' (print count 15 = Tanzil surah-91), the 91:14-15 tail spills onto p.425 up to the MARKER'D Layl head '92 سُورَةُ اللَّيْلِ مَكِّيَّةٌ' at orig char 146 (print 21 = Tanzil surah-92) -> hi=425 + keep-TO cut at the Layl needle, byte-identical to the future OVERRIDES[92].head, one line two roles; both needles count=1 in the pp.424-425 blob)");
+    assert.deepEqual([...s91.verses_without_unit.tafsir_al_qummi].sort((a, b) => a - b), [5, 6, 13], "qummi honest gaps [5,6,13] deepEqual (cat2 merged recovery attempted 2026-12-13, none recoverable from the cached span)");
+    assert.equal(s91.units_per_work.tafsir_al_mizan, 15, "al-mizan 15/15 (13 anchored + 2 merged 91:5/91:6, vol 20 pp.295-301, HEAD_CUT at Shams head p.295 MID-PAGE char 1194 one line two roles with END_CUT[90], END_CUT at Layl head p.301 MID-PAGE char 694, NEXT_OPENER (92,1))");
+    assert.equal((s91.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 91 (key omitted when gapless)");
+    assert.equal(s91.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
+    assert.equal(s91.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
     // 8th work, Tafsir al-Ayyashi (phase4e): earliest riwayat-class Imami witness,
     // 7/7 on Fatihah; the Rasuli print covers surahs 1-18 only (incomplete edition,
     // honest work gaps on 19/36/55/60/67/71/72)
