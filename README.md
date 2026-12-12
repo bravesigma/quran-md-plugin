@@ -30,6 +30,34 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.23.0 — Ad-Duhaa (93) joins the KB: 32 surahs / 1,314 verses / KB 7,463 (session 35)
+
+s93 asserts cover all works: Tabari 11/11, Ibn Kathir 11/11, Qurtubi 11/11
+(ZERO new upstream 404s — the twelve documented 404/empty keys are all pre-93,
+retried, honest), Majma 11/11 (3 anchored + 8 merged 93:1/2/3/5/6/7/8/10, vol 10
+pp.762-768, Dhuha head TOP p.762 char 6 — a 510-byte pure head page — refs
+pp.764-768 incl. 93:9/93:11, Sharh head opens p.769 — a 760-byte pure head page
+— no cut; print count 11 = Tanzil surah-93, NO upstream anomaly this time),
+Qummi 11/11 with ZERO honest gaps (10 anchored + ONE cat2 merged recovery of
+93:1 — the pericope carries anchored verses 2-11 so the window opens at the
+93:2 anchored boundary, page-fallback variant NOT needed; the FIFTH full-Qummi
+surah after 83/84/86/90; hi+cut override, the session-20 surah-78 class with
+NO head key: the span's first page p.427 STARTS with the MARKER-LESS Dhuha
+head 'سُورَةُ الضُّحَى مَكِّيَّةٌ' (print count 11 = Tanzil surah-93,
+session-34 pinned evidence re-verified by the probe) and the MARKER'D Sharh
+head '94 سُورَةُ الْإِنْشِرَاحِ مَكِّيَّةٌ' (print count 8 = Tanzil surah-94,
+the print's Inshirah spelling) sits MID-p.428 at orig char 585 — the 93 tail
+(the Abu Jarud riwaya on 'ما وَدَّعَكَ رَبُّكَ وَ ما قَلى' = 93:3) SPILLS onto
+p.428 -> hi=428 + keep-TO cut at the Sharh needle, cut count=1 in the
+pp.427-428 blob, leak-checks clean), Mizan 11/11 ALL anchored, zero merged,
+zero honest gaps (vol 20 pp.309-313, HEAD_CUT at the Dhuha head p.309 MID-PAGE
+char 1105 — one line two roles with END_CUT[92], END_CUT '( سورة ألم نشرح' —
+the print's Alam-Nashrah spelling, TWO name words — p.313 MID-PAGE char 749,
+NEXT_OPENER (94,1)), Kenz/Ayyashi 0 = honest work-scope. Consolidated
+pre-fetch gate 22/22 PASS before any fetch (prefetch_gate_s93.py); probe
+artifacts saved (qummi_s93_needles.json / majma_s93_spans.json /
+mizan_s93_needles.json).
+
 ## v0.22.0 — Al-Layl (92) joins the KB: 31 surahs / 1,303 verses / KB 7,397 (session 34)
 
 s92 asserts cover all works: Tabari 21/21, Ibn Kathir 21/21, Qurtubi 21/21

@@ -658,6 +658,51 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal(s92.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
     assert.equal(s92.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
 
+    // Session 35 (2026-12-13): Ad-Duhaa (93) joins the KB — 32 surahs /
+    // 1,314 verses / KB 7,463. Ayah count 11 (substrate-derived FIRST, all
+    // three print heads agree: Qummi MARKER-LESS 'سُورَةُ الضُّحَى
+    // مَكِّيَّةٌ آيَاتُهَا إِحْدَى عَشْرَةَ 11' at CHAR 0 of p.427 —
+    // session-34 pinned evidence re-verified by the probe, Majma '(93)
+    // سورة الضحى مكية و آياتها إحدى عشرة' TOP p.762 char 6 — print count
+    // 11 = Tanzil surah-93, NO upstream anomaly this time, Mizan
+    // '( سورة الضحى مكية أو مدنية وهي إحدى عشرة آية )' char 1105 MID-p.309).
+    // Sunni fill 33 fetches with ZERO new upstream 404s (the twelve
+    // documented 404/empty keys are all pre-93, retried, honest); Qummi
+    // 10 anchored + ONE cat2 merged recovery of 93:1 RECOVERED (the
+    // pericope carries anchored verses 2-11 so the window opens at the
+    // 93:2 anchored boundary — the page-fallback variant NOT needed) =
+    // 11/11 ZERO honest gaps, the FIFTH full-Qummi surah after 83/84/86/90
+    // (hi+cut override, the session-20 surah-78 class with NO head key:
+    // the span's first page p.427 STARTS with the MARKER-LESS Dhuha head
+    // so no start truncation, and the MARKER'D Sharh head '94 سُورَةُ
+    // الْإِنْشِرَاحِ مَكِّيَّةٌ' (print count 8 = Tanzil surah-94, the
+    // print's Inshirah spelling) sits MID-p.428 at orig char 585 — the 93
+    // tail (the Abu Jarud riwaya on 'ما وَدَّعَكَ رَبُّكَ وَ ما قَلى' =
+    // 93:3) SPILLS onto p.428 -> hi=428 + keep-TO cut at the Sharh needle,
+    // count=1 in the pp.427-428 blob, leak-checks clean);
+    // Majma 3 anchored + 8 merged = 11/11 (vol 10 pp.762-768, Dhuha head
+    // TOP p.762 — a 510-byte pure head page — refs pp.764-768 incl. 93:9/
+    // 93:11, Sharh head opens p.769 — a 760-byte pure head page — no cut);
+    // Mizan 11/11 ALL anchored, zero merged, zero honest gaps (vol 20
+    // pp.309-313, HEAD_CUT one line two roles with END_CUT[92], END_CUT
+    // '( سورة ألم نشرح' — the print's Alam-Nashrah spelling, TWO name
+    // words — p.313 MID-PAGE char 749, NEXT_OPENER (94,1)).
+    assert.ok(surahs.includes("93"), "Ad-Duhaa (93) present after session-35 onboarding");
+    const s93 = payload.surahs["93"];
+    assert.equal(s93.name_en, "Ad-Duhaa");
+    assert.equal(s93.ayahs.length, 11);
+    assert.equal(s93.units_per_work.tafsir_tabari, 11, "tabari 11/11 (zero new upstream 404s)");
+    assert.equal(s93.units_per_work.tafsir_ibn_kathir_ar, 11, "ibn kathir 11/11 (zero new upstream 404s)");
+    assert.equal(s93.units_per_work.tafsir_qurtubi, 11, "qurtubi 11/11");
+    assert.equal(s93.units_per_work.tafsir_majma_albayan, 11, "majma 11/11 (3 anchored + 8 merged 93:1/2/3/5/6/7/8/10, vol 10 pp.762-768, head TOP p.762 char 6 — a 510-byte pure head page, refs pp.764-768 incl. 93:9/93:11, Sharh head opens p.769 760-byte pure head page — no cut)");
+    assert.equal(s93.units_per_work.tafsir_al_qummi, 11, "qummi 11/11 (10 anchored + ONE cat2 merged recovery of 93:1 — the pericope carries anchored verses 2-11 so the window opens at the 93:2 anchored boundary, page-fallback variant NOT needed; FIFTH full-Qummi surah after 83/84/86/90; hi+cut override (session-20 surah-78 class, NO head key) — MARKER-LESS Dhuha head at CHAR 0 of p.427 (session-34 pinned), MARKER'D Sharh head '94 سُورَةُ الْإِنْشِرَاحِ مَكِّيَّةٌ' (print count 8 = Tanzil surah-94, Inshirah spelling) MID-p.428 char 585, the 93 tail — the Abu Jarud riwaya on 93:3 — spills onto p.428 -> hi=428 + keep-TO cut, cut count=1 in the pp.427-428 blob, leak-checks clean)");
+    assert.equal((s93.verses_without_unit.tafsir_al_qummi || []).length, 0, "qummi zero honest gaps on surah 93 (93:1 RECOVERED via cat2 merged recovery; key omitted when gapless)");
+    assert.equal(s93.units_per_work.tafsir_al_mizan, 11, "al-mizan 11/11 (ALL anchored, zero merged, zero honest gaps, vol 20 pp.309-313, HEAD_CUT at Dhuha head p.309 MID-PAGE char 1105 one line two roles with END_CUT[92], END_CUT '( سورة ألم نشرح' — the print's Alam-Nashrah spelling, TWO name words — p.313 MID-PAGE char 749, NEXT_OPENER (94,1))");
+    assert.equal((s93.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 93 (key omitted when gapless)");
+    assert.equal((s93.verses_without_unit.tafsir_majma_albayan || []).length, 0, "majma zero honest gaps on surah 93 (key omitted when gapless)");
+    assert.equal(s93.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
+    assert.equal(s93.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+
     // 8th work, Tafsir al-Ayyashi (phase4e): earliest riwayat-class Imami witness,
     // 7/7 on Fatihah; the Rasuli print covers surahs 1-18 only (incomplete edition,
     // honest work gaps on 19/36/55/60/67/71/72)
