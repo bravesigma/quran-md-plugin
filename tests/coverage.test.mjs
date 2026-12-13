@@ -899,6 +899,48 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal((s99.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 99 (key omitted when gapless)");
     assert.equal(s99.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
     assert.equal(s99.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+    // Session 42 (2026-12-14): Al-'Adiyat (100) joins the KB — 39 surahs /
+    // 1,381 verses / KB 7,864. Ayah count 11 (substrate-derived FIRST, all
+    // three print heads agree: Qummi MARKER'D '100 سُورَةُ الْعَادِيَاتِ
+    // مَكِّيَّةٌ [1] 11' MID-p.434 char 255 — the [1]-digit apparatus
+    // form, Majma '(100) سورة العاديات' TOP p.801, Mizan '( سورة العاديات'
+    // char 1563 of p.344 MID-PAGE — the print titles it مدنية, an upstream
+    // print anomaly, informational only: standard view Makkan).
+    // ALL SIX fetched works GAPLESS 11/11 — the THIRD consecutive gapless
+    // surah: Sunni fill 33 fetches with ZERO new 404s; Qummi 11/11 ALL
+    // anchored on FIRST fetch — the TWELFTH full-Qummi surah after
+    // 83/84/86/90/93/94/95/96/97/98/99 via the head+hi override class (NO
+    // cut): the MARKER'D Adiyat head (BYTE-IDENTICAL to OVERRIDES[99].cut
+    // one line two roles, keep-FROM-needle head key STARTS the span with
+    // the 99:8 tail preceding) + the UNNUMBERED Qari'ah head
+    // 'سُورَةُ الْقَارِعَةِ مَكِّيَّةٌ' (print count 11 = Tanzil
+    // surah-101; no '101' marker digits, the SECOND unnumbered-head
+    // occurrence after the session-40 Zalzalah head) at CHAR 0 of p.440
+    // PAGE-TOP -> hi=439 (TOC plan end 439 agrees); UPSTREAM QUIRK: the
+    // print's TOC pericope covers ayahs 1-10 ONLY (b=10 vs Tanzil 11, the
+    // session-37/95 class) — 100:11 still anchored via content-grounded
+    // matching inside the span; Majma 8 anchored + 3 merged 100:1/100:7/
+    // 100:10 = 11/11 (vol 10 pp.801-805, Qari'ah head opens p.806 — no
+    // cut); Mizan 9 anchored + 2 merged 100:10/100:11 = 11/11 (vol 20
+    // pp.344-348, HEAD_CUT '( سورة العاديات' — one line two roles with
+    // END_CUT[99] — and END_CUT '( سورة القارعة' p.348 char 412
+    // MID-PAGE, NEXT_OPENER (101,1)).
+    assert.ok(surahs.includes("100"), "Al-'Adiyat (100) present after session-42 onboarding");
+    const s100 = payload.surahs["100"];
+    assert.equal(s100.name_en, "Al-'Adiyat");
+    assert.equal(s100.ayahs.length, 11);
+    assert.equal(s100.units_per_work.tafsir_tabari, 11, "tabari 11/11 (ZERO new upstream 404s)");
+    assert.equal(s100.units_per_work.tafsir_ibn_kathir_ar, 11, "ibn kathir 11/11");
+    assert.equal(s100.units_per_work.tafsir_qurtubi, 11, "qurtubi 11/11");
+    assert.equal(s100.units_per_work.tafsir_majma_albayan, 11, "majma 11/11 (8 anchored + 3 merged 100:1/100:7/100:10 'short/unmatchable ayah' detection limit, vol 10 pp.801-805, Adiyat head '(100) سورة العاديات' TOP p.801 char 6, refs pp.801-805 max surfaced 11, Qari'ah head opens p.806 — no cut)");
+    assert.equal((s100.verses_without_unit.tafsir_majma_albayan || []).length, 0, "majma zero honest gaps on surah 100 (key omitted when gapless)");
+    assert.equal(s100.units_per_work.tafsir_al_qummi, 11, "qummi 11/11 ALL anchored on FIRST fetch (zero honest gaps, ZERO merged recoveries needed — the TWELFTH full-Qummi surah after 83/84/86/90/93/94/95/96/97/98/99; head+hi override (NO cut): MARKER'D Adiyat head '100 سُورَةُ الْعَادِيَاتِ مَكِّيَّةٌ' (print count 11 = Tanzil surah-100, the [1]-digit apparatus form) MID-p.434 char 255 — the needle BYTE-IDENTICAL to OVERRIDES[99].cut one line two roles, keep-FROM-needle head key STARTS the span with the 99:8 tail preceding; UNNUMBERED Qari'ah head 'سُورَةُ الْقَارِعَةِ مَكِّيَّةٌ' (print count 11 = Tanzil surah-101; no '101' marker digits, the SECOND unnumbered-head occurrence after the session-40 Zalzalah head) at CHAR 0 of p.440 PAGE-TOP -> hi=439, NO cut (TOC plan end 439 agrees); head needle count=1 in the pp.434-439 blob, leak-checks clean; UPSTREAM QUIRK: the print's TOC pericope covers ayahs 1-10 ONLY (b=10 vs Tanzil 11, the session-37/95 class) — 100:11 still anchored via content-grounded matching inside the span)");
+    assert.equal((s100.verses_without_unit.tafsir_al_qummi || []).length, 0, "qummi zero honest gaps on surah 100 (key omitted when gapless)");
+    assert.equal(s100.units_per_work.tafsir_al_mizan, 11, "al-mizan 11/11 (9 anchored + 2 merged 100:10/100:11 'short/unmatchable ayah' detection limit, vol 20 pp.344-348, HEAD_CUT[100] = '( سورة العاديات' — the Adiyat head sits MID-p.344 char 1563 with the 99:8 tail preceding, byte-identical to END_CUT[99] one line two roles, the print titles Al-Adiyat مدنية an upstream print anomaly informational only: standard view Makkan, count 11 agrees; END_CUT[100] = '( سورة القارعة' char 412 of p.348 MID-PAGE — print count 11 = Tanzil surah-101, extracted never typed, NEXT_OPENER (101,1))");
+    assert.equal((s100.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 100 (key omitted when gapless)");
+    assert.equal(s100.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
+    assert.equal(s100.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+
 
 
 

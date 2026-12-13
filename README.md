@@ -30,6 +30,36 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.30.0 — Al-'Adiyat (100) joins the KB: 39 surahs / 1,381 verses / KB 7,864 (session 42)
+
+s100 asserts cover all works: the Chargers — 11 verses, 33 units, ALL SIX
+fetched works gapless (the THIRD consecutive gapless surah). Tabari/Ibn
+Kathir/Qurtubi 11/11 each (33 fetches, ZERO new upstream 404s), Qummi 11/11
+ALL anchored on FIRST fetch (zero honest gaps, ZERO merged recoveries
+needed — the TWELFTH full-Qummi surah after
+83/84/86/90/93/94/95/96/97/98/99 — the head+hi override class (NO cut):
+MARKER'D Adiyat head '100 سُورَةُ الْعَادِيَاتِ مَكِّيَّةٌ' (print count
+11 = Tanzil surah-100, the [1]-digit apparatus form) MID-p.434 char 255,
+the needle BYTE-IDENTICAL to OVERRIDES[99].cut one line two roles +
+UNNUMBERED Qari'ah head 'سُورَةُ الْقَارِعَةِ مَكِّيَّةٌ' (print count 11
+= Tanzil surah-101; no '101' marker digits, the SECOND unnumbered-head
+occurrence after the session-40 Zalzalah head) at CHAR 0 of p.440 PAGE-TOP
+-> hi=439, TOC plan end 439 agrees; UPSTREAM QUIRK: the print's TOC
+pericope covers ayahs 1-10 only (b=10 vs Tanzil 11, the session-37/95
+class) — 100:11 still anchored via content-grounded matching), Majma 11/11
+(8 anchored + 3 merged 100:1/100:7/100:10, vol 10 pp.801-805, Qari'ah head
+opens p.806 — no cut), Al-Mizan 11/11 (9 anchored + 2 merged 100:10/100:11,
+vol 20 pp.344-348, HEAD_CUT '( سورة العاديات' — one line two roles with
+END_CUT[99], the print titles it مدنية — an upstream print anomaly,
+informational only — and END_CUT '( سورة القارعة' p.348 char 412 MID-PAGE,
+NEXT_OPENER (101,1)). Ayah count 11 (substrate-derived FIRST, all three
+print heads agree). Consolidated pre-fetch gate 27/27 PASS before any
+fetch; the documented fetch-re-segmentation GOTCHA handled (drift reverted,
+only the surah-100 report/plan entries re-merged via recover_s100_eshia.py,
+expected 8-file modified set matched exactly); dataset verify.py G1–G6
+PASS (1,381 raw files); QA battery re-baselined (1,381/1,349/39) ALL PASS
+with a new surah-100 integrity block.
+
 ## v0.29.0 — Az-Zalzalah (99) joins the KB: 38 surahs / 1,370 verses / KB 7,798 (session 41)
 
 s99 asserts cover all works: the Earthquake — 8 verses, 24 units, ALL SIX
