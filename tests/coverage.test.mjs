@@ -828,6 +828,40 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal((s97.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 97 (key omitted when gapless)");
     assert.equal(s97.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
     assert.equal(s97.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+    // Session 40 (2026-12-14): Al-Bayyinah (98) joins the KB — 37 surahs /
+    // 1,362 verses / KB 7,750. Ayah count 8 (substrate-derived FIRST, all
+    // three print heads agree: Qummi MARKER'D '98 سُورَةُ الْبَيِّنَةِ
+    // مَدَنِيَّةٌ' MID-p.432 char 143 — the needle BYTE-IDENTICAL to
+    // OVERRIDES[97].cut one line two roles, Majma '(98) سورة البينة' TOP
+    // p.791, Mizan '( سورة البينة' char 961 of p.335 MID-PAGE).
+    // Sunni fill 24 fetches with ZERO new 404s; Qummi 6 anchored + TWO cat2
+    // merged recoveries of 98:2/98:3 = 8/8 — the TENTH full-Qummi surah
+    // after 83/84/86/90/93/94/95/96/97 via the head+hi override class (NO
+    // cut): the UNNUMBERED Zalzalah head 'سُورَةُ الزِّلْزَالِ مَدَنِيَّةٌ'
+    // (print count 8 = Tanzil surah-99; NO '99' marker digits, the
+    // unnumbered-head class) sits at CHAR 0 of p.433 PAGE-TOP -> hi=432; the
+    // 98 span ends cleanly at p.432 (TOC plan (432,432) agrees); Majma 7
+    // anchored + 1 merged 98:4 = 8/8 (vol 10 pp.791-795, Zalzalah head opens
+    // p.796 — no cut); Mizan 8/8 ALL anchored (vol 20 pp.335-341, HEAD_CUT
+    // '( سورة البينة' — one line two roles with END_CUT[97], the OPPOSITE
+    // of 97's page-top-head class — and END_CUT '( سورة الزلزال' p.341 char
+    // 1333 MID-PAGE, NEXT_OPENER (99,1)).
+    assert.ok(surahs.includes("98"), "Al-Bayyinah (98) present after session-40 onboarding");
+    const s98 = payload.surahs["98"];
+    assert.equal(s98.name_en, "Al-Bayyinah");
+    assert.equal(s98.ayahs.length, 8);
+    assert.equal(s98.units_per_work.tafsir_tabari, 8, "tabari 8/8 (ZERO new upstream 404s)");
+    assert.equal(s98.units_per_work.tafsir_ibn_kathir_ar, 8, "ibn kathir 8/8");
+    assert.equal(s98.units_per_work.tafsir_qurtubi, 8, "qurtubi 8/8");
+    assert.equal(s98.units_per_work.tafsir_majma_albayan, 8, "majma 8/8 (7 anchored + 1 merged 98:4 'short/unmatchable ayah' detection limit, vol 10 pp.791-795, Bayyinah head '(98) سورة البينة' TOP p.791 char 6, refs pp.792-795 max surfaced 8, Zalzalah head opens p.796 — no cut)");
+    assert.equal((s98.verses_without_unit.tafsir_majma_albayan || []).length, 0, "majma zero honest gaps on surah 98 (key omitted when gapless)");
+    assert.equal(s98.units_per_work.tafsir_al_qummi, 8, "qummi 8/8 (6 anchored + TWO cat2 merged recoveries of 98:2/98:3 — the window opens at the 98:1 anchored boundary and runs to the blob end, the Zalzalah page-top head IS the true end — the session-37 next-pericope-inside-span refinement; page-fallback variant NOT needed; TENTH full-Qummi surah after 83/84/86/90/93/94/95/96/97; head+hi override (NO cut): MARKER'D Bayyinah head '98 سُورَةُ الْبَيِّنَةِ مَدَنِيَّةٌ' (print count 8 = Tanzil surah-98) MID-p.432 char 143, the needle BYTE-IDENTICAL to OVERRIDES[97].cut one line two roles, keep-FROM-needle head key STARTS the span with the 97 tail preceding; UNNUMBERED Zalzalah head 'سُورَةُ الزِّلْزَالِ مَدَنِيَّةٌ' (print count 8 = Tanzil surah-99; no '99' marker digits, the unnumbered-head class) at CHAR 0 of p.433 PAGE-TOP -> hi=432, head needle count=1 in the p.432 blob, leak-checks clean)");
+    assert.equal((s98.verses_without_unit.tafsir_al_qummi || []).length, 0, "qummi zero honest gaps on surah 98 (98:2/98:3 RECOVERED via cat2 merged recoveries; key omitted when gapless)");
+    assert.equal(s98.units_per_work.tafsir_al_mizan, 8, "al-mizan 8/8 (ALL anchored, zero merged, zero honest gaps, vol 20 pp.335-341, HEAD_CUT[98] = '( سورة البينة' — the Bayyinah head sits MID-p.335 char 961 with the 97 tail preceding, byte-identical to END_CUT[97] one line two roles, the OPPOSITE of 97's page-top-head class; END_CUT[98] = '( سورة الزلزال' char 1333 of p.341 MID-PAGE — print count 8 = Tanzil surah-99, the print titles it الزلزال — extracted, never typed, NEXT_OPENER (99,1))");
+    assert.equal((s98.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 98 (key omitted when gapless)");
+    assert.equal(s98.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
+    assert.equal(s98.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+
 
 
 

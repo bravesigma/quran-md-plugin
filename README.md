@@ -30,6 +30,31 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.28.0 — Al-Bayyinah (98) joins the KB: 37 surahs / 1,362 verses / KB 7,750 (session 40)
+
+s98 asserts cover all works: the Clear Proof — 8 verses, 24 units, all six
+fetched works gapless. Tabari/Ibn Kathir/Qurtubi 8/8 each (24 fetches, ZERO
+new upstream 404s), Qummi 8/8 (6 anchored + TWO cat2 merged recoveries of
+98:2/98:3 — the window opens at the 98:1 anchored boundary and runs to the
+blob end, the Zalzalah page-top head IS the true end — the TENTH full-Qummi
+surah after 83/84/86/90/93/94/95/96/97 — the head+hi override class (NO cut):
+MARKER'D Bayyinah head '98 سُورَةُ الْبَيِّنَةِ مَدَنِيَّةٌ' MID-p.432 char
+143, the needle BYTE-IDENTICAL to OVERRIDES[97].cut one line two roles +
+UNNUMBERED Zalzalah head 'سُورَةُ الزِّلْزَالِ مَدَنِيَّةٌ' (print count 8 =
+Tanzil surah-99; no '99' marker digits, the unnumbered-head class) at CHAR 0
+of p.433 PAGE-TOP -> hi=432, TOC plan (432,432) agrees, leak-checks clean),
+Majma 8/8 (7 anchored + 1 merged 98:4, vol 10 pp.791-795, Zalzalah head opens
+p.796 — no cut), Al-Mizan 8/8 (ALL anchored, vol 20 pp.335-341, HEAD_CUT
+'( سورة البينة' — one line two roles with END_CUT[97], the OPPOSITE of 97's
+page-top-head class — and END_CUT '( سورة الزلزال' p.341 char 1333 MID-PAGE,
+NEXT_OPENER (99,1)). Ayah count 8 (substrate-derived FIRST, all three print
+heads agree). Consolidated pre-fetch gate 24/24 PASS before any fetch; the
+documented fetch-re-segmentation GOTCHA handled (drift reverted, only the
+surah-98 report/plan entries re-merged via recover_s98_eshia.py, all three
+eshia sources, expected 8-file modified set matched exactly); dataset
+verify.py G1–G6 PASS (1,362 raw files); QA battery re-baselined
+(1,362/1,330/37) ALL PASS with a new surah-98 integrity block.
+
 ## v0.27.0 — Al-Qadr (97) joins the KB: 36 surahs / 1,354 verses / KB 7,702 (session 39)
 
 s97 asserts cover all works: the Night of Decree — 5 verses, 30 units, all
