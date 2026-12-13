@@ -731,6 +731,39 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal((s94.verses_without_unit.tafsir_majma_albayan || []).length, 0, "majma zero honest gaps on surah 94 (key omitted when gapless)");
     assert.equal(s94.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
     assert.equal(s94.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+    // Session 37 (2026-12-13): At-Tin (95) joins the KB — 34 surahs /
+    // 1,330 verses / KB 7,559. Ayah count 8 (substrate-derived FIRST, all
+    // three print heads agree: Qummi MARKER'D '95 سُورَةُ التِّينِ
+    // مَكِّيَّةٌ' MID-p.429 char 247 — the needle BYTE-IDENTICAL to
+    // OVERRIDES[94].cut one line two roles, Majma '(95) سورة التين' TOP
+    // p.774, Mizan '( سورة التين' char 761 p.318).
+    // Sunni fill 24 fetches with ZERO new upstream 404s (the twelve
+    // documented 404/empty keys are all pre-95, retried, honest); Qummi
+    // 7 anchored + ONE cat2 merged recovery of 95:2 = 8/8 — the SEVENTH
+    // full-Qummi surah after 83/84/86/90/93/94 via the COMPOSITE head+hi+cut
+    // override class; UPSTREAM QUIRK recorded: the print's TOC pericope for
+    // surah 95 covers ayahs 1-7 ONLY (b=7 vs Tanzil 8) — 95:8 still anchored
+    // via content-grounded extension; Majma 4 anchored + 4 merged = 8/8
+    // (vol 10 pp.774-777, Alaq head opens p.778 — no cut); Mizan 6 anchored
+    // + 2 merged 95:1/95:2 = 8/8 (vol 20 pp.318-322, HEAD_CUT one line two
+    // roles with END_CUT[94], END_CUT '( سورة العلق' p.322 char 316 — print
+    // count 19 via the wa-compound words_count, NEXT_OPENER (96,1)).
+    assert.ok(surahs.includes("95"), "At-Tin (95) present after session-37 onboarding");
+    const s95 = payload.surahs["95"];
+    assert.equal(s95.name_en, "At-Tin");
+    assert.equal(s95.ayahs.length, 8);
+    assert.equal(s95.units_per_work.tafsir_tabari, 8, "tabari 8/8 (zero new upstream 404s)");
+    assert.equal(s95.units_per_work.tafsir_ibn_kathir_ar, 8, "ibn kathir 8/8 (zero new upstream 404s)");
+    assert.equal(s95.units_per_work.tafsir_qurtubi, 8, "qurtubi 8/8");
+    assert.equal(s95.units_per_work.tafsir_majma_albayan, 8, "majma 8/8 (4 anchored + 4 merged 95:1/2/3/8, vol 10 pp.774-777, head TOP p.774 char 6 — a 614-byte pure head page, refs pp.775-777 incl. 95:4-95:7, Alaq head opens p.778 490-byte pure head page — no cut)");
+    assert.equal(s95.units_per_work.tafsir_al_qummi, 8, "qummi 8/8 (7 anchored + ONE cat2 merged recovery of 95:2 — the pericope carries anchored verses 1/3-7 so the window opens at the 95:1 anchored boundary, page-fallback variant NOT needed; SEVENTH full-Qummi surah after 83/84/86/90/93/94; head+hi+cut COMPOSITE override class — MARKER'D Tin head '95 سُورَةُ التِّينِ مَكِّيَّةٌ' (print count 8 = Tanzil surah-95) MID-p.429 char 247, the needle BYTE-IDENTICAL to OVERRIDES[94].cut one line two roles, keep-FROM-needle head key STARTS the span with the 94 tail preceding; MARKER'D Alaq head '96 سُورَةُ الْعَلَقِ مَكِّيَّةٌ' (print count 19 = Tanzil surah-96) MID-p.430 char 281, the 95 tail spills onto p.430 (TOC plan end 429 under-counts) -> hi=430 + keep-TO cut, head and cut needles count=1 each in the pp.429-430 blob, leak-checks clean; UPSTREAM QUIRK: the print's TOC pericope for surah 95 covers ayahs 1-7 ONLY (b=7 vs Tanzil 8) — 95:8 still anchored via content-grounded extension and carries a unit)");
+    assert.equal((s95.verses_without_unit.tafsir_al_qummi || []).length, 0, "qummi zero honest gaps on surah 95 (95:2 RECOVERED via cat2 merged recovery; key omitted when gapless)");
+    assert.equal(s95.units_per_work.tafsir_al_mizan, 8, "al-mizan 8/8 (6 anchored + 2 merged 95:1/95:2, vol 20 pp.318-322, HEAD_CUT at Tin head p.318 MID-PAGE char 761 one line two roles with END_CUT[94], END_CUT '( سورة العلق' p.322 MID-PAGE char 316 — print count 19 via the wa-compound words_count, NEXT_OPENER (96,1))");
+    assert.equal((s95.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 95 (key omitted when gapless)");
+    assert.equal((s95.verses_without_unit.tafsir_majma_albayan || []).length, 0, "majma zero honest gaps on surah 95 (key omitted when gapless)");
+    assert.equal(s95.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
+    assert.equal(s95.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+
 
 
     // 8th work, Tafsir al-Ayyashi (phase4e): earliest riwayat-class Imami witness,

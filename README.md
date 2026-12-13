@@ -30,6 +30,43 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.25.0 — At-Tin (95) joins the KB: 34 surahs / 1,330 verses / KB 7,559 (session 37)
+
+s95 asserts cover all works: the SECOND consecutive gapless surah — 48 units
+= 8/8 from all six works, ZERO honest gaps on every fetched work. Tabari 8/8,
+Ibn Kathir 8/8, Qurtubi 8/8 (ZERO new upstream 404s — the twelve documented
+404/empty keys are all pre-95, retried, honest), Qummi 8/8 (7 anchored + ONE
+cat2 merged recovery of 95:2 — the SEVENTH full-Qummi surah after
+83/84/86/90/93/94 — the COMPOSITE head+hi+cut override class: MARKER'D Tin
+head '95 سُورَةُ التِّينِ مَكِّيَّةٌ' MID-p.429 char 247, the needle
+BYTE-IDENTICAL to OVERRIDES[94].cut one line two roles, keep-FROM-needle head
+key + MARKER'D Alaq head '96 سُورَةُ الْعَلَقِ مَكِّيَّةٌ' MID-p.430 char 281
+(print count 19 = Tanzil surah-96), the 95 tail spills onto p.430 -> hi=430 +
+keep-TO cut; needles count=1 each in the pp.429-430 blob, leak-checks clean;
+UPSTREAM QUIRK recorded: the print's TOC pericope for surah 95 covers ayahs
+1-7 ONLY (b=7 vs Tanzil 8) — 95:8 still anchored via content-grounded
+extension and carries a unit; the cat2 recovery needed TWO grounded
+refinements, both persisted in recover_qummi_merged_s95.py: (a) head-key
+spans carry NO page marker for the blob's first page — the lo start is
+synthesized from the plan span; (b) next-pericope-inside-span windows run to
+the blob end — the cut IS the true end), Majma 8/8 (4 anchored + 4 merged
+95:1/2/3/8, vol 10 pp.774-777, Tin head TOP p.774 — a 614-byte pure head
+page — refs pp.775-777 incl. 95:4-95:7, Alaq head opens p.778 — a 490-byte
+pure head page — no cut), Al-Mizan 8/8 (6 anchored + 2 merged 95:1/95:2,
+vol 20 pp.318-322, HEAD_CUT one line two roles with END_CUT[94], END_CUT
+'( سورة العلق' p.322 MID-PAGE char 316 — print count 19 via the wa-compound
+words_count, NEXT_OPENER (96,1)), Kenz/Ayyashi 0 = honest work-scope. Ayah
+count 8 derived from the pinned Tanzil substrate FIRST; all three print heads
+agree; scaffold 8/8 fold-verified zero mismatches, metadata At-Tin/التين
+mushaf page 597; pre-fetch gate 24/24 PASS (prefetch_gate_s95.py) BEFORE any
+fetch; the documented fetch-re-segmentation GOTCHA hit and was handled (drift
+reverted via git checkout raw/, only the surah-95 report/plan entries
+re-merged, recovery script recover_s95_eshia.py persisted, covering ALL
+THREE eshia sources). verify.py G1-G6 PASS (1,330 raw files); QA battery
+re-baselined (1,330/1,298/34) ALL PASS with a new surah-95 integrity block;
+SFT train 1,290 -> 1,298 (+8, surah 95 = TRAIN split), flats 1,298/32/364/32.
+DPO/probe deliberately untouched (documented policy).
+
 ## v0.24.0 — Ash-Sharh (94) joins the KB: 33 surahs / 1,322 verses / KB 7,511 (session 36)
 
 s94 asserts cover all works: the dataset's FIRST surah with ZERO honest gaps
