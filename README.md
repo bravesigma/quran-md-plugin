@@ -30,6 +30,32 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.26.0 — Al-Alaq (96) joins the KB: 35 surahs / 1,349 verses / KB 7,672 (session 38)
+
+s96 asserts cover all works: the FIRST revelation — 19 verses, 113 units.
+Tabari 18/19 (ONE new upstream 404: 96:7 'Tafsir not found for ayah' —
+retried live, genuine upstream hole, honest gap kept), Ibn Kathir 19/19,
+Qurtubi 19/19 (all other new keys fetched clean), Qummi 19/19 (13 anchored +
+SIX cat2 merged recoveries of 96:7/10/11/12/16/17 — the EIGHTH full-Qummi
+surah after 83/84/86/90/93/94/95 — the COMPOSITE head+hi+cut override class:
+MARKER'D Alaq head '96 سُورَةُ الْعَلَقِ مَكِّيَّةٌ' MID-p.430 char 281, the
+needle BYTE-IDENTICAL to OVERRIDES[95].cut one line two roles, keep-FROM-needle
+head key + MARKER'D Qadr head with the print's sukun-on-waw spelling
+'97 سُوْرَةُ الْقَدْرِ مَكِّيَّةٌ' (the documented diacritic-composition
+trap, the session-34 Dhuha class sibling; print count 5 = Tanzil surah-97)
+MID-p.431 char 650, the 96 tail spills onto p.431 -> hi=431 + keep-TO cut;
+needles count=1 each in the pp.430-431 blob, leak-checks clean), Majma 19/19
+(12 anchored + 7 merged, vol 10 pp.778-783, Qadr head opens p.784 — no cut),
+Al-Mizan 19/19 (13 anchored + 6 merged 96:10/12/13/16/17/18, vol 20
+pp.322-330, HEAD_CUT one line two roles with END_CUT[95], END_CUT
+'( سورة القدر' p.330 char 0 PAGE-TOP, NEXT_OPENER (97,1)). Ayah count 19
+(substrate-derived FIRST, all three print heads agree). Consolidated
+pre-fetch gate 24/24 PASS before any fetch; the documented
+fetch-re-segmentation GOTCHA handled (drift reverted, only the surah-96
+report/plan entries re-merged via recover_s96_eshia.py, all three eshia
+sources); dataset verify.py G1–G6 PASS (1,349 raw files); QA battery
+re-baselined (1,349/1,317/35) ALL PASS with a new surah-96 integrity block.
+
 ## v0.25.0 — At-Tin (95) joins the KB: 34 surahs / 1,330 verses / KB 7,559 (session 37)
 
 s95 asserts cover all works: the SECOND consecutive gapless surah — 48 units
