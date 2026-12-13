@@ -30,6 +30,34 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.29.0 — Az-Zalzalah (99) joins the KB: 38 surahs / 1,370 verses / KB 7,798 (session 41)
+
+s99 asserts cover all works: the Earthquake — 8 verses, 24 units, ALL SIX
+fetched works gapless (the SECOND consecutive gapless surah). Tabari/Ibn
+Kathir/Qurtubi 8/8 each (24 fetches, ZERO new upstream 404s), Qummi 8/8 (7
+anchored + ONE cat2 merged recovery of 99:5 — the window opens at the 99:1
+anchored boundary and runs to the blob end, the Adiyat head cut IS the true
+end — the ELEVENTH full-Qummi surah after 83/84/86/90/93/94/95/96/97/98 —
+the hi+cut override class (NO head key): UNNUMBERED Zalzalah head
+'سُورَةُ الزِّلْزَالِ مَدَنِيَّةٌ' (print count 8 = Tanzil surah-99; no
+'99' marker digits, the unnumbered-head class) at CHAR 0 of p.433 PAGE-TOP
+so the span starts NATURALLY (TOC plan start 433 agrees) + MARKER'D Adiyat
+head '100 سُورَةُ الْعَادِيَاتِ مَكِّيَّةٌ' (print count 11 = Tanzil
+surah-100, the [1]-digit apparatus form) MID-p.434 char 255 with the 99:8
+tail preceding -> hi=434 + cut keep-TO (the s91 spill-twist class, TOC plan
+end 433 under-counts)), Majma 8/8 (5 anchored + 3 merged 99:2/99:3/99:8,
+vol 10 pp.796-800, Adiyat head opens p.801 — no cut), Al-Mizan 8/8 (ALL
+anchored, vol 20 pp.341-344, HEAD_CUT '( سورة الزلزال' — one line two roles
+with END_CUT[98] — and END_CUT '( سورة العاديات' p.344 char 1563 MID-PAGE,
+NEXT_OPENER (100,1); the print titles Al-Adiyat مدنية — an upstream print
+anomaly, informational only). Ayah count 8 (substrate-derived FIRST, all
+three print heads agree). Consolidated pre-fetch gate 27/27 PASS before any
+fetch; the documented fetch-re-segmentation GOTCHA handled (drift reverted,
+only the surah-99 report/plan entries re-merged via recover_s99_eshia.py,
+all three eshia sources, expected 8-file modified set matched exactly);
+dataset verify.py G1–G6 PASS (1,370 raw files); QA battery re-baselined
+(1,370/1,338/38) ALL PASS with a new surah-99 integrity block.
+
 ## v0.28.0 — Al-Bayyinah (98) joins the KB: 37 surahs / 1,362 verses / KB 7,750 (session 40)
 
 s98 asserts cover all works: the Clear Proof — 8 verses, 24 units, all six

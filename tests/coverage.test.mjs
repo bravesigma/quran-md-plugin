@@ -861,6 +861,45 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal((s98.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 98 (key omitted when gapless)");
     assert.equal(s98.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
     assert.equal(s98.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+    // Session 41 (2026-12-14): Az-Zalzalah (99) joins the KB — 38 surahs /
+    // 1,370 verses / KB 7,798. Ayah count 8 (substrate-derived FIRST, all
+    // three print heads agree: Qummi UNNUMBERED 'سُورَةُ الزِّلْزَالِ
+    // مَدَنِيَّةٌ' at CHAR 0 of p.433 PAGE-TOP — the unnumbered-head class,
+    // Majma '(99) سورة الزلزلة' TOP p.796, Mizan '( سورة الزلزال' char 1333
+    // of p.341 MID-PAGE).
+    // ALL SIX fetched works GAPLESS 8/8 — the SECOND consecutive gapless
+    // surah (after 98) and the THIRD overall (after 94/95-family): Sunni
+    // fill 24 fetches with ZERO new 404s; Qummi 7 anchored + ONE cat2
+    // merged recovery of 99:5 = 8/8 — the ELEVENTH full-Qummi surah after
+    // 83/84/86/90/93/94/95/96/97/98 via the hi+cut override class (NO head
+    // key): the UNNUMBERED Zalzalah head sits at CHAR 0 of p.433 PAGE-TOP
+    // so the span starts NATURALLY (TOC plan start 433 agrees) and the
+    // MARKER'D Adiyat head '100 سُورَةُ الْعَادِيَاتِ مَكِّيَّةٌ' (print
+    // count 11 = Tanzil surah-100, the [1]-digit apparatus form) sits
+    // MID-p.434 char 255 with the 99:8 tail preceding -> hi=434 + cut
+    // keep-TO (the s91 spill-twist class, TOC plan end 433 under-counts);
+    // Majma 5 anchored + 3 merged 99:2/99:3/99:8 = 8/8 (vol 10 pp.796-800,
+    // Adiyat head opens p.801 — no cut); Mizan 8/8 ALL anchored (vol 20
+    // pp.341-344, HEAD_CUT '( سورة الزلزال' — one line two roles with
+    // END_CUT[98] — and END_CUT '( سورة العاديات' p.344 char 1563
+    // MID-PAGE, NEXT_OPENER (100,1); the print titles Al-Adiyat مدنية — an
+    // upstream print anomaly, informational only).
+    assert.ok(surahs.includes("99"), "Az-Zalzalah (99) present after session-41 onboarding");
+    const s99 = payload.surahs["99"];
+    assert.equal(s99.name_en, "Az-Zalzalah");
+    assert.equal(s99.ayahs.length, 8);
+    assert.equal(s99.units_per_work.tafsir_tabari, 8, "tabari 8/8 (ZERO new upstream 404s)");
+    assert.equal(s99.units_per_work.tafsir_ibn_kathir_ar, 8, "ibn kathir 8/8");
+    assert.equal(s99.units_per_work.tafsir_qurtubi, 8, "qurtubi 8/8");
+    assert.equal(s99.units_per_work.tafsir_majma_albayan, 8, "majma 8/8 (5 anchored + 3 merged 99:2/99:3/99:8 'short/unmatchable ayah' detection limit, vol 10 pp.796-800, Zalzalah head '(99) سورة الزلزلة' TOP p.796 char 6, refs pp.796-800 max surfaced 7, Adiyat head opens p.801 — no cut)");
+    assert.equal((s99.verses_without_unit.tafsir_majma_albayan || []).length, 0, "majma zero honest gaps on surah 99 (key omitted when gapless)");
+    assert.equal(s99.units_per_work.tafsir_al_qummi, 8, "qummi 8/8 (7 anchored + ONE cat2 merged recovery of 99:5 — the window opens at the 99:1 anchored boundary and runs to the blob end (the Adiyat head cut IS the true end — the session-37 next-pericope-inside-span refinement; page-fallback variant NOT needed); ELEVENTH full-Qummi surah after 83/84/86/90/93/94/95/96/97/98; hi+cut override (NO head key): UNNUMBERED Zalzalah head 'سُورَةُ الزِّلْزَالِ مَدَنِيَّةٌ' (print count 8 = Tanzil surah-99; no '99' marker digits, the unnumbered-head class) at CHAR 0 of p.433 PAGE-TOP — session-40 pinned evidence re-verified — the span starts NATURALLY at p.433 (TOC plan start 433 agrees); MARKER'D Adiyat head '100 سُورَةُ الْعَادِيَاتِ مَكِّيَّةٌ' (print count 11 = Tanzil surah-100, the [1]-digit apparatus form) MID-p.434 char 255 with the 99:8 tail preceding -> hi=434 + cut keep-TO, the s91 spill-twist class (TOC plan end 433 under-counts), cut needle count=1 in the pp.433-434 blob, leak-checks clean)");
+    assert.equal((s99.verses_without_unit.tafsir_al_qummi || []).length, 0, "qummi zero honest gaps on surah 99 (99:5 RECOVERED via cat2 merged recovery; key omitted when gapless)");
+    assert.equal(s99.units_per_work.tafsir_al_mizan, 8, "al-mizan 8/8 (ALL anchored, zero merged, zero honest gaps, vol 20 pp.341-344, HEAD_CUT[99] = '( سورة الزلزال' — the Zalzalah head sits MID-p.341 char 1333 with the 98 tail preceding, byte-identical to END_CUT[98] one line two roles; END_CUT[99] = '( سورة العاديات' char 1563 of p.344 MID-PAGE — print count 11 = Tanzil surah-100, NOTE the print titles Al-Adiyat مدنية an upstream print anomaly informational only: standard view Makkan, count 11 agrees — extracted, never typed, NEXT_OPENER (100,1))");
+    assert.equal((s99.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 99 (key omitted when gapless)");
+    assert.equal(s99.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
+    assert.equal(s99.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+
 
 
 
