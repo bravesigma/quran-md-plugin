@@ -702,6 +702,36 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal((s93.verses_without_unit.tafsir_majma_albayan || []).length, 0, "majma zero honest gaps on surah 93 (key omitted when gapless)");
     assert.equal(s93.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
     assert.equal(s93.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+    // Session 36 (2026-12-13): Ash-Sharh (94) joins the KB — 33 surahs /
+    // 1,322 verses / KB 7,511. Ayah count 8 (substrate-derived FIRST, all
+    // three print heads agree: Qummi MARKER'D '94 سُورَةُ الْإِنْشِرَاحِ
+    // مَكِّيَّةٌ' MID-p.428 char 585 — the needle BYTE-IDENTICAL to
+    // OVERRIDES[93].cut one line two roles, Majma '(94) سورة الشرح' TOP
+    // p.769, Mizan '( سورة ألم نشرح' char 749 p.313).
+    // Sunni fill 24 fetches with ZERO new upstream 404s (the twelve
+    // documented 404/empty keys are all pre-94, retried, honest); Qummi
+    // 8/8 ALL anchored — the SIXTH full-Qummi surah after 83/84/86/90/93
+    // via the COMPOSITE head+hi+cut override class; Majma 2 anchored + 6
+    // merged = 8/8 (vol 10 pp.769-773, Tin head opens p.774 — no cut);
+    // Mizan 5 anchored + 3 merged 94:3/7/8 = 8/8 (vol 20 pp.313-318,
+    // HEAD_CUT one line two roles with END_CUT[93], END_CUT '( سورة التين'
+    // p.318 char 761, NEXT_OPENER (95,1)).
+    assert.ok(surahs.includes("94"), "Ash-Sharh (94) present after session-36 onboarding");
+    const s94 = payload.surahs["94"];
+    assert.equal(s94.name_en, "Ash-Sharh");
+    assert.equal(s94.ayahs.length, 8);
+    assert.equal(s94.units_per_work.tafsir_tabari, 8, "tabari 8/8 (zero new upstream 404s)");
+    assert.equal(s94.units_per_work.tafsir_ibn_kathir_ar, 8, "ibn kathir 8/8 (zero new upstream 404s)");
+    assert.equal(s94.units_per_work.tafsir_qurtubi, 8, "qurtubi 8/8");
+    assert.equal(s94.units_per_work.tafsir_majma_albayan, 8, "majma 8/8 (2 anchored + 6 merged 94:1/2/4/6/7/8, vol 10 pp.769-773, head TOP p.769 char 6 — a 760-byte pure head page, refs pp.770-772 incl. 94:3/94:5, Tin head opens p.774 614-byte pure head page — no cut)");
+    assert.equal(s94.units_per_work.tafsir_al_qummi, 8, "qummi 8/8 ALL anchored (SIXTH full-Qummi surah after 83/84/86/90/93; head+hi+cut COMPOSITE override class — MARKER'D Sharh head '94 سُورَةُ الْإِنْشِرَاحِ مَكِّيَّةٌ' (print count 8 = Tanzil surah-94, Inshirah spelling) MID-p.428 char 585, the needle BYTE-IDENTICAL to OVERRIDES[93].cut one line two roles, keep-FROM-needle head key STARTS the span with the 93 tail preceding; MARKER'D Tin head '95 سُورَةُ التِّينِ مَكِّيَّةٌ' (print count 8 = Tanzil surah-95) MID-p.429 char 247, the 94 tail spills onto p.429 (TOC plan end 428 under-counts) -> hi=429 + keep-TO cut, head and cut needles count=1 each in the pp.428-429 blob, leak-checks clean)");
+    assert.equal((s94.verses_without_unit.tafsir_al_qummi || []).length, 0, "qummi zero honest gaps on surah 94 (key omitted when gapless)");
+    assert.equal(s94.units_per_work.tafsir_al_mizan, 8, "al-mizan 8/8 (5 anchored + 3 merged 94:3/7/8, vol 20 pp.313-318, HEAD_CUT at Sharh head p.313 MID-PAGE char 749 one line two roles with END_CUT[93], END_CUT '( سورة التين' p.318 MID-PAGE char 761, NEXT_OPENER (95,1))");
+    assert.equal((s94.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 94 (key omitted when gapless)");
+    assert.equal((s94.verses_without_unit.tafsir_majma_albayan || []).length, 0, "majma zero honest gaps on surah 94 (key omitted when gapless)");
+    assert.equal(s94.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
+    assert.equal(s94.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+
 
     // 8th work, Tafsir al-Ayyashi (phase4e): earliest riwayat-class Imami witness,
     // 7/7 on Fatihah; the Rasuli print covers surahs 1-18 only (incomplete edition,

@@ -30,6 +30,35 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.24.0 — Ash-Sharh (94) joins the KB: 33 surahs / 1,322 verses / KB 7,511 (session 36)
+
+s94 asserts cover all works: the dataset's FIRST surah with ZERO honest gaps
+on every fetched work — 48 units = 8/8 from all six works. Tabari 8/8, Ibn
+Kathir 8/8, Qurtubi 8/8 (ZERO new upstream 404s — the twelve documented
+404/empty keys are all pre-94, retried, honest), Qummi 8/8 ALL anchored (the
+SIXTH full-Qummi surah after 83/84/86/90/93 — the COMPOSITE head+hi+cut
+override class: MARKER'D Sharh head '94 سُورَةُ الْإِنْشِرَاحِ مَكِّيَّةٌ'
+MID-p.428 char 585, the needle BYTE-IDENTICAL to OVERRIDES[93].cut one line
+two roles, keep-FROM-needle head key + MARKER'D Tin head '95 سُورَةُ
+التِّينِ مَكِّيَّةٌ' MID-p.429 char 247, the 94 tail spills onto p.429 ->
+hi=429 + keep-TO cut; needles count=1 each in the pp.428-429 blob, leak-checks
+clean), Majma 8/8 (2 anchored + 6 merged, vol 10 pp.769-773, Sharh head TOP
+p.769 — a 760-byte pure head page — refs pp.770-772 incl. 94:3/94:5, Tin head
+opens p.774 — a 614-byte pure head page — no cut), Al-Mizan 8/8 (5 anchored +
+3 merged 94:3/7/8, vol 20 pp.313-318, HEAD_CUT one line two roles with
+END_CUT[93], END_CUT '( سورة التين' p.318 MID-PAGE char 761, NEXT_OPENER
+(95,1)), Kenz/Ayyashi 0 = honest work-scope. Ayah count 8 derived from the
+pinned Tanzil substrate FIRST; all three print heads agree; scaffold 8/8
+fold-verified zero mismatches, metadata Ash-Sharh/الشرح mushaf page 596;
+pre-fetch gate 24/24 PASS (prefetch_gate_s94.py) BEFORE any fetch; the
+documented fetch-re-segmentation GOTCHA hit and was handled (drift reverted
+via git checkout raw/, only the surah-94 report/plan entries re-merged,
+recovery script recover_s94_eshia.py persisted, covering ALL THREE eshia
+sources). verify.py G1-G6 PASS (1,322 raw files); QA battery re-baselined
+(1,322/1,290/33) ALL PASS with a new surah-94 integrity block; SFT train
+1,282 -> 1,290 (+8, surah 94 = TRAIN split), flats 1,290/32/364/32.
+DPO/probe deliberately untouched (documented policy).
+
 ## v0.23.0 — Ad-Duhaa (93) joins the KB: 32 surahs / 1,314 verses / KB 7,463 (session 35)
 
 s93 asserts cover all works: Tabari 11/11, Ibn Kathir 11/11, Qurtubi 11/11
