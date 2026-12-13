@@ -796,6 +796,39 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal((s96.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 96 (key omitted when gapless)");
     assert.equal(s96.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
     assert.equal(s96.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+    // Session 39 (2026-12-13): Al-Qadr (97) joins the KB — 36 surahs /
+    // 1,354 verses / KB 7,702. Ayah count 5 (substrate-derived FIRST, all
+    // three print heads agree: Qummi MARKER'D sukun-on-waw '97 سُوْرَةُ
+    // الْقَدْرِ مَكِّيَّةٌ' MID-p.431 char 650 — the needle BYTE-IDENTICAL
+    // to OVERRIDES[96].cut one line two roles, Majma '(97) سورة القدر' TOP
+    // p.784, Mizan '( سورة القدر' CHAR 0 of p.330 PAGE-TOP).
+    // Sunni fill 15 fetches with ZERO new 404s; Qummi 4 anchored + ONE cat2
+    // merged recovery of 97:5 = 5/5 — the NINTH full-Qummi surah after
+    // 83/84/86/90/93/94/95/96 via the COMPOSITE head+hi+cut override class
+    // (the Bayyinah head '98 سُورَةُ الْبَيِّنَةِ مَدَنِيَّةٌ' MID-p.432
+    // char 143, print count 8 = Tanzil surah-98; the 97 tail spills onto
+    // p.432, TOC plan end 431 under-counts); Majma 4 anchored + 1 merged
+    // 97:2 = 5/5 (vol 10 pp.784-790, Bayyinah head opens p.791 — no cut);
+    // Mizan 5/5 ALL anchored (vol 20 pp.330-335, NO HEAD_CUT — the FIRST
+    // page-top-head span of this Mizan stretch: the Qadr head sits at CHAR
+    // 0 of p.330, byte-identical to END_CUT[96] one line two roles,
+    // END_CUT '( سورة البينة' p.335 char 961 MID-PAGE, NEXT_OPENER (98,1)).
+    assert.ok(surahs.includes("97"), "Al-Qadr (97) present after session-39 onboarding");
+    const s97 = payload.surahs["97"];
+    assert.equal(s97.name_en, "Al-Qadr");
+    assert.equal(s97.ayahs.length, 5);
+    assert.equal(s97.units_per_work.tafsir_tabari, 5, "tabari 5/5 (ZERO new upstream 404s)");
+    assert.equal(s97.units_per_work.tafsir_ibn_kathir_ar, 5, "ibn kathir 5/5");
+    assert.equal(s97.units_per_work.tafsir_qurtubi, 5, "qurtubi 5/5");
+    assert.equal(s97.units_per_work.tafsir_majma_albayan, 5, "majma 5/5 (4 anchored + 1 merged 97:2 'short/unmatchable ayah' detection limit, vol 10 pp.784-790, Qadr head TOP p.784 char 6 — a 900-byte pure head page, refs pp.785-790 max surfaced 5, Bayyinah head opens p.791 — no cut)");
+    assert.equal((s97.verses_without_unit.tafsir_majma_albayan || []).length, 0, "majma zero honest gaps on surah 97 (key omitted when gapless)");
+    assert.equal(s97.units_per_work.tafsir_al_qummi, 5, "qummi 5/5 (4 anchored + ONE cat2 merged recovery of 97:5 — the window opens at the 97:1 anchored boundary and runs to the blob end, the Bayyinah cut IS the true end — the session-37 next-pericope-inside-span refinement; page-fallback variant NOT needed; NINTH full-Qummi surah after 83/84/86/90/93/94/95/96; head+hi+cut COMPOSITE override class — MARKER'D Qadr head with the print's sukun-on-waw spelling '97 سُوْرَةُ الْقَدْرِ مَكِّيَّةٌ' (diacritic-composition trap, the session-34 Dhuha class sibling; print count 5 = Tanzil surah-97) MID-p.431 char 650, the needle BYTE-IDENTICAL to OVERRIDES[96].cut one line two roles, keep-FROM-needle head key STARTS the span with the 96 tail preceding; MARKER'D Bayyinah head '98 سُورَةُ الْبَيِّنَةِ مَدَنِيَّةٌ' (print count 8 = Tanzil surah-98) MID-p.432 char 143, the 97 tail spills onto p.432 (TOC plan end 431 under-counts) -> hi=432 + keep-TO cut, head and cut needles count=1 each in the pp.431-432 blob, leak-checks clean)");
+    assert.equal((s97.verses_without_unit.tafsir_al_qummi || []).length, 0, "qummi zero honest gaps on surah 97 (97:5 RECOVERED via cat2 merged recovery; key omitted when gapless)");
+    assert.equal(s97.units_per_work.tafsir_al_mizan, 5, "al-mizan 5/5 (ALL anchored, zero merged, zero honest gaps, vol 20 pp.330-335, NO HEAD_CUT — the FIRST page-top-head span of this Mizan stretch: the Qadr head '( سورة القدر' sits at CHAR 0 of p.330 PAGE-TOP byte-identical to END_CUT[96] one line two roles, the fetcher's optional `if S in HEAD_CUT` guard skipped, END_CUT '( سورة البينة' p.335 char 961 MID-PAGE — print count 8 = Tanzil surah-98, NEXT_OPENER (98,1))");
+    assert.equal((s97.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 97 (key omitted when gapless)");
+    assert.equal(s97.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
+    assert.equal(s97.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+
 
 
 

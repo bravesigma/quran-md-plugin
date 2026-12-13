@@ -30,6 +30,33 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.27.0 — Al-Qadr (97) joins the KB: 36 surahs / 1,354 verses / KB 7,702 (session 39)
+
+s97 asserts cover all works: the Night of Decree — 5 verses, 30 units, all
+six fetched works gapless. Tabari/Ibn Kathir/Qurtubi 5/5 each (15 fetches,
+ZERO new upstream 404s), Qummi 5/5 (4 anchored + ONE cat2 merged recovery of
+97:5 — the window opens at the 97:1 anchored boundary and runs to the blob
+end, the Bayyinah cut IS the true end — the NINTH full-Qummi surah after
+83/84/86/90/93/94/95/96 — the COMPOSITE head+hi+cut override class: MARKER'D
+Qadr head with the print's sukun-on-waw spelling '97 سُوْرَةُ الْقَدْرِ
+مَكِّيَّةٌ' MID-p.431 char 650, the needle BYTE-IDENTICAL to OVERRIDES[96].cut
+one line two roles + MARKER'D Bayyinah head '98 سُورَةُ الْبَيِّنَةِ
+مَدَنِيَّةٌ' (print count 8 = Tanzil surah-98) MID-p.432 char 143, the 97
+tail spills onto p.432 -> hi=432 + keep-TO cut; needles count=1 each in the
+pp.431-432 blob, leak-checks clean), Majma 5/5 (4 anchored + 1 merged 97:2,
+vol 10 pp.784-790, Bayyinah head opens p.791 — no cut), Al-Mizan 5/5 (ALL
+anchored, vol 20 pp.330-335, NO HEAD_CUT — the FIRST page-top-head span of
+this Mizan stretch: the Qadr head sits at CHAR 0 of p.330, byte-identical to
+END_CUT[96], END_CUT '( سورة البينة' p.335 char 961 MID-PAGE,
+NEXT_OPENER (98,1)). Ayah count 5 (substrate-derived FIRST, all three print
+heads agree). Consolidated pre-fetch gate 23/23 PASS before any fetch; the
+documented fetch-re-segmentation GOTCHA handled (drift reverted, only the
+surah-97 report/plan entries re-merged via recover_s97_eshia.py, all three
+eshia sources, expected 8-file modified set matched exactly); the session-38
+resplit registration gap reconciled (TRAIN_SURAHS +96/+97); dataset verify.py
+G1–G6 PASS (1,354 raw files); QA battery re-baselined (1,354/1,322/36) ALL
+PASS with a new surah-97 integrity block.
+
 ## v0.26.0 — Al-Alaq (96) joins the KB: 35 surahs / 1,349 verses / KB 7,672 (session 38)
 
 s96 asserts cover all works: the FIRST revelation — 19 verses, 113 units.
