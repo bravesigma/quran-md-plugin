@@ -30,6 +30,30 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.34.0 — Al-Humazah (104) joins the KB: 43 surahs / 1,412 verses / KB 8,048 (session 46)
+
+s104 asserts cover all works: the Slanderer — 9 verses, 54 units.
+Tabari/Ibn Kathir/Qurtubi 9/9 each (27 fetches, ZERO new upstream 404s),
+Qummi 9/9 (6 anchored [104:2/104:3/104:4/104:6/104:7/104:8 'ns'] + 3 cat2
+merged recoveries 104:1/104:5/104:9 — windows bounded by anchored-ayah
+boundaries inside the single-page pericope, page-fallback variant NOT
+needed — the FOURTEENTH full-Qummi surah; the COMPOSITE head+hi+cut
+override class: PAREN-MARKER'D Humazah head
+'(104) سُورَةُ الْهُمَزَةِ مَكِّيَّةٌ' MID-p.441 char 982 (byte-identical
+to OVERRIDES[103].cut one line two roles) + the ALSO-paren'd Fil head
+'(105)' MID-p.442 char 208 -> hi=442 + cut keep-TO, the s91 spill class),
+Majma 9/9 (7 anchored + 2 merged 104:2/104:5, vol 10 pp.816-819, refs max
+surfaced 9, Fil head opens p.820 — no cut), Al-Mizan 9/9 ALL anchored
+(vol 20 pp.358-361, HEAD_CUT '( سورة الهمزة' — one line two roles with
+END_CUT[103] — and END_CUT '( سورة الفيل' p.361 char 386 MID-PAGE,
+NEXT_OPENER (105,1)). Ayah count 9 (substrate-derived FIRST, all three
+print heads agree). Consolidated pre-fetch gate 31/31 PASS before any
+fetch; the documented fetch-re-segmentation GOTCHA handled (drift
+reverted, only the surah-104 report/plan entries re-merged via
+recover_s104_eshia.py, expected 8-file modified set matched exactly);
+dataset verify.py G1–G6 PASS (1,412 raw files); QA battery re-baselined
+(1,412/1,380/43) ALL PASS with a new surah-104 integrity block.
+
 ## v0.33.0 — Al-'Asr (103) joins the KB: 42 surahs / 1,403 verses / KB 7,994 (session 45)
 
 s103 asserts cover all works: the Declining Day — 3 verses, 18 units.

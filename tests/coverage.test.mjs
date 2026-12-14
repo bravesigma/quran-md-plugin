@@ -998,6 +998,38 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal((s103.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 103 (key omitted when gapless)");
     assert.equal(s103.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
     assert.equal(s103.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+    // Session 46 (2026-12-14): Al-Humazah (104) joins the KB — 43 surahs /
+    // 1,412 verses / KB 8,048. Ayah count 9 (substrate-derived FIRST, all
+    // three print heads agree: Qummi PAREN-MARKER'D '(104) سُورَةُ الْهُمَزَةِ
+    // مَكِّيَّةٌ آيَاتُهَا تِسْعٌ (9)' MID-p.441 char 982 — the needle
+    // BYTE-IDENTICAL to OVERRIDES[103].cut one line two roles, Majma
+    // '(104) سورة الهمزة' TOP p.816, Mizan '( سورة الهمزة' char 493 of
+    // p.358 MID-PAGE).
+    // Qummi 9/9 (6 anchored [104:2/104:3/104:4/104:6/104:7/104:8 'ns'
+    // fold-tolerant] + 3 cat2 merged recoveries 104:1/104:5/104:9 — windows
+    // bounded by anchored-ayah boundaries inside the single-page pericope,
+    // page-fallback variant NOT needed — the FOURTEENTH full-Qummi surah;
+    // COMPOSITE head+hi+cut override: PAREN-MARKER'D Humazah head MID-p.441
+    // char 982 keep-FROM + the ALSO-paren'd Fil head '(105)' MID-p.442 char
+    // 208 -> hi=442 + cut keep-TO, the s91 spill class); Majma 9/9 (7
+    // anchored + 2 merged 104:2/104:5); Mizan 9/9 ALL anchored (zero merged,
+    // zero honest gaps); Sunni 9/9 each with ZERO new 404s.
+    assert.ok(surahs.includes("104"), "Al-Humazah (104) present after session-46 onboarding");
+    const s104 = payload.surahs["104"];
+    assert.equal(s104.name_en, "Al-Humazah");
+    assert.equal(s104.ayahs.length, 9);
+    assert.equal(s104.units_per_work.tafsir_tabari, 9, "tabari 9/9 (ZERO new upstream 404s)");
+    assert.equal(s104.units_per_work.tafsir_ibn_kathir_ar, 9, "ibn kathir 9/9");
+    assert.equal(s104.units_per_work.tafsir_qurtubi, 9, "qurtubi 9/9");
+    assert.equal(s104.units_per_work.tafsir_majma_albayan, 9, "majma 9/9 (7 anchored + 2 merged 104:2/104:5 'short/unmatchable ayah' detection limit, vol 10 pp.816-819, Humazah head '(104) سورة الهمزة' TOP p.816 char 6, refs pp.816-819 max surfaced 9 — the full count, Fil head opens p.820 — no cut)");
+    assert.equal((s104.verses_without_unit.tafsir_majma_albayan || []).length, 0, "majma zero honest gaps on surah 104 (key omitted when gapless)");
+    assert.equal(s104.units_per_work.tafsir_al_qummi, 9, "qummi 9/9 (6 anchored [104:2/104:3/104:4/104:6/104:7/104:8 'ns' fold-tolerant] + THREE cat2 merged recoveries 104:1/104:5/104:9 — recover_qummi_merged_s104.py, windows bounded by anchored-ayah boundaries inside the single-page pericope, page-fallback variant NOT needed — the FOURTEENTH full-Qummi surah after 83/84/86/90/93/94/95/96/97/98/99/100/102; COMPOSITE head+hi+cut override (the session-32 surah-90 head class + the session-20/78 cut class): the PAREN-MARKER'D Humazah head '(104) سُورَةُ الْهُمَزَةِ مَكِّيَّةٌ' (print count 9 = Tanzil surah-104, the paren apparatus form) MID-p.441 char 982 — the needle BYTE-IDENTICAL to OVERRIDES[103].cut one line two roles, keep-FROM-needle head key STARTS the span with the 103 tail preceding + the ALSO-paren-marker'd Fil head '(105) سُورَةُ الْفِيلِ مَكِّيَّةٌ' (print count 5 = Tanzil surah-105) MID-p.442 char 208 -> hi=442 + cut keep-TO (the s91 spill class, TOC plan end 441 under-counts), head + cut needles count=1, leak-checks clean)");
+    assert.equal((s104.verses_without_unit.tafsir_al_qummi || []).length, 0, "qummi zero honest gaps on surah 104 (key omitted when gapless)");
+    assert.equal(s104.units_per_work.tafsir_al_mizan, 9, "al-mizan 9/9 (9/9 ALL anchored, zero merged, zero honest gaps, vol 20 pp.358-361, HEAD_CUT[104] = '( سورة الهمزة' — the Humazah head sits MID-p.358 char 493 with the 103 tail preceding, byte-identical to END_CUT[103] one line two roles; END_CUT[104] = '( سورة الفيل' char 386 of p.361 MID-PAGE — print count 5 = Tanzil surah-105, extracted never typed, NEXT_OPENER (105,1))");
+    assert.equal((s104.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 104 (key omitted when gapless)");
+    assert.equal(s104.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
+    assert.equal(s104.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+
 
     // Session 44 (2026-12-14): At-Takathur (102) joins the KB — 41 surahs /
     // 1,400 verses / KB 7,976. Ayah count 8 (substrate-derived FIRST, all
