@@ -30,6 +30,31 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.31.0 — Al-Qari'ah (101) joins the KB: 40 surahs / 1,392 verses / KB 7,929 (session 43)
+
+s101 asserts cover all works: the Striking Calamity — 11 verses, 65 units.
+Tabari/Ibn Kathir/Qurtubi 11/11 each (33 fetches, ZERO new upstream 404s),
+Qummi 10/11 (7 anchored [101:1 'short' whole-word opener + 101:3-8 'ns'] +
+3 cat2 merged recoveries 101:2/101:9/101:10 — windows bounded by
+anchored-ayah boundaries inside the single-page pericope, page-fallback
+variant NOT needed; ONE honest gap 101:11 — the print's TOC pericope
+covers ayahs 1-10 only, the session-37/95/100 quirk class, missing=[11]
+faithfully recorded; the hi+cut override class (NO head key): UNNUMBERED
+Qari'ah head at CHAR 0 of p.440 PAGE-TOP + MARKER'D Takathur head
+'102 سُورَةُ التَّكَاثُرِ مَكِّيَّةٌ' MID-p.440 char 657 -> hi=440 + cut
+keep-TO), Majma 11/11 (7 anchored + 4 merged 101:3/101:5/101:8/101:10,
+vol 10 pp.806-809, refs max surfaced 11, Takathur head opens p.810 — no
+cut), Al-Mizan 11/11 (10 anchored + 1 merged 101:6, vol 20 pp.348-350,
+HEAD_CUT '( سورة القارعة' — one line two roles with END_CUT[100] — and
+END_CUT '( سورة التكاثر' p.350 char 761 MID-PAGE, NEXT_OPENER (102,1)).
+Ayah count 11 (substrate-derived FIRST, all three print heads agree).
+Consolidated pre-fetch gate 28/28 PASS before any fetch; the documented
+fetch-re-segmentation GOTCHA handled (drift reverted, only the surah-101
+report/plan entries re-merged via recover_s101_eshia.py, expected 8-file
+modified set matched exactly); dataset verify.py G1–G6 PASS (1,392 raw
+files); QA battery re-baselined (1,392/1,360/40) ALL PASS with a new
+surah-101 integrity block.
+
 ## v0.30.0 — Al-'Adiyat (100) joins the KB: 39 surahs / 1,381 verses / KB 7,864 (session 42)
 
 s100 asserts cover all works: the Chargers — 11 verses, 33 units, ALL SIX

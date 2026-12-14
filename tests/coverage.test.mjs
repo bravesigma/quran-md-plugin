@@ -940,6 +940,34 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal((s100.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 100 (key omitted when gapless)");
     assert.equal(s100.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
     assert.equal(s100.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+    // Session 43 (2026-12-14): Al-Qari'ah (101) joins the KB — 40 surahs /
+    // 1,392 verses / KB 7,929. Ayah count 11 (substrate-derived FIRST, all
+    // three print heads agree: Qummi UNNUMBERED 'سُورَةُ الْقَارِعَةِ
+    // مَكِّيَّةٌ آيَاتُهَا إِحْدَى عَشْرَةَ 11' at CHAR 0 of p.440
+    // PAGE-TOP — the SECOND unnumbered-head occurrence after the session-40
+    // Zalzalah head, Majma '(101) سورة القارعة' TOP p.806, Mizan
+    // '( سورة القارعة' char 412 of p.348 MID-PAGE).
+    // Qummi 10/11 (7 anchored + 3 cat2 merged recoveries, ONE honest gap
+    // 101:11 — the print's TOC pericope covers ayahs 1-10 only, the
+    // session-37/95/100 quirk class); Majma 11/11 (7 anchored + 4 merged);
+    // Mizan 11/11 (10 anchored + 1 merged); Sunni 11/11 each with ZERO new
+    // 404s.
+    assert.ok(surahs.includes("101"), "Al-Qari'ah (101) present after session-43 onboarding");
+    const s101 = payload.surahs["101"];
+    assert.equal(s101.name_en, "Al-Qari'ah");
+    assert.equal(s101.ayahs.length, 11);
+    assert.equal(s101.units_per_work.tafsir_tabari, 11, "tabari 11/11 (ZERO new upstream 404s)");
+    assert.equal(s101.units_per_work.tafsir_ibn_kathir_ar, 11, "ibn kathir 11/11");
+    assert.equal(s101.units_per_work.tafsir_qurtubi, 11, "qurtubi 11/11");
+    assert.equal(s101.units_per_work.tafsir_majma_albayan, 11, "majma 11/11 (7 anchored + 4 merged 101:3/101:5/101:8/101:10 'short/unmatchable ayah' detection limit, vol 10 pp.806-809, Qari'ah head '(101) سورة القارعة' TOP p.806 char 6, refs pp.807-809 max surfaced 11 — the full count, Takathur head opens p.810 — no cut)");
+    assert.equal((s101.verses_without_unit.tafsir_majma_albayan || []).length, 0, "majma zero honest gaps on surah 101 (key omitted when gapless)");
+    assert.equal(s101.units_per_work.tafsir_al_qummi, 10, "qummi 10/11 (7 anchored [101:1 'short' whole-word opener + 101:3-8 'ns' fold-tolerant] + 3 cat2 merged recoveries 101:2/101:9/101:10 — recover_qummi_merged_s101.py, windows bounded by anchored-ayah boundaries inside the single-page pericope, page-fallback variant NOT needed; ONE honest gap 101:11 — UPSTREAM QUIRK: the print's TOC pericope covers ayahs 1-10 ONLY (b=10 vs Tanzil 11, the session-37/95/100 class), plan entry faithfully records missing=[11]; hi+cut override (NO head key — the session-41 s99 natural-start class): UNNUMBERED Qari'ah head at CHAR 0 of p.440 PAGE-TOP (session-42 pinned evidence re-verified) + MARKER'D Takathur head '102 سُورَةُ التَّكَاثُرِ مَكِّيَّةٌ' (print count 8 = Tanzil surah-102) MID-p.440 char 657 -> hi=440 + cut keep-TO, cut needle count=1, leak-checks clean)");
+    assert.deepEqual(s101.verses_without_unit.tafsir_al_qummi, [11], "qummi sole honest gap is 101:11 (TOC pericope covers 1-10 only)");
+    assert.equal(s101.units_per_work.tafsir_al_mizan, 11, "al-mizan 11/11 (10 anchored + 1 merged 101:6 'short/unmatchable ayah' detection limit, vol 20 pp.348-350, HEAD_CUT[101] = '( سورة القارعة' — the Qari'ah head sits MID-p.348 char 412 with the 100:11 tail preceding, byte-identical to END_CUT[100] one line two roles; END_CUT[101] = '( سورة التكاثر' char 761 of p.350 MID-PAGE — print count 8 = Tanzil surah-102, extracted never typed, NEXT_OPENER (102,1))");
+    assert.equal((s101.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 101 (key omitted when gapless)");
+    assert.equal(s101.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
+    assert.equal(s101.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+
 
 
 
