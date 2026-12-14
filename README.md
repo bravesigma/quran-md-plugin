@@ -30,6 +30,33 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.35.0 — Al-Fil (105) joins the KB: 44 surahs / 1,417 verses / KB 8,078 (session 47)
+
+s105 asserts cover all works: the Elephant — 5 verses, 30 units.
+Tabari/Ibn Kathir/Qurtubi 5/5 each (15 fetches, ZERO new upstream 404s),
+Qummi 5/5 (4 anchored [105:1/105:3/105:4/105:5 'ns'] + 1 cat2 merged
+recovery 105:2 — window bounded by anchored-ayah boundaries inside the
+single-page pericope, page-fallback variant NOT needed — the FIFTEENTH
+full-Qummi surah; the COMPOSITE head+hi+cut override class: PAREN-MARKER'D
+Fil head '(105) سُورَةُ الْفِيلِ مَكِّيَّةٌ' MID-p.442 char 208
+(byte-identical to OVERRIDES[104].cut one line two roles) + the
+ALSO-paren'd Quraysh head '(106)' MID-p.444 char 129 -> hi=444 + cut
+keep-TO, the s91 spill class), Majma 5/5 (3 anchored + 2 merged
+105:2/105:3, vol 10 pp.820-826, refs max surfaced 5, Quraysh head opens
+p.827 — no cut; the p.828 105:5 ref = xref inside Quraysh's own pericope,
+documented NOT a leak — the FIRST xref-classified leak-check), Al-Mizan
+5/5 ALL anchored (vol 20 pp.361-364, HEAD_CUT '( سورة الفيل' — one line
+two roles with END_CUT[104] — and END_CUT '( سورة قريش' MID-PAGE p.364,
+NEXT_OPENER (106,1)). Ayah count 5 (substrate-derived FIRST, all three
+print heads agree). Probed via the NEW GENERIC probe scripts
+(probe_qummi_generic.py / probe_majma_generic.py / probe_mizan_generic.py
+— parameterized walkers, generic keys). Consolidated pre-fetch gate
+27/27 PASS before any fetch; the documented fetch-re-segmentation GOTCHA
+handled (drift reverted, only the surah-105 report/plan entries re-merged
+via recover_s105_eshia.py, expected 8-file modified set matched exactly);
+dataset verify.py G1–G6 PASS (1,417 raw files); QA battery re-baselined
+(1,417/1,385/44) ALL PASS with a new surah-105 integrity block.
+
 ## v0.34.0 — Al-Humazah (104) joins the KB: 43 surahs / 1,412 verses / KB 8,048 (session 46)
 
 s104 asserts cover all works: the Slanderer — 9 verses, 54 units.
