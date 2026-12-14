@@ -30,6 +30,28 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.33.0 — Al-'Asr (103) joins the KB: 42 surahs / 1,403 verses / KB 7,994 (session 45)
+
+s103 asserts cover all works: the Declining Day — 3 verses, 18 units.
+Tabari/Ibn Kathir/Qurtubi 3/3 each (9 fetches, ZERO new upstream 404s),
+Qummi 3/3 (2 anchored [103:2/103:3 'ns'] + 1 cat2 merged recovery 103:1 —
+window bounded by anchored-ayah boundaries inside the single-page
+pericope, page-fallback variant NOT needed; the hi+cut override class
+(NO head key): PAREN-MARKER'D '(103)' 'Asr head at CHAR 0 of p.441
+PAGE-TOP natural start + the ALSO-paren'd Humazah head '(104)' MID-p.441
+char 982 -> hi=441 + cut keep-TO, the s91 spill class), Majma 3/3 (1
+anchored + 2 merged 103:1/103:3, vol 10 pp.814-815, refs max surfaced 2,
+Humazah head opens p.816 — no cut), Al-Mizan 3/3 ALL anchored (vol 20
+pp.355-358, HEAD_CUT '( سورة العصر' — one line two roles with END_CUT[102]
+— and END_CUT '( سورة الهمزة' MID-PAGE p.358, NEXT_OPENER (104,1)).
+Ayah count 3 (substrate-derived FIRST, all three print heads agree).
+Consolidated pre-fetch gate 27/27 PASS before any fetch; the documented
+fetch-re-segmentation GOTCHA handled (drift reverted, only the surah-103
+report/plan entries re-merged via recover_s103_eshia.py, expected 8-file
+modified set matched exactly); dataset verify.py G1–G6 PASS (1,403 raw
+files); QA battery re-baselined (1,403/1,371/42) ALL PASS with a new
+surah-103 integrity block.
+
 ## v0.32.0 — At-Takathur (102) joins the KB: 41 surahs / 1,400 verses / KB 7,976 (session 44)
 
 s102 asserts cover all works: the Rivalry in World Increase — 8 verses, 47
