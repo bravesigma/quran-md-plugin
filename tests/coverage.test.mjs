@@ -967,6 +967,39 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal((s101.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 101 (key omitted when gapless)");
     assert.equal(s101.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
     assert.equal(s101.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+    // Session 44 (2026-12-14): At-Takathur (102) joins the KB — 41 surahs /
+    // 1,400 verses / KB 7,976. Ayah count 8 (substrate-derived FIRST, all
+    // three print heads agree: Qummi MARKER'D '102 سُورَةُ التَّكَاثُرِ
+    // مَكِّيَّةٌ آيَاتُهَا ثَمَانٌ 8' MID-p.440 char 657 — the needle
+    // BYTE-IDENTICAL to OVERRIDES[101].cut one line two roles, Majma
+    // '(102) سورة التكاثر' TOP p.810, Mizan '( سورة التكاثر' char 761 of
+    // p.350 MID-PAGE).
+    // Qummi 8/8 (3 anchored [102:1/102:2/102:8 'ns' fold-tolerant] + 5 cat2
+    // merged recoveries 102:3/102:4/102:5/102:6/102:7 — windows bounded by
+    // anchored-ayah boundaries inside the single-page pericope, page-fallback
+    // variant NOT needed — the THIRTEENTH full-Qummi surah; head+hi override
+    // (NO cut): MARKER'D Takathur head MID-p.440 char 657 keep-FROM + the
+    // PAREN-MARKER '(103)' 'Asr head at CHAR 0 of p.441 PAGE-TOP -> hi=440,
+    // TOC plan agrees); Majma 8/8 (7 anchored + 1 merged 102:8); Mizan 7/8
+    // (7 anchored, ONE honest gap 102:8 'skip ayah split by apparatus
+    // in-span' — a NEW note class, never guessed); Sunni 8/8 each with ZERO
+    // new 404s.
+    assert.ok(surahs.includes("102"), "At-Takathur (102) present after session-44 onboarding");
+    const s102 = payload.surahs["102"];
+    assert.equal(s102.name_en, "At-Takathur");
+    assert.equal(s102.ayahs.length, 8);
+    assert.equal(s102.units_per_work.tafsir_tabari, 8, "tabari 8/8 (ZERO new upstream 404s)");
+    assert.equal(s102.units_per_work.tafsir_ibn_kathir_ar, 8, "ibn kathir 8/8");
+    assert.equal(s102.units_per_work.tafsir_qurtubi, 8, "qurtubi 8/8");
+    assert.equal(s102.units_per_work.tafsir_majma_albayan, 8, "majma 8/8 (7 anchored + 1 merged 102:8 'short/unmatchable ayah' detection limit, vol 10 pp.810-813, Takathur head '(102) سورة التكاثر' TOP p.810 char 6, refs pp.810-813 max surfaced 7, 'Asr head opens p.814 — no cut)");
+    assert.equal((s102.verses_without_unit.tafsir_majma_albayan || []).length, 0, "majma zero honest gaps on surah 102 (key omitted when gapless)");
+    assert.equal(s102.units_per_work.tafsir_al_qummi, 8, "qummi 8/8 (3 anchored [102:1/102:2/102:8 'ns' fold-tolerant] + 5 cat2 merged recoveries 102:3/102:4/102:5/102:6/102:7 — recover_qummi_merged_s102.py, windows bounded by anchored-ayah boundaries inside the single-page pericope, page-fallback variant NOT needed — the THIRTEENTH full-Qummi surah after 83/84/86/90/93/94/95/96/97/98/99/100; head+hi override (NO cut — the session-32 surah-90 head class + the session-42 s100 page-top-end class): MARKER'D Takathur head '102 سُورَةُ التَّكَاثُرِ مَكِّيَّةٌ' (print count 8 = Tanzil surah-102) MID-p.440 char 657 — the needle BYTE-IDENTICAL to OVERRIDES[101].cut one line two roles, keep-FROM-needle head key STARTS the span with the 101:11 tail preceding + the PAREN-MARKER '(103) سُورَةُ الْعَصْرِ مَكِّيَّةٌ' (print count 3 = Tanzil surah-103 — a NEW apparatus-form discovery: the print mixes the bare-digit marker '102 ' with the paren marker '(103)') at CHAR 0 of p.441 PAGE-TOP -> hi=440, NO cut (TOC plan end 440 agrees), head needle count=1, leak-checks clean)");
+    assert.equal((s102.verses_without_unit.tafsir_al_qummi || []).length, 0, "qummi zero honest gaps on surah 102 (key omitted when gapless)");
+    assert.equal(s102.units_per_work.tafsir_al_mizan, 7, "al-mizan 7/8 (7 anchored, vol 20 pp.350-355, HEAD_CUT[102] = '( سورة التكاثر' — the Takathur head sits MID-p.350 char 761 with the 101:11 tail preceding, byte-identical to END_CUT[101] one line two roles; END_CUT[102] = '( سورة العصر' char 789 of p.355 MID-PAGE — print count 3 = Tanzil surah-103, extracted never typed, NEXT_OPENER (103,1); ONE honest gap 102:8 'skip ayah split by apparatus in-span (honest gap)' — a NEW note class: the ayah's text is split by an apparatus marker in the served print, the contiguous-anchor requirement fails, no unit emitted — never guessed)");
+    assert.deepEqual(s102.verses_without_unit.tafsir_al_mizan, [8], "mizan sole honest gap is 102:8 (ayah split by apparatus in-span)");
+    assert.equal(s102.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
+    assert.equal(s102.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+
 
 
 

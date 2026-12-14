@@ -30,6 +30,33 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.32.0 — At-Takathur (102) joins the KB: 41 surahs / 1,400 verses / KB 7,976 (session 44)
+
+s102 asserts cover all works: the Rivalry in World Increase — 8 verses, 47
+units. Tabari/Ibn Kathir/Qurtubi 8/8 each (24 fetches, ZERO new upstream
+404s), Qummi 8/8 (3 anchored [102:1/102:2/102:8 'ns'] + 5 cat2 merged
+recoveries 102:3/102:4/102:5/102:6/102:7 — windows bounded by
+anchored-ayah boundaries inside the single-page pericope, page-fallback
+variant NOT needed — the THIRTEENTH full-Qummi surah; the head+hi
+override class (NO cut): MARKER'D Takathur head
+'102 سُورَةُ التَّكَاثُرِ مَكِّيَّةٌ' MID-p.440 char 657 (byte-identical
+to OVERRIDES[101].cut one line two roles) + the PAREN-MARKER '(103)'
+'Asr head at CHAR 0 of p.441 PAGE-TOP — a NEW apparatus-form discovery:
+the print mixes bare-digit and paren markers — hi=440, TOC plan agrees),
+Majma 8/8 (7 anchored + 1 merged 102:8, vol 10 pp.810-813, refs max
+surfaced 7, 'Asr head opens p.814 — no cut), Al-Mizan 7/8 (7 anchored,
+vol 20 pp.350-355, HEAD_CUT '( سورة التكاثر' — one line two roles with
+END_CUT[101] — and END_CUT '( سورة العصر' p.355 char 789 MID-PAGE,
+NEXT_OPENER (103,1); ONE honest gap 102:8 'skip ayah split by apparatus
+in-span' — a NEW note class, never guessed). Ayah count 8
+(substrate-derived FIRST, all three print heads agree). Consolidated
+pre-fetch gate 29/29 PASS before any fetch; the documented
+fetch-re-segmentation GOTCHA handled (drift reverted, only the surah-102
+report/plan entries re-merged via recover_s102_eshia.py, expected 8-file
+modified set matched exactly); dataset verify.py G1–G6 PASS (1,400 raw
+files); QA battery re-baselined (1,400/1,368/41) ALL PASS with a new
+surah-102 integrity block.
+
 ## v0.31.0 — Al-Qari'ah (101) joins the KB: 40 surahs / 1,392 verses / KB 7,929 (session 43)
 
 s101 asserts cover all works: the Striking Calamity — 11 verses, 65 units.
