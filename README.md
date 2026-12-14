@@ -30,6 +30,31 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.36.0 — Quraysh (106) joins the KB: 45 surahs / 1,421 verses / KB 8,102 (session 48)
+
+s106 asserts cover all works: 4 verses, 24 units. Tabari/Ibn Kathir/
+Qurtubi 4/4 each (12 fetches, ZERO new upstream 404s), Qummi 4/4 (2
+anchored [106:3/106:4 'ns'] + 2 cat2 merged recoveries 106:1/106:2 —
+windows bounded by anchored-ayah boundaries inside the single-page
+pericope, page-fallback variant NOT needed — the SIXTEENTH full-Qummi
+surah; the COMPOSITE head+hi+cut override class: PAREN-MARKER'D Quraysh
+head '(106) سُورَةُ قُرَيْشٍ مَكِّيَّةٌ' MID-p.444 char 129
+(byte-identical to OVERRIDES[105].cut one line two roles) + the
+ALSO-paren'd Ma'un head '(107)' MID-p.444 char 1095 -> hi=444 + cut
+keep-TO, the s91 spill class), Majma 4/4 (3 anchored + 1 merged 106:2,
+vol 10 pp.827-831, refs max surfaced 4, Ma'un head opens p.832 — no cut;
+the p.828 105:5 xref INSIDE the span — faithfully part of the 106
+commentary), Al-Mizan 4/4 ALL anchored (vol 20 pp.364-367, HEAD_CUT '(
+سورة قريش' — one line two roles with END_CUT[105] — and END_CUT '(
+سورة الماعون' p.367 char 785 MID-PAGE, NEXT_OPENER (107,1)). Ayah count 4
+(substrate-derived FIRST, all three print heads agree). Consolidated
+pre-fetch gate ALL PASS before any fetch; the documented
+fetch-re-segmentation GOTCHA handled (drift reverted, only the surah-106
+report/plan entries re-merged via recover_s106_eshia.py, expected 8-file
+modified set matched exactly); dataset verify.py G1–G6 PASS (1,421 raw
+files); QA battery re-baselined (1,421/1,389/45) ALL PASS with a new
+surah-106 integrity block.
+
 ## v0.35.0 — Al-Fil (105) joins the KB: 44 surahs / 1,417 verses / KB 8,078 (session 47)
 
 s105 asserts cover all works: the Elephant — 5 verses, 30 units.
