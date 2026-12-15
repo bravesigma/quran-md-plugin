@@ -30,6 +30,55 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.44.0 — An-Nas (114) joins the KB: THE COMPLETE QURAN — 53 surahs / 1,460 verses / KB 8,346 (session 56)
+
+s114 asserts cover all works: 6 verses, 34 units. Tabari/Ibn Kathir/Qurtubi
+6/6 each (18 fetches, ZERO new upstream 404s), Qummi 6/6 ZERO honest gaps
+(4 anchored [114:1/114:4/114:5/114:6 'ns'] + TWO cat2 merged recoveries of
+114:2/114:3 — the TWENTY-SECOND full-Qummi surah; the LAST-SURAH
+natural-start class: the PAREN-MARKER'D Nas head '(114) سُورَةُ النَّاسِ
+مَكِّيَّةٌ' with the BRACKETED '[مَدَنِيَّةٌ]' apparatus (the
+revelation-place dispute documented IN THE PRINT) at CHAR 0 of p.450
+PAGE-TOP — head key belt-and-suspenders — and the CODA-BOUNDARY cut
+(extracted chain opening of p.451) trims the print's closing coda (the
+Quran-compilation hadith) and the colophon p.452), Majma 6/6 (5 anchored +
+1 merged 114:6, vol 10 pp.867-870, refs pp.868-869 max surfaced 5 = FULL
+count, الناس head opens p.867 print count 6 AGREES; the توضيح says مدنية
+— the dispute documented IN THE PRINT; the print's BACK-MATTER (duplicated
+TOC) starts p.871 -> span exclusive of it, NO cut — the structural
+back-matter boundary replaces the next-head bound), Al-Mizan 4/6 (4
+anchored + 2 honest gaps 114:2/114:3 'no >=2-word run of the ayah printable
+in-span' — the ayat are too short for the contiguous-anchor requirement in
+the served print, never guessed; HEAD_CUT[114] = '( سورة الناس' — one line
+two roles with END_CUT[113] — and END_CUT[114] = the COLOPHON formula 'تم
+الكتاب والحمد لله واتفق الفراغ من تأليفه في ليلة القدر المباركة الثالثة
+والعشرين من ليالي شهر رمضان من شهور سنة اثنتين وتسعين وثلاثمائة بعد الألف
+من الهجرة' MID-p.398 @663 — the author's completion note, 23 Ramadan 392
+AH; the closing waswas-hadith before it IS part of the pericope (the
+114:4 theme); NO NEXT_OPENER[114] — no surah 115, the documented NO-19
+precedent). The Mizan print line extracted verbatim reads '( سورة الناس
+مدنية وهي ست آيات )' — the توضيح-form print titles Nas مدنية (the dispute
+documented IN THE PRINT matching Majma's توضيح; api.quran.com metadata
+Meccan agreeing with the head-line مكية forms of BOTH prints — all
+extracted byte-exactly). Ayah count 6 (substrate-derived FIRST, all three
+print heads agree). LAST-SURAH class: no next-surah bound exists — the
+GENERIC probes (which require an N) were replaced by a CONTENT-GROUNDED
+last-surah walk (probe_s114_last_surah.py) deriving the end bounds from
+structural back-matter boundaries, all needles EXTRACTED never typed.
+Consolidated pre-fetch gate ALL PASS (32 checks) before any fetch; print
+counts agree everywhere — NO quirk gate. The documented
+fetch-re-segmentation GOTCHA handled (drift reverted, only the surah-114
+report/plan entries re-merged via recover_s114_eshia.py + idempotent merge
+finish, expected 8-file modified set matched exactly); the Mizan surah-114
+report entry produced by the targeted driver fetch_mizan_s114_targeted.py
+(all four span pages cached, zero Mizan page drift); ingest chain (Qummi
+1,335 -> 1,341, Majma 1,078 -> 1,084, Mizan 1,050 -> 1,054, Ayyashi 46,
+Kenz 438 -> Imami 3,979) -> morphology 1,460 -> coverage 1,460/53 ->
+verify.py G1-G6 PASS -> SFT 1,422 -> 1,428 (TRAIN_SURAHS +114 registered),
+flats 1,428/32/364/32 -> QA battery re-baselined (1,460/1,428/53) ALL PASS
++ new surah-114 integrity block. ALL 114 SURAH HEADS NOW PINNED ACROSS THE
+THREE PRINTS. DPO/probe deliberately untouched (documented policy).
+
 ## v0.43.0 — Al-Falaq (113) joins the KB: 52 surahs / 1,454 verses / KB 8,296 (session 55)
 
 s113 asserts cover all works: 5 verses, 28 units. Tabari/Ibn Kathir/Qurtubi

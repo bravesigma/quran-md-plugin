@@ -1341,6 +1341,37 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal(s113.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
     assert.equal(s113.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
 
+    // Session 56 (2026-12-15): An-Nas (114) joins the KB — THE COMPLETE
+    // QURAN — 53 surahs / 1,460 verses / KB 8,346. Ayah count 6
+    // (substrate-derived FIRST, all three print heads agree: Qummi
+    // PAREN-MARKER'D '(114) … سِتٌّ (6)' CHAR 0 p.450 PAGE-TOP with the
+    // BRACKETED '[مَدَنِيَّةٌ]' apparatus, Majma 'آياتها ست' TOP p.867,
+    // Mizan 'ست آيات' char 712 p.395 MID-PAGE). LAST-SURAH class: no
+    // next-surah bound exists — the end bounds are structural (Qummi
+    // coda p.451 + colophon p.452, Majma back-matter p.871, Mizan
+    // colophon p.398), all needles EXTRACTED never typed via
+    // probe_s114_last_surah.py. Qummi 6/6 ZERO honest gaps (4 anchored +
+    // 2 recovered 114:2/114:3 — the TWENTY-SECOND full-Qummi surah);
+    // Majma 6/6 (5 anchored + 1 merged 114:6); Mizan 4/6 (4 anchored +
+    // 2 honest gaps 114:2/114:3 — never guessed); Sunni 6/6 each with
+    // ZERO new 404s.
+    assert.ok(surahs.includes("114"), "An-Nas (114) present after session-56 onboarding — THE COMPLETE QURAN");
+    const s114 = payload.surahs["114"];
+    assert.equal(s114.name_en, "An-Nas");
+    assert.equal(s114.ayahs.length, 6);
+    assert.equal(s114.units_per_work.tafsir_tabari, 6, "tabari 6/6 (ZERO new upstream 404s)");
+    assert.equal(s114.units_per_work.tafsir_ibn_kathir_ar, 6, "ibn kathir 6/6");
+    assert.equal(s114.units_per_work.tafsir_qurtubi, 6, "qurtubi 6/6");
+    assert.equal(s114.units_per_work.tafsir_majma_albayan, 6, "majma 6/6 (5 anchored + 1 merged 114:6 'short/unmatchable ayah' detection limit, vol 10 pp.867-870, الناس head '(114) سورة الناس مكية و آياتها ست' TOP p.867 char 6 — print count 6 AGREES — refs pp.868-869 surfaced 1/2/4 + 2/3/4/5 max 5 = FULL count, p.870 = prose discussion tail; the توضيح on p.867 says مدنية — the revelation-place dispute documented IN THE PRINT; the print's BACK-MATTER (duplicated TOC) starts p.871 -> span exclusive of it, NO cut — the structural back-matter boundary replaces the next-head bound)");
+    assert.equal((s114.verses_without_unit.tafsir_majma_albayan || []).length, 0, "majma zero honest gaps on surah 114 (key omitted when gapless)");
+    assert.equal(s114.units_per_work.tafsir_al_qummi, 6, "qummi 6/6 (4 anchored [114:1/114:4/114:5/114:6 'ns' fold-tolerant] + TWO cat2 merged recoveries of 114:2/114:3 — recover_qummi_merged_s114.py, windows bounded by anchored-ayah boundaries inside the p.450 pericope, page-fallback variant NOT needed — the TWENTY-SECOND full-Qummi surah, ZERO honest gaps; LAST-SURAH natural-start class: the PAREN-MARKER'D Nas head '(114) سُورَةُ النَّاسِ مَكِّيَّةٌ' (print count 6 = Tanzil surah-114, agrees) with the BRACKETED '[مَدَنِيَّةٌ]' apparatus (the revelation-place dispute documented IN THE PRINT, the surah-110 Nasr head sibling class) at CHAR 0 of p.450 PAGE-TOP — head key wired belt-and-suspenders (the head needle is p.450's own prefix, asserted post-wire) + the CODA-BOUNDARY cut (extracted 54-char chain opening of p.451): p.451 opens the print's closing coda (the Quran-compilation hadith) and p.452 the COLOPHON ('قد وقع الفراغ من تصحيح هذا الكتاب المستطاب…') — the cut trims both, blob keeps p.450 only (the edition's own TOC pericope is (450, 1-6), zero 114 refs beyond it), cut needle count=1, leak-checks clean)");
+    assert.equal((s114.verses_without_unit.tafsir_al_qummi || []).length, 0, "qummi zero honest gaps on surah 114 (key omitted when gapless)");
+    assert.equal(s114.units_per_work.tafsir_al_mizan, 4, "al-mizan 4/6 (4 anchored, vol 20 pp.395-398, HEAD_CUT[114] = '( سورة الناس' — the Nas head sits MID-p.395 char 712 with the 113 (Falaq) tail preceding, byte-identical to END_CUT[113] one line two roles; END_CUT[114] = the COLOPHON formula (extracted 'تم الكتاب والحمد لله واتفق الفراغ من تأليفه في ليلة القدر المباركة الثالثة والعشرين من ليالي شهر رمضان من شهور سنة اثنتين وتسعين وثلاثمائة بعد الألف من الهجرة' needle MID-p.398 @663 — the author's completion note, 23 Ramadan 392 AH; the closing waswas-hadith before it IS part of the pericope, the 114:4 theme), NO NEXT_OPENER[114] (no surah 115 — the documented NO-19-entry precedent); 2 honest gaps 114:2/114:3 'no >=2-word run of the ayah printable in-span (honest gap)' — the ayat are too short for the contiguous-anchor requirement in the served print, no unit emitted, never guessed)");
+    assert.deepEqual([...s114.verses_without_unit.tafsir_al_mizan].sort((a, b) => a - b), [2, 3], "mizan honest gaps [2, 3] on surah 114");
+    assert.equal(s114.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
+    assert.equal(s114.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+
+
 
 
 
