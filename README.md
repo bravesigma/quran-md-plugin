@@ -30,6 +30,29 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.46.0 — Al-A'raf (7) scope 7:1-100 joins the KB: 55 surahs / 1,680 verses / KB 9,639 (session 58 — the first partial-scope surah)
+
+s7 asserts cover all works: Tabari 100/100, Ibn Kathir 100/100, Qurtubi
+100/100 (300 fetches, ZERO new upstream 404s), Majma 100/100 (90 anchored +
+10 merged, vol 4 pp.608-700, head TOP p.608 char 6 — print count 206 AGREES;
+the توضيح records a Medinan opinion (قتادة و الضحاك) — documented in-print,
+api.quran.com Meccan; scope-bounded span (608,700): p.700 carries the
+7:100-101 group discussion), Qummi 94/100 (55 anchored + 39 cat2 merged
+recoveries; honest gaps [12,13,14,15,16,25] deepEqual — NO TOC pericope in
+the edition's own map, never guessed; HEAD-ONLY override — BARE-marker'D
+A'raf head MID-vol1-p.222 char 1847, print count 206 = Tanzil), Mizan 98/100
+(94 anchored + 4 merged; honest gaps [6,39] deepEqual — 7:6 / 7:39 print
+apparatus splits, never guessed; scope span (8, 5, 204); HEAD_CUT[7] = the
+ARABIC-INDIC numeral head '(٧) …' — a NEW head-form class; NO END_CUT / NO
+NEXT_OPENER / NO AYAH_COUNTS[7]; TARGETED DRIVER, 200 span pages pre-cached,
+zero drift); Ayyashi/Kenz 0 = honest work-scope. SESSION-58 MACHINERY FIX:
+the Majma segment_surah gained the inversion guard (the s1 Qummi hardening
+class) — the head-page apparatus refs {29,137} inverted nine merged windows
+to 0 chars; the guard opens at the nearest preceding anchor IN BLOB ORDER.
+Ayah count 206 (substrate FIRST; all three print heads agree — Qummi BARE,
+Majma paren-western, Mizan ARABIC-INDIC '(٢٠٦)'). Metadata Al-A'raf/الأعراف
+Meccan. Plugin tests 9/9.
+
 ## v0.45.0 — Al-Ma'idah (5) joins the KB: 54 surahs / 1,580 verses / KB 9,047 (session 57 — the post-tail gap-fill phase begins)
 
 s5 asserts cover all works: 120 verses, 717 units — the largest single

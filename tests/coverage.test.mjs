@@ -1401,6 +1401,48 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal((s5.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 5 (key omitted when gapless)");
     assert.equal(s5.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
     assert.equal(s5.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+    // Session 58 (2026-12-16): Al-A'raf (7) scope 7:1-100 joins the KB —
+    // 55 surahs / 1,680 verses / KB 9,639 — the FIRST partial-scope surah
+    // (7:1-100 of 206, the surah-6 74-90 partial precedent; the full Mizan
+    // A'raf territory runs pp.5-300+ with heavy essay interleaving, the
+    // 7:101-206 remainder queued). Ayah count 206 for the full surah
+    // (substrate-derived FIRST, all three print heads agree: Qummi BARE
+    // '7 سورة الأعراف مكية و هي مائتان و ست آية 206' MID-vol1-p.222 char
+    // 1847 — the HEAD-ONLY override class, the plan supplies (222,238)
+    // from the TOC pericope map for the 1-100 targets; Majma '(7) سورة
+    // الأعراف مكية و آياتها ست و مائتان (206)' TOP vol4 p.608 — the
+    // print's توضيح records a Medinan opinion (قتادة و الضحاك) against the
+    // head's مكية, documented in-print, api.quran.com Meccan; Mizan
+    // ARABIC-INDIC '(٧) سورة الأعراف مكية وهي مائتا وستة آية (٢٠٦)' char
+    // 23 of vol8 p.5 — a NEW head-form class, only the section basmala
+    // precedes, vol 8 pp.1-4 are blank بدون متن). Sunni fill 300 fetches
+    // ZERO new upstream 404s; Qummi 94/100 (55 anchored + 39 cat2 merged
+    // recoveries; SIX honest TOC gaps 7:12/13/14/15/16/25 — NO pericope
+    // in the edition's own map, never guessed); Majma 100/100 ZERO honest
+    // gaps (90 anchored + 10 merged; scope span (608,700) — p.700 carries
+    // the 7:100-101 group discussion); Mizan 98/100 (94 anchored + 4
+    // merged; TWO honest gaps 7:6/7:39; scope span (8,5,204); fetched via
+    // the TARGETED DRIVER, 200 pages pre-cached, zero drift). SESSION-58
+    // MACHINERY FIX: the Majma segment_surah gained the inversion guard
+    // (the s1 Qummi hardening class) — the head-page apparatus refs
+    // {29,137} inverted nine merged windows to 0 chars; the guard opens
+    // at the nearest preceding anchor IN BLOB ORDER.
+    assert.ok(surahs.includes("7"), "Al-A'raf (7) present after session-58 onboarding");
+    const s7 = payload.surahs["7"];
+    assert.equal(s7.name_en, "Al-A'raf");
+    assert.equal(s7.ayahs.length, 100);
+    assert.equal(s7.units_per_work.tafsir_tabari, 100, "tabari 100/100 (300 fetches, ZERO new upstream 404s)");
+    assert.equal(s7.units_per_work.tafsir_ibn_kathir_ar, 100, "ibn kathir 100/100 (zero new upstream 404s)");
+    assert.equal(s7.units_per_work.tafsir_qurtubi, 100, "qurtubi 100/100");
+    assert.equal(s7.units_per_work.tafsir_majma_albayan, 100, "majma 100/100 (90 anchored + 10 merged 7:1/6/24/52/68/72/80/86/91/98 'short/unmatchable ayah' detection limit, vol 4 pp.608-700, head TOP p.608 char 6 — print count 206 AGREES; the توضيح records a Medinan opinion (قتادة و الضحاك) — documented in-print, api Meccan; scope-bounded span: p.699 refs {99}, p.700 refs {100,101} — the 7:100-101 group, 100 is a target — pp.701-702 ref-less lughat, p.703 jumps to {106,107}; zero honest gaps)");
+    assert.equal((s7.verses_without_unit.tafsir_majma_albayan || []).length, 0, "majma zero honest gaps on surah 7 (key omitted when gapless)");
+    assert.equal(s7.units_per_work.tafsir_al_qummi, 94, "qummi 94/100 (55 anchored + 39 cat2 merged recoveries; HEAD-ONLY override class — BARE-marker'D A'raf head '7 سورة الأعراف مكية و هي مائتان و ست آية 206' MID-vol1-p.222 char 1847 (print count 206 = Tanzil surah-7), keep-FROM with the 6:165 tail preceding, the plan supplies lo/hi (222,238) from the TOC pericope map for the 1-100 targets — the {head}-only form, NO hi/cut needed; head needle count=1 in the pp.222-238 blob)");
+    assert.deepEqual([...s7.verses_without_unit.tafsir_al_qummi].sort((a, b) => a - b), [12, 13, 14, 15, 16, 25], "qummi honest gaps [12,13,14,15,16,25] deepEqual (NO TOC pericope — the edition's own map jumps 1-11 -> 17-24 -> 26-39, left honestly uncovered, never guessed)");
+    assert.equal(s7.units_per_work.tafsir_al_mizan, 98, "al-mizan 98/100 (94 anchored + 4 merged 7:1/42/76/93, scope span (8, 5, 204) — the 7:1-100 scope of the 206-ayah surah, the surah-6 partial-scope precedent; HEAD_CUT[7] = the ARABIC-INDIC numeral head '(٧) سورة الأعراف مكية وهي مائتا وستة آية (٢٠٦)' — a NEW head-form class (٧ in parens; print count ٢٠٦ = 206 = Tanzil, AGREES) — keep-FROM belt-and-suspenders, only the section basmala precedes at char 23 (vol 8 pp.1-4 blank بدون متن); NO END_CUT / NO NEXT_OPENER / NO AYAH_COUNTS[7] (print count agrees — no quirk); TARGETED DRIVER fetch_mizan_s7_targeted.py, 200 span pages pre-cached, zero page drift)");
+    assert.deepEqual([...s7.verses_without_unit.tafsir_al_mizan].sort((a, b) => a - b), [6, 39], "mizan honest gaps [6,39] deepEqual (7:6 'no >=2-word run of the ayah printable in-span', 7:39 'ayah run located but full ayah text not printable contiguously — print split by apparatus', never guessed)");
+    assert.equal(s7.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
+    assert.equal(s7.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+
 
 
 
