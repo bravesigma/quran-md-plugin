@@ -1129,6 +1129,39 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.deepEqual(s107.verses_without_unit.tafsir_al_mizan, [6], "mizan honest gap = exactly 107:6");
     assert.equal(s107.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
     assert.equal(s107.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+    // Session 50 (2026-12-15): Al-Kawthar (108) joins the KB — 47 surahs /
+    // 1,431 verses / KB 8,161. Ayah count 3 (substrate-derived FIRST, all
+    // three print heads agree: Qummi PAREN-MARKER'D '(108) سُورَةُ الْكَوْثَرِ
+    // مَكِّيَّةٌ آيَاتُهَا ثَلَاثٌ (3)' at CHAR 0 of p.445 PAGE-TOP, Majma
+    // '(108) سورة الكوثر' TOP p.835, Mizan '( سورة الكوثر' char 1457 of
+    // p.369 MID-PAGE).
+    // Qummi 3/3 (2 anchored [108:1/108:2 'ns' fold-tolerant] + 1 cat2
+    // merged recovery 108:3 — window bounded by anchored-ayah boundaries
+    // inside the single-page pericope, page-fallback variant NOT needed —
+    // the EIGHTEENTH full-Qummi surah; hi+cut override (the session-44
+    // surah-103 char-0-head class): the PAREN-MARKER'D Kawthar head at
+    // CHAR 0 of p.445 PAGE-TOP — a NATURAL start, NO head key + the
+    // ALSO-paren'd Kafirun head '(109)' MID-p.445 char 752 -> hi=445 + cut
+    // keep-TO, TOC plan end 444 under-counts — the s91 spill class);
+    // Majma 3/3 (2 anchored + 1 merged 108:2); Mizan 3/3 ALL anchored;
+    // Sunni 3/3 each with ZERO new 404s — the SECOND consecutive
+    // fully-gapless surah on every fetched eshia work.
+    assert.ok(surahs.includes("108"), "Al-Kawthar (108) present after session-50 onboarding");
+    const s108 = payload.surahs["108"];
+    assert.equal(s108.name_en, "Al-Kawthar");
+    assert.equal(s108.ayahs.length, 3);
+    assert.equal(s108.units_per_work.tafsir_tabari, 3, "tabari 3/3 (ZERO new upstream 404s)");
+    assert.equal(s108.units_per_work.tafsir_ibn_kathir_ar, 3, "ibn kathir 3/3");
+    assert.equal(s108.units_per_work.tafsir_qurtubi, 3, "qurtubi 3/3");
+    assert.equal(s108.units_per_work.tafsir_majma_albayan, 3, "majma 3/3 (2 anchored + 1 merged 108:2 'short/unmatchable ayah' detection limit, vol 10 pp.835-838, Kawthar head '(108) سورة الكوثر' TOP p.835 char 6, refs pp.835-838 surfaced 1/3, Kafirun head opens p.839 — no cut)");
+    assert.equal((s108.verses_without_unit.tafsir_majma_albayan || []).length, 0, "majma zero honest gaps on surah 108 (key omitted when gapless)");
+    assert.equal(s108.units_per_work.tafsir_al_qummi, 3, "qummi 3/3 (2 anchored [108:1/108:2 'ns' fold-tolerant] + ONE cat2 merged recovery 108:3 — recover_qummi_merged_s108.py, window bounded by anchored-ayah boundaries inside the single-page pericope, page-fallback variant NOT needed — the EIGHTEENTH full-Qummi surah after 83/84/86/90/93/94/95/96/97/98/99/100/102/104/105/106/107; hi+cut override (the session-44 surah-103 char-0-head class): the PAREN-MARKER'D Kawthar head '(108) سُورَةُ الْكَوْثَرِ مَكِّيَّةٌ' (print count 3 = Tanzil surah-108) at CHAR 0 of p.445 PAGE-TOP — a NATURAL start, NO head key, TOC plan start 445 agrees + the ALSO-paren-marker'd Kafirun head '(109) سُورَةُ الْكَافِرُونَ مَكِّيَّةٌ' (print count 6 = Tanzil surah-109) MID-p.445 char 752 -> hi=445 + cut keep-TO (TOC plan end 444 under-counts — the s91 spill class), both needles count=1, leak-checks clean)");
+    assert.equal((s108.verses_without_unit.tafsir_al_qummi || []).length, 0, "qummi zero honest gaps on surah 108 (key omitted when gapless)");
+    assert.equal(s108.units_per_work.tafsir_al_mizan, 3, "al-mizan 3/3 (3/3 ALL anchored, zero merged, zero honest gaps, vol 20 pp.369-373, HEAD_CUT[108] = '( سورة الكوثر' — the Kawthar head sits MID-p.369 char 1457 with the 107 tail preceding, byte-identical to END_CUT[107] one line two roles; END_CUT[108] = '( سورة الكافرون' char 648 of p.373 MID-PAGE — print count 6 = Tanzil surah-109, extracted never typed, NEXT_OPENER (109,1))");
+    assert.equal((s108.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 108 (key omitted when gapless)");
+    assert.equal(s108.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
+    assert.equal(s108.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+
 
 
 

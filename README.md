@@ -30,6 +30,31 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.38.0 — Al-Kawthar (108) joins the KB: 47 surahs / 1,431 verses / KB 8,161 (session 50)
+
+s108 asserts cover all works: 3 verses, 18 units. Tabari/Ibn Kathir/
+Qurtubi 3/3 each (9 fetches, ZERO new upstream 404s), Qummi 3/3 (2
+anchored [108:1/108:2 'ns'] + 1 cat2 merged recovery 108:3 — window
+bounded by anchored-ayah boundaries inside the single-page pericope,
+page-fallback variant NOT needed — the EIGHTEENTH full-Qummi surah; the
+hi+cut override class (the session-44 surah-103 char-0-head class):
+PAREN-MARKER'D Kawthar head '(108) سُورَةُ الْكَوْثَرِ مَكِّيَّةٌ'
+at CHAR 0 of p.445 PAGE-TOP — a NATURAL start, NO head key + the
+ALSO-paren'd Kafirun head '(109)' MID-p.445 char 752 -> hi=445 + cut
+keep-TO, TOC plan end 444 under-counts — the s91 spill class), Majma 3/3
+(2 anchored + 1 merged 108:2, vol 10 pp.835-838, refs surfaced 1/3,
+Kafirun head opens p.839 — no cut), Al-Mizan 3/3 ALL anchored (vol 20
+pp.369-373, HEAD_CUT '( سورة الكوثر' — one line two roles with
+END_CUT[107] — and END_CUT '( سورة الكافرون' p.373 char 648 MID-PAGE,
+NEXT_OPENER (109,1)). The SECOND consecutive fully-gapless surah on
+every fetched eshia work. Ayah count 3 (substrate-derived FIRST, all
+three print heads agree). Consolidated pre-fetch gate ALL PASS before
+any fetch; the documented fetch-re-segmentation GOTCHA handled (drift
+reverted, only the surah-108 report/plan entries re-merged via
+recover_s108_eshia.py, expected 8-file modified set matched exactly);
+dataset verify.py G1–G6 PASS (1,431 raw files); QA battery re-baselined
+(1,431/1,399/47) ALL PASS with a new surah-108 integrity block.
+
 ## v0.37.0 — Al-Ma'un (107) joins the KB: 46 surahs / 1,428 verses / KB 8,143 (session 49)
 
 s107 asserts cover all works: 7 verses, 41 units. Tabari/Ibn Kathir/
