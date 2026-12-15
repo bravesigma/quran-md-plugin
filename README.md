@@ -30,6 +30,33 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.39.0 — Al-Kafirun (109) joins the KB: 48 surahs / 1,437 verses / KB 8,197 (session 51)
+
+s109 asserts cover all works: 6 verses, 36 units. Tabari/Ibn Kathir/
+Qurtubi 6/6 each (18 fetches, ZERO new upstream 404s), Qummi 6/6 ALL
+anchored on FIRST fetch (109:1-109:6 'ns' fold-tolerant — the NINETEENTH
+full-Qummi surah, ZERO recoveries needed; the COMPOSITE head+hi+cut
+override class: PAREN-MARKER'D Kafirun head '(109) سُورَةُ الْكَافِرُونَ
+مَكِّيَّةٌ' MID-p.445 char 752 (byte-identical to OVERRIDES[108].cut one
+line two roles) + the ALSO-paren'd Nasr head '(110)' MID-p.446 char 328 —
+the print apparatus carries a BRACKETED '[مَدَنِيَّةٌ]' after
+مَكِّيَّةٌ, revelation-place dispute documented IN THE PRINT — -> hi=446
++ cut keep-TO, TOC plan end 445 under-counts — the s91 spill class),
+Majma 6/6 (2 anchored + 4 merged 109:3/109:4/109:5/109:6, vol 10
+pp.839-842, refs surfaced 1/2, Nasr head opens p.843 — no cut), Al-Mizan
+6/6 ALL anchored (vol 20 pp.373-376, HEAD_CUT '( سورة الكافرون' — one
+line two roles with END_CUT[108] — and END_CUT '( سورة النصر' at CHAR 0
+of p.376 PAGE-TOP, NEXT_OPENER (110,1); the print titles Nasr مدنية,
+per-print apparatus difference documented). The THIRD consecutive
+fully-gapless surah on every fetched eshia work. Ayah count 6
+(substrate-derived FIRST, all three print heads agree). Consolidated
+pre-fetch gate ALL PASS before any fetch; the documented
+fetch-re-segmentation GOTCHA handled (drift reverted, only the surah-109
+report/plan entries re-merged via recover_s109_eshia.py, expected 8-file
+modified set matched exactly); dataset verify.py G1–G6 PASS (1,437 raw
+files); QA battery re-baselined (1,437/1,405/48) ALL PASS with a new
+surah-109 integrity block.
+
 ## v0.38.0 — Al-Kawthar (108) joins the KB: 47 surahs / 1,431 verses / KB 8,161 (session 50)
 
 s108 asserts cover all works: 3 verses, 18 units. Tabari/Ibn Kathir/

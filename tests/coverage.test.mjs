@@ -1161,6 +1161,41 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal((s108.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 108 (key omitted when gapless)");
     assert.equal(s108.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
     assert.equal(s108.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+    // Session 51 (2026-12-15): Al-Kafirun (109) joins the KB — 48 surahs /
+    // 1,437 verses / KB 8,197. Ayah count 6 (substrate-derived FIRST, all
+    // three print heads agree: Qummi PAREN-MARKER'D '(109) سُورَةُ الْكَافِرُونَ
+    // مَكِّيَّةٌ آيَاتُهَا سِتٌّ (6)' MID-p.445 char 752 — the needle
+    // BYTE-IDENTICAL to OVERRIDES[108].cut one line two roles, Majma
+    // '(109) سورة الكافرون' TOP p.839, Mizan '( سورة الكافرون' char 648 of
+    // p.373 MID-PAGE).
+    // Qummi 6/6 ALL anchored on FIRST fetch (109:1-109:6 'ns' fold-tolerant
+    // — the NINETEENTH full-Qummi surah, ZERO recoveries needed;
+    // COMPOSITE head+hi+cut override: PAREN-MARKER'D Kafirun head MID-p.445
+    // char 752 keep-FROM + the ALSO-paren'd Nasr head '(110)'
+    // MID-p.446 char 328 — the print carries a BRACKETED '[مَدَنِيَّةٌ]'
+    // after مَكِّيَّةٌ, revelation-place dispute documented IN THE PRINT —
+    // -> hi=446 + cut keep-TO, TOC plan end 445 under-counts — the s91
+    // spill class); Majma 6/6 (2 anchored + 4 merged 109:3/109:4/109:5/109:6);
+    // Mizan 6/6 ALL anchored (END_CUT '( سورة النصر' at CHAR 0 of p.376
+    // PAGE-TOP — the print titles Nasr مدنية, per-print apparatus
+    // difference documented); Sunni 6/6 each with ZERO new 404s — the
+    // THIRD consecutive fully-gapless surah on every fetched eshia work.
+    assert.ok(surahs.includes("109"), "Al-Kafirun (109) present after session-51 onboarding");
+    const s109 = payload.surahs["109"];
+    assert.equal(s109.name_en, "Al-Kafirun");
+    assert.equal(s109.ayahs.length, 6);
+    assert.equal(s109.units_per_work.tafsir_tabari, 6, "tabari 6/6 (ZERO new upstream 404s)");
+    assert.equal(s109.units_per_work.tafsir_ibn_kathir_ar, 6, "ibn kathir 6/6");
+    assert.equal(s109.units_per_work.tafsir_qurtubi, 6, "qurtubi 6/6");
+    assert.equal(s109.units_per_work.tafsir_majma_albayan, 6, "majma 6/6 (2 anchored + 4 merged 109:3/109:4/109:5/109:6 'short/unmatchable ayah' detection limit, vol 10 pp.839-842, Kafirun head '(109) سورة الكافرون' TOP p.839 char 6, refs pp.839-842 surfaced 1/2, Nasr head opens p.843 — no cut)");
+    assert.equal((s109.verses_without_unit.tafsir_majma_albayan || []).length, 0, "majma zero honest gaps on surah 109 (key omitted when gapless)");
+    assert.equal(s109.units_per_work.tafsir_al_qummi, 6, "qummi 6/6 ALL anchored on FIRST fetch (109:1-109:6 'ns' fold-tolerant — the NINETEENTH full-Qummi surah after 83/84/86/90/93/94/95/96/97/98/99/100/102/104/105/106/107/108, zero honest gaps, ZERO recoveries needed; COMPOSITE head+hi+cut override (the session-32 surah-90 head class + the session-20/78 cut class): the PAREN-MARKER'D Kafirun head '(109) سُورَةُ الْكَافِرُونَ مَكِّيَّةٌ' (print count 6 = Tanzil surah-109) MID-p.445 char 752 — the needle BYTE-IDENTICAL to OVERRIDES[108].cut one line two roles, keep-FROM-needle head key STARTS the span with the 108 tail preceding + the ALSO-paren-marker'd Nasr head '(110) سُورَةُ النَّصْرِ مَكِّيَّةٌ' (print count 3 = Tanzil surah-110; the print apparatus carries a BRACKETED '[مَدَنِيَّةٌ]' right after مَكِّيَّةٌ — the revelation-place dispute documented IN THE PRINT ITSELF, ayah count still agrees) MID-p.446 char 328 -> hi=446 + cut keep-TO (TOC plan end 445 under-counts — the s91 spill class), head + cut needles count=1, leak-checks clean)");
+    assert.equal((s109.verses_without_unit.tafsir_al_qummi || []).length, 0, "qummi zero honest gaps on surah 109 (key omitted when gapless)");
+    assert.equal(s109.units_per_work.tafsir_al_mizan, 6, "al-mizan 6/6 (6/6 ALL anchored, zero merged, zero honest gaps, vol 20 pp.373-376, HEAD_CUT[109] = '( سورة الكافرون' — the Kafirun head sits MID-p.373 char 648 with the 108 tail preceding, byte-identical to END_CUT[108] one line two roles; END_CUT[109] = '( سورة النصر' at CHAR 0 of p.376 PAGE-TOP — print count 3 = Tanzil surah-110, extracted never typed, NEXT_OPENER (110,1); the print titles Nasr مدنية here — per-print apparatus difference vs Qummi's makkiyya+[مَدَنِيَّةٌ] bracket form, documented)");
+    assert.equal((s109.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 109 (key omitted when gapless)");
+    assert.equal(s109.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
+    assert.equal(s109.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+
 
 
 
