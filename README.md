@@ -30,6 +30,34 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.40.0 — An-Nasr (110) joins the KB: 49 surahs / 1,440 verses / KB 8,214 (session 52)
+
+s110 asserts cover all works: 3 verses, 17 units. Tabari/Ibn Kathir/
+Qurtubi 3/3 each (9 fetches, ZERO new upstream 404s), Qummi 2/3 + 1
+honest gap 110:3 (2 anchored [110:1/110:2 'ns']; the cat2 merged recovery
+ran with an EMPTY window — recovered 0, documented, never guessed; the
+head-only override class: PAREN-MARKER'D Nasr head '(110) سُورَةُ النَّصْرِ
+مَكِّيَّةٌ' MID-p.446 char 328 — the print apparatus carries a BRACKETED
+'[مَدَنِيَّةٌ]', revelation-place dispute documented IN THE PRINT —
+(byte-identical to OVERRIDES[109].cut one line two roles) + the
+ALSO-paren'd Lahab head '(111)' PAGE-TOP p.448 char 0 -> hi=447 NO cut,
+TOC plan end 447 agrees exactly), Majma 3/3 (1 anchored + 2 merged
+110:1/110:2, vol 10 pp.843-849, refs surfaced 3, المسد head opens
+p.850 — no cut), Al-Mizan 3/3 ALL anchored (vol 20 pp.376-383, HEAD_CUT
+'( سورة النصر' — one line two roles with END_CUT[109], the span STARTS
+at the page top — and END_CUT '( سورة تبت' p.383 char 1283 MID-PAGE,
+NEXT_OPENER (111,1); the Mizan print titles surah-111 تبت — the THIRD
+print title variant after Qummi's اللَّهَب and Majma's المسد, all
+extracted byte-exactly). Ayah count 3 (substrate-derived FIRST, all
+three print heads agree; api.quran.com metadata Medinan agrees with
+Majma/Mizan while Qummi's apparatus brackets the dispute). Consolidated
+pre-fetch gate ALL PASS before any fetch; the documented
+fetch-re-segmentation GOTCHA handled (drift reverted, only the surah-110
+report/plan entries re-merged via recover_s110_eshia.py, expected 8-file
+modified set matched exactly); dataset verify.py G1–G6 PASS (1,440 raw
+files); QA battery re-baselined (1,440/1,408/49) ALL PASS with a new
+surah-110 integrity block.
+
 ## v0.39.0 — Al-Kafirun (109) joins the KB: 48 surahs / 1,437 verses / KB 8,197 (session 51)
 
 s109 asserts cover all works: 6 verses, 36 units. Tabari/Ibn Kathir/

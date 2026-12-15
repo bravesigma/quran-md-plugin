@@ -1195,6 +1195,42 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal((s109.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 109 (key omitted when gapless)");
     assert.equal(s109.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
     assert.equal(s109.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+    // Session 52 (2026-12-15): An-Nasr (110) joins the KB — 49 surahs /
+    // 1,440 verses / KB 8,214. Ayah count 3 (substrate-derived FIRST, all
+    // three print heads agree: Qummi PAREN-MARKER'D '(110) سُورَةُ النَّصْرِ
+    // مَكِّيَّةٌ آيَاتُهَا ثَلَاثٌ (3)' MID-p.446 char 328 with the
+    // BRACKETED '[مَدَنِيَّةٌ]' apparatus — revelation-place dispute
+    // documented IN THE PRINT, the needle BYTE-IDENTICAL to
+    // OVERRIDES[109].cut one line two roles, Majma '(110) سورة النصر' TOP
+    // p.843, Mizan '( سورة النصر' CHAR 0 of p.376 PAGE-TOP).
+    // Qummi 2/3 + 1 honest gap 110:3 (2 anchored [110:1/110:2 'ns'
+    // fold-tolerant]; the cat2 merged recovery ran with an EMPTY window —
+    // recover_qummi_merged_s110.py recovered 0, the verse stays a
+    // documented honest gap, never guessed; head-only override:
+    // PAREN-MARKER'D Nasr head MID-p.446 char 328 keep-FROM + the
+    // ALSO-paren'd Lahab head '(111)' PAGE-TOP p.448 char 0 -> hi=447 NO
+    // cut, TOC plan end 447 agrees exactly); Majma 3/3 (1 anchored + 2
+    // merged 110:1/110:2); Mizan 3/3 ALL anchored (END_CUT '( سورة تبت' —
+    // the Mizan print titles surah-111 تبت; UPSTREAM NAMING QUIRK:
+    // surah-111 carries THREE different print titles across the sources —
+    // Qummi اللَّهَب / Majma المسد / Mizan تبت — all extracted
+    // byte-exactly); Sunni 3/3 each with ZERO new 404s.
+    assert.ok(surahs.includes("110"), "An-Nasr (110) present after session-52 onboarding");
+    const s110 = payload.surahs["110"];
+    assert.equal(s110.name_en, "An-Nasr");
+    assert.equal(s110.ayahs.length, 3);
+    assert.equal(s110.units_per_work.tafsir_tabari, 3, "tabari 3/3 (ZERO new upstream 404s)");
+    assert.equal(s110.units_per_work.tafsir_ibn_kathir_ar, 3, "ibn kathir 3/3");
+    assert.equal(s110.units_per_work.tafsir_qurtubi, 3, "qurtubi 3/3");
+    assert.equal(s110.units_per_work.tafsir_majma_albayan, 3, "majma 3/3 (1 anchored + 2 merged 110:1/110:2 'short/unmatchable ayah' detection limit, vol 10 pp.843-849, Nasr head '(110) سورة النصر' TOP p.843 char 6, refs pp.843-849 surfaced 3, المسد head opens p.850 — no cut)");
+    assert.equal((s110.verses_without_unit.tafsir_majma_albayan || []).length, 0, "majma zero honest gaps on surah 110 (key omitted when gapless)");
+    assert.equal(s110.units_per_work.tafsir_al_qummi, 2, "qummi 2/3 (2 anchored [110:1/110:2 'ns' fold-tolerant] + 1 honest gap 110:3 — the cat2 merged recovery ran with an EMPTY window (recover_qummi_merged_s110.py recovered 0), the verse stays a documented honest gap, never guessed; head-only override (the session-32 surah-90/92/107 class): the PAREN-MARKER'D Nasr head '(110) سُورَةُ النَّصْرِ مَكِّيَّةٌ' (print count 3 = Tanzil surah-110; the print apparatus carries a BRACKETED '[مَدَنِيَّةٌ]' — revelation-place dispute documented IN THE PRINT) MID-p.446 char 328 — the needle BYTE-IDENTICAL to OVERRIDES[109].cut one line two roles, keep-FROM-needle head key STARTS the span with the 109 tail preceding + the ALSO-paren-marker'd Lahab head '(111) سُورَةُ اللَّهَبِ مَكِّيَّةٌ' (print count 5 = Tanzil surah-111) PAGE-TOP p.448 char 0 -> hi=447 NO cut (TOC plan end 447 agrees exactly), head needle count=1, leak-checks clean)");
+    assert.deepEqual(s110.verses_without_unit.tafsir_al_qummi, [3], "qummi honest gap = exactly 110:3");
+    assert.equal(s110.units_per_work.tafsir_al_mizan, 3, "al-mizan 3/3 (3/3 ALL anchored, zero merged, zero honest gaps, vol 20 pp.376-383, HEAD_CUT[110] = '( سورة النصر' — the Nasr head sits at CHAR 0 of p.376 PAGE-TOP with the 109 tail ending exactly there, byte-identical to END_CUT[109] one line two roles — the span STARTS at the page top; END_CUT[110] = '( سورة تبت' char 1283 of p.383 MID-PAGE — print count 5 = Tanzil surah-111, extracted never typed, NEXT_OPENER (111,1); the Mizan print titles surah-111 تبت — the THIRD print title variant after Qummi's اللَّهَب and Majma's المسد, documented)");
+    assert.equal((s110.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 110 (key omitted when gapless)");
+    assert.equal(s110.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
+    assert.equal(s110.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+
 
 
 
