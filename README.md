@@ -30,6 +30,32 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.37.0 — Al-Ma'un (107) joins the KB: 46 surahs / 1,428 verses / KB 8,143 (session 49)
+
+s107 asserts cover all works: 7 verses, 41 units. Tabari/Ibn Kathir/
+Qurtubi 7/7 each (21 fetches, ZERO new upstream 404s), Qummi 7/7 (5
+anchored [107:1/107:2/107:3/107:5/107:7 'ns'] + 2 cat2 merged recoveries
+107:4/107:6 — windows bounded by anchored-ayah boundaries inside the
+single-page pericope, page-fallback variant NOT needed — the SEVENTEENTH
+full-Qummi surah; the head-only override class: PAREN-MARKER'D Ma'un head
+'(107) سُورَةُ الْمَاعُونِ مَكِّيَّةٌ' MID-p.444 char 1095
+(byte-identical to OVERRIDES[106].cut one line two roles) + the
+ALSO-paren'd Kawthar head '(108)' PAGE-TOP p.445 char 0 -> hi=444, NO
+cut, TOC plan (444,444) agrees exactly), Majma 7/7 (4 anchored + 3 merged
+107:3/107:6/107:7, vol 10 pp.832-834, refs surfaced 1/2/4/5, Kawthar head
+opens p.835 — no cut), Al-Mizan 6/7 (5 anchored + 1 merged 107:4 + 1
+honest gap 107:6 'no >=2-word printable run in-span', vol 20 pp.367-369,
+HEAD_CUT '( سورة الماعون' — one line two roles with END_CUT[106] — and
+END_CUT '( سورة الكوثر' p.369 char 1457 MID-PAGE, NEXT_OPENER (108,1);
+the print's 'مدنية أو مكية' revelation-place dispute documented, ayah
+count agrees). Ayah count 7 (substrate-derived FIRST, all three print
+heads agree). Consolidated pre-fetch gate 37/37 PASS before any fetch (rewritten fresh this session, every needle re-derived from the served pages);
+the documented fetch-re-segmentation GOTCHA handled (drift reverted, only
+the surah-107 report/plan entries re-merged via recover_s107_eshia.py,
+expected 8-file modified set matched exactly); dataset verify.py G1–G6
+PASS (1,428 raw files); QA battery re-baselined (1,428/1,396/46) ALL PASS
+with a new surah-107 integrity block.
+
 ## v0.36.0 — Quraysh (106) joins the KB: 45 surahs / 1,421 verses / KB 8,102 (session 48)
 
 s106 asserts cover all works: 4 verses, 24 units. Tabari/Ibn Kathir/

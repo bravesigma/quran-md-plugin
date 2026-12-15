@@ -1096,6 +1096,40 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal((s106.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 106 (key omitted when gapless)");
     assert.equal(s106.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
     assert.equal(s106.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+    // Session 49 (2026-12-15): Al-Ma'un (107) joins the KB — 46 surahs /
+    // 1,428 verses / KB 8,143. Ayah count 7 (substrate-derived FIRST, all
+    // three print heads agree: Qummi PAREN-MARKER'D '(107) سُورَةُ الْمَاعُونِ
+    // مَكِّيَّةٌ آيَاتُهَا سَبْعٌ (7)' MID-p.444 char 1095 — the needle
+    // BYTE-IDENTICAL to OVERRIDES[106].cut one line two roles, Majma
+    // '(107) سورة الماعون' TOP p.832, Mizan '( سورة الماعون' char 785 of
+    // p.367 MID-PAGE — the print's 'مدنية أو مكية' revelation-place
+    // dispute documented, ayah count still agrees).
+    // Qummi 7/7 (5 anchored [107:1/107:2/107:3/107:5/107:7 'ns'
+    // fold-tolerant] + 2 cat2 merged recoveries 107:4/107:6 — windows
+    // bounded by anchored-ayah boundaries inside the single-page pericope,
+    // page-fallback variant NOT needed — the SEVENTEENTH full-Qummi surah;
+    // head-only override: PAREN-MARKER'D Ma'un head MID-p.444 char 1095
+    // keep-FROM + the ALSO-paren'd Kawthar head '(108)' PAGE-TOP p.445
+    // char 0 -> hi=444 NO cut, TOC plan (444,444) agrees exactly);
+    // Majma 7/7 (4 anchored + 3 merged 107:3/107:6/107:7); Mizan 6/7
+    // (5 anchored + 1 merged 107:4 + 1 honest gap 107:6 no >=2-word
+    // printable run in-span); Sunni 7/7 each with ZERO new 404s.
+    assert.ok(surahs.includes("107"), "Al-Ma'un (107) present after session-49 onboarding");
+    const s107 = payload.surahs["107"];
+    assert.equal(s107.name_en, "Al-Ma'un");
+    assert.equal(s107.ayahs.length, 7);
+    assert.equal(s107.units_per_work.tafsir_tabari, 7, "tabari 7/7 (ZERO new upstream 404s)");
+    assert.equal(s107.units_per_work.tafsir_ibn_kathir_ar, 7, "ibn kathir 7/7");
+    assert.equal(s107.units_per_work.tafsir_qurtubi, 7, "qurtubi 7/7");
+    assert.equal(s107.units_per_work.tafsir_majma_albayan, 7, "majma 7/7 (4 anchored + 3 merged 107:3/107:6/107:7 'short/unmatchable ayah' detection limit, vol 10 pp.832-834, Ma'un head '(107) سورة الماعون' TOP p.832 char 6, refs pp.832-834 surfaced 1/2/4/5, Kawthar head opens p.835 — no cut)");
+    assert.equal((s107.verses_without_unit.tafsir_majma_albayan || []).length, 0, "majma zero honest gaps on surah 107 (key omitted when gapless)");
+    assert.equal(s107.units_per_work.tafsir_al_qummi, 7, "qummi 7/7 (5 anchored [107:1/107:2/107:3/107:5/107:7 'ns' fold-tolerant] + TWO cat2 merged recoveries 107:4/107:6 — recover_qummi_merged_s107.py, windows bounded by anchored-ayah boundaries inside the single-page pericope, page-fallback variant NOT needed — the SEVENTEENTH full-Qummi surah after 83/84/86/90/93/94/95/96/97/98/99/100/102/104/105/106; head-only override (the session-32 surah-90/92 class): the PAREN-MARKER'D Ma'un head '(107) سُورَةُ الْمَاعُونِ مَكِّيَّةٌ' (print count 7 = Tanzil surah-107) MID-p.444 char 1095 — the needle BYTE-IDENTICAL to OVERRIDES[106].cut one line two roles, keep-FROM-needle head key STARTS the span with the 106 tail preceding + the ALSO-paren-marker'd Kawthar head '(108) سُورَةُ الْكَوْثَرِ مَكِّيَّةٌ' (print count 3 = Tanzil surah-108) PAGE-TOP p.445 char 0 -> hi=444 NO cut (TOC plan (444,444) agrees exactly, no spill), head needle count=1, leak-checks clean)");
+    assert.equal((s107.verses_without_unit.tafsir_al_qummi || []).length, 0, "qummi zero honest gaps on surah 107 (key omitted when gapless)");
+    assert.equal(s107.units_per_work.tafsir_al_mizan, 6, "al-mizan 6/7 (5 anchored + 1 merged 107:4 detection limit + 1 honest gap 107:6 'no >=2-word printable run in-span' — never guessed, vol 20 pp.367-369, HEAD_CUT[107] = '( سورة الماعون' — the Ma'un head sits MID-p.367 char 785 with the 106 tail preceding, byte-identical to END_CUT[106] one line two roles; END_CUT[107] = '( سورة الكوثر' char 1457 of p.369 MID-PAGE — print count 3 = Tanzil surah-108, extracted never typed, NEXT_OPENER (108,1); the print's 'مدنية أو مكية' revelation-place dispute documented, ayah count agrees)");
+    assert.deepEqual(s107.verses_without_unit.tafsir_al_mizan, [6], "mizan honest gap = exactly 107:6");
+    assert.equal(s107.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
+    assert.equal(s107.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+
 
 
 
