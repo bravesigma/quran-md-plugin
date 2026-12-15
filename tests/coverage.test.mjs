@@ -1308,6 +1308,40 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal(s112.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
     assert.equal(s112.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
 
+    // Session 55 (2026-12-15): Al-Falaq (113) joins the KB — 52 surahs /
+    // 1,454 verses / KB 8,296. Ayah count 5 (substrate-derived FIRST, all
+    // three print heads agree: Qummi BARE-marker'D '113 سُورَةُ الْفَلَقِ
+    // مَكِّيَّةٌ آيَاتُهَا خَمْسٌ 5' MID-p.449 char 1107 — the needle
+    // BYTE-IDENTICAL to OVERRIDES[112].cut one line two roles; Majma
+    // '(113) سورة الفلق مكية و آياتها خمس' TOP p.864; Mizan '( سورة الفلق
+    // مكية وهي خمس آيات )' char 109 of p.392 MID-PAGE). Qummi 3/5 (2
+    // anchored [113:1/113:3 'ns' fold-tolerant] + ONE cat2 merged recovery
+    // of 113:2; 113:4/113:5 NOT in any cached pericope — left honestly
+    // uncovered, never guessed; head-only keep-FROM mid-page override —
+    // the session-32 surah-90/110 form, NO hi, NO cut; the Nas head
+    // PAREN-MARKER'D with the BRACKETED '[مَدَنِيَّةٌ]' apparatus — the
+    // surah-110 Nasr head sibling class, print count 6 = Tanzil surah-114
+    // agrees — at CHAR 0 of p.450 PAGE-TOP -> hi=449 NO cut, TOC plan
+    // AGREES exactly); Majma 5/5 (2 anchored + 3 merged 113:3/113:4/113:5);
+    // Mizan 5/5 ALL anchored (END_CUT '( سورة الناس' p.395 char 712
+    // MID-PAGE, NEXT_OPENER (114,1)); Sunni 5/5 each with ZERO new 404s.
+    assert.ok(surahs.includes("113"), "Al-Falaq (113) present after session-55 onboarding");
+    const s113 = payload.surahs["113"];
+    assert.equal(s113.name_en, "Al-Falaq");
+    assert.equal(s113.ayahs.length, 5);
+    assert.equal(s113.units_per_work.tafsir_tabari, 5, "tabari 5/5 (ZERO new upstream 404s)");
+    assert.equal(s113.units_per_work.tafsir_ibn_kathir_ar, 5, "ibn kathir 5/5");
+    assert.equal(s113.units_per_work.tafsir_qurtubi, 5, "qurtubi 5/5");
+    assert.equal(s113.units_per_work.tafsir_majma_albayan, 5, "majma 5/5 (2 anchored + 3 merged 113:3/113:4/113:5 'short/unmatchable ayah' detection limit, vol 10 pp.864-866, الفلق head '(113) سورة الفلق مكية و آياتها خمس' TOP p.864 char 6 — print count 5 AGREES — refs pp.864-866 surfaced 1/2 — the small Falaq pericope, Nas head opens p.867 — no cut)");
+    assert.equal((s113.verses_without_unit.tafsir_majma_albayan || []).length, 0, "majma zero honest gaps on surah 113 (key omitted when gapless)");
+    assert.equal(s113.units_per_work.tafsir_al_qummi, 3, "qummi 3/5 (2 anchored [113:1/113:3 'ns' fold-tolerant] + ONE cat2 merged recovery of 113:2 — recover_qummi_merged_s113.py, window bounded by anchored-ayah boundaries inside the p.449 pericope, page-fallback variant NOT needed; 113:4/113:5 NOT in any cached pericope — the edition's own TOC pericope map has no cached entry for them, left honestly uncovered, never guessed; head-only keep-FROM mid-page override (the session-32 surah-90/110 form, NO hi, NO cut): the BARE-marker'D Falaq head '113 سُورَةُ الْفَلَقِ مَكِّيَّةٌ' (print count 5 = Tanzil surah-113, agrees) MID-p.449 char 1107 with the Ikhlas tail preceding — the needle BYTE-IDENTICAL to OVERRIDES[112].cut one line two roles; the Nas head PAREN-MARKER'D with the BRACKETED '[مَدَنِيَّةٌ]' apparatus (the surah-110 Nasr head sibling class, print count 6 = Tanzil surah-114, agrees) at CHAR 0 of p.450 PAGE-TOP -> hi=449 NO cut (TOC plan end 449 AGREES exactly), head needle count=1, leak-checks clean)");
+    assert.deepEqual([...s113.verses_without_unit.tafsir_al_qummi].sort((a, b) => a - b), [4, 5], "qummi honest gaps [4, 5] on surah 113");
+    assert.equal(s113.units_per_work.tafsir_al_mizan, 5, "al-mizan 5/5 (5/5 ALL anchored, zero merged, zero honest gaps, vol 20 pp.392-395, HEAD_CUT[113] = '( سورة الفلق' — the Falaq head sits MID-p.392 char 109 with the 112 (Ikhlas) tail preceding, byte-identical to END_CUT[112] one line two roles; END_CUT[113] = '( سورة الناس' char 712 of p.395 MID-PAGE — print count 6 = Tanzil surah-114, extracted never typed, NEXT_OPENER (114,1), AYAH_COUNTS[113] = 5)");
+    assert.equal((s113.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 113 (key omitted when gapless)");
+    assert.equal(s113.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
+    assert.equal(s113.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+
+
 
 
 
