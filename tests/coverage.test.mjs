@@ -1371,6 +1371,38 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal(s114.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
     assert.equal(s114.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
 
+    // Session 57 (2026-12-15): Al-Ma'idah (5) joins the KB — 54 surahs /
+    // 1,580 verses / KB 9,047 — the post-tail gap-fill phase begins (the
+    // tail 71-114 completed in sessions 40-56). Ayah count 120
+    // (substrate-derived FIRST, all three print heads agree: Qummi BARE
+    // '5 سورة المائدة مدنية و هي مائة و عشرون آية 120' MID-vol1-p.160
+    // char 276 — NO tashkeel in this early-print region; Majma '(5) سورة
+    // المائدة مدنية و آياتها عشرون و مائة' TOP p.231; Mizan QUOTED
+    // '« سورة المائدة مدنية وهي مائة وعشرون آية »' char 508 p.156 MID-PAGE
+    // — a NEW head-form class (« » not parens); all three prints say
+    // مدنية = api.quran.com). Qummi 118/120 (93 anchored + 25 cat2
+    // merged recoveries; 5:10/5:50 honest gaps — never guessed);
+    // Majma 120/120 (114 anchored + 6 merged); Mizan 120/120 ALL
+    // anchored (the FIRST TWO-TUPLE span); Sunni Tabari 120, Ibn Kathir
+    // 119 (ONE NEW upstream 404: 5:97 — documented), Qurtubi 120.
+    assert.ok(surahs.includes("5"), "Al-Ma'idah (5) present after session-57 onboarding");
+    const s5 = payload.surahs["5"];
+    assert.equal(s5.name_en, "Al-Ma'idah");
+    assert.equal(s5.ayahs.length, 120);
+    assert.equal(s5.units_per_work.tafsir_tabari, 120, "tabari 120/120");
+    assert.equal(s5.units_per_work.tafsir_ibn_kathir_ar, 119, "ibn kathir 119/120 (ONE NEW upstream 404: 5:97 — a documented honest gap, retried live, never guessed)");
+    assert.deepEqual([...s5.verses_without_unit.tafsir_ibn_kathir_ar].sort((a, b) => a - b), [97], "ibn kathir honest gap [97] on surah 5 (upstream 404)");
+    assert.equal(s5.units_per_work.tafsir_qurtubi, 120, "qurtubi 120/120");
+    assert.equal(s5.units_per_work.tafsir_majma_albayan, 120, "majma 120/120 (114 anchored + 6 merged 'short/unmatchable ayah' detection limit, vol 3 pp.231-418, المائدة head '(5) سورة المائدة مدنية و آياتها عشرون و مائة' TOP p.231 char 6 — print count 120 AGREES — refs surfaced up to 119, BACK-MATTER p.419 -> span exclusive NO cut — the surah-114 structural-boundary class, surah-6 head cross-volume vol 4)");
+    assert.equal((s5.verses_without_unit.tafsir_majma_albayan || []).length, 0, "majma zero honest gaps on surah 5 (key omitted when gapless)");
+    assert.equal(s5.units_per_work.tafsir_al_qummi, 118, "qummi 118/120 (93 anchored + 25 cat2 merged recoveries — recover_qummi_merged_s5.py, ALL windows bounded by anchored-ayah boundaries inside the pp.160-193 pericopes, page-fallback variant NOT needed; 5:10/5:50 NOT in any cached pericope — the edition's own TOC pericope map has no cached entry for them, left honestly uncovered, never guessed; COMPOSITE head+hi+cut override (the session-50/108 belt-and-suspenders class; the head role the session-32 surah-90 form): the BARE-marker'D Ma'idah head '5 سورة المائدة مدنية و هي مائة و عشرون آية 120' (print count 120 = Tanzil surah-5, agrees; NO tashkeel in this early-print region, unlike the diacritic-heavy late-surah heads) MID-vol1-p.160 char 276 with the 4:176 tail preceding — the FIRST vol-1 entry in the OVERRIDES dict — plus the An'am head '6 سورة الأنعام' MID-p.193 char 1707 -> hi=193 + cut keep-TO (TOC plan end 192 under-counts — the s91 spill class, documented), head + cut needles count=1, leak-checks clean)");
+    assert.deepEqual([...s5.verses_without_unit.tafsir_al_qummi].sort((a, b) => a - b), [10, 50], "qummi honest gaps [10, 50] on surah 5");
+    assert.equal(s5.units_per_work.tafsir_al_mizan, 120, "al-mizan 120/120 (5/5 — the FIRST TWO-TUPLE span in the SPANS dict: vol 5 pp.156-401 + vol 6 pp.1-377, the interleaved Mizan essay structure — the established precedent; HEAD_CUT[5] = the QUOTED apparatus head '« سورة المائدة مدنية وهي مائة وعشرون آية »' — a NEW head-form class (« » not parens; print count مائة وعشرون آية = 120 = Tanzil surah-5, AGREES; the head says مدنية = api.quran.com) MID-vol5-p.156 char 508 with the 4:176 tail preceding -> keep-FROM; NO END_CUT — no An'am head inside the span (surah 6 starts in Mizan vol 7, cross-volume): the vol-tail completion note '(تم والحمد لله)' on vol 6 p.377 replaces the next-head bound (the surah-114 structural-boundary class; vol 6 p.378 = blank-page note, p.379 = الفهرس, vol 5 p.402 = فهرس); NEXT_OPENER (6,1), AYAH_COUNTS[5] = 120; 120/120 ALL anchored, zero merged, zero honest gaps)");
+    assert.equal((s5.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 5 (key omitted when gapless)");
+    assert.equal(s5.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
+    assert.equal(s5.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+
+
 
 
 

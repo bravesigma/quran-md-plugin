@@ -30,6 +30,49 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.45.0 — Al-Ma'idah (5) joins the KB: 54 surahs / 1,580 verses / KB 9,047 (session 57 — the post-tail gap-fill phase begins)
+
+s5 asserts cover all works: 120 verses, 717 units — the largest single
+onboarding to date. Tabari 120/120, Qurtubi 120/120, Ibn Kathir 119/120
+(ONE NEW upstream 404: 5:97 — a NEW documented honest gap, never guessed),
+Qummi 118/120 (93 anchored + 25 cat2 merged recoveries — ALL windows
+bounded by anchored-ayah boundaries inside the pp.160-193 pericopes,
+page-fallback variant NOT needed; 5:10/5:50 honest gaps — NOT in any
+cached pericope, never guessed; the COMPOSITE head+hi+cut override: the
+BARE-marker'D Ma'idah head '5 سورة المائدة مدنية و هي مائة و عشرون آية
+120' (print count 120 = Tanzil, agrees; NO tashkeel in this early-print
+region) MID-vol1-p.160 char 276 — the FIRST vol-1 entry in the OVERRIDES
+dict — plus the An'am head MID-p.193 char 1707 -> hi=193 + cut — the s91
+spill class), Majma 120/120 (114 anchored + 6 merged; vol 3 pp.231-418,
+head opens p.231 TOP char 6 print count 120 AGREES, refs surfaced up to
+119, BACK-MATTER p.419 -> span exclusive NO cut — the surah-114
+structural-boundary class, surah-6 head cross-volume vol 4), Al-Mizan
+120/120 ALL anchored (the FIRST TWO-TUPLE span: vol 5 pp.156-401 + vol 6
+pp.1-377 — the interleaved Mizan essay structure; HEAD_CUT[5] = the QUOTED
+apparatus head '« سورة المائدة مدنية وهي مائة وعشرون آية »' — a NEW
+head-form class, « » not parens; count 120 AGREES; مدنية = api.quran.com —
+MID-vol5-p.156 char 508 + NO END_CUT: the vol-tail completion note '(تم
+والحمد لله)' p.377 replaces the next-head bound, surah 6 = Mizan vol 7
+cross-volume; NEXT_OPENER (6,1), AYAH_COUNTS[5] = 120). Ayah count 120
+(substrate-derived FIRST, all three print heads agree). NEW LOCATION WORK:
+Qummi vol 1 (TOC pericope map direct), Majma vol 3 (stride-scan + bisect),
+Mizan vol 5+6 (the built-in locate's vol-4 return was a FALSE POSITIVE —
+found by stride scan); Mizan page prefetch 620 pages (resumable foreground
+chunks — the sandbox reaps background processes). Consolidated pre-fetch
+gate ALL PASS (32 checks) before any fetch; print counts agree everywhere
+— NO quirk gate. The documented fetch-re-segmentation GOTCHA handled
+(drift reverted, only the surah-5 report/plan entries re-merged via
+recover_s5_eshia.py — the template's uncovered-key bug FIXED preemptively
+this session; expected 8-file modified set matched exactly); the Mizan
+surah-5 report entry produced by the targeted driver
+fetch_mizan_s5_targeted.py (substrate 1,173,822 chars — the largest to
+date, zero Mizan page drift); ingest chain (Qummi 1,341 -> 1,459, Majma
+1,084 -> 1,204, Mizan 1,054 -> 1,174, Ayyashi 46, Kenz 438 -> Imami 4,321)
+-> morphology 1,580 -> coverage 1,580/54 -> verify.py G1-G6 PASS -> SFT
+1,428 -> 1,548 (TRAIN_SURAHS +5 registered), flats 1,548/32/364/32 -> QA
+battery re-baselined (1,580/1,548/54) ALL PASS + new surah-5 integrity
+block. DPO/probe deliberately untouched (documented policy).
+
 ## v0.44.0 — An-Nas (114) joins the KB: THE COMPLETE QURAN — 53 surahs / 1,460 verses / KB 8,346 (session 56)
 
 s114 asserts cover all works: 6 verses, 34 units. Tabari/Ibn Kathir/Qurtubi
