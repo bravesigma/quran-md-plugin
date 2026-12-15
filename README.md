@@ -30,6 +30,44 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.42.0 — Al-Ikhlas (112) joins the KB: 51 surahs / 1,449 verses / KB 8,268 (session 54)
+
+s112 asserts cover all works: 4 verses, 24 units. Tabari/Ibn Kathir/Qurtubi
+4/4 each (12 fetches, ZERO new upstream 404s), Qummi 4/4 ZERO honest gaps
+(2 anchored [112:3/112:4 'ns'] + TWO cat2 merged recoveries of 112:1/112:2
+— the TWENTY-FIRST full-Qummi surah; the head keep-FROM mid-page override
+class (the session-32 surah-90 form): the PAREN-MARKER'D Ikhlas head
+'(112) سُورَةُ الْإِخْلَاصِ مَكِّيَّةُ' MID-p.448 char 777 — the needle
+BYTE-IDENTICAL to OVERRIDES[111].cut one line two roles — plus the
+BARE-marker'd Falaq head '113 سُورَةُ الْفَلَقِ مَكِّيَّةٌ' MID-p.449 char
+1107 -> hi=449 + cut keep-TO, TOC plan end 448 under-counts — the s91
+spill class, documented), Majma 4/4 (3 anchored + 1 merged 112:3, vol 10
+pp.854-863, refs surfaced 1/2/4, الإخلاص head opens p.854 print count 4
+AGREES — no cut), Al-Mizan 4/4 (3 anchored + 1 merged 112:4, vol 20
+pp.387-392, HEAD_CUT[112] = '( سورة الإخلاص' — one line two roles with
+END_CUT[111] — and END_CUT[112] '( سورة الفلق' p.392 char 109 MID-PAGE,
+NEXT_OPENER (113,1), AYAH_COUNTS[112] = 4). DOCUMENTED PRINT-COUNT QUIRK
+now on S ITSELF: the Qummi print apparatus counts Al-Ikhlas ITSELF as
+'آيَاتُهَا خَمْسٌ 5' (5 ayat) vs the Tanzil substrate 4 — the classic
+basmala-counted Ikhlas apparatus (session-53 carried the SAME quirk from
+the N side), recorded via the EXTENDED ALLOW_PRINT_COUNT_QUIRK_S gate
+(probe_qummi_generic.py gained the S-side quirk escape);
+print_count_quirk_S in the needle JSON; the ayah count still derives from
+Tanzil FIRST (never the print); Majma and Mizan both count Ikhlas 4 —
+agreeing with the substrate. Ayah count 4 (substrate-derived FIRST, all
+three print heads agree). Consolidated pre-fetch gate ALL PASS (37
+checks) before any fetch; the documented fetch-re-segmentation GOTCHA
+handled (drift reverted, only the surah-112 report/plan entries re-merged
+via recover_s112_eshia.py; the Mizan surah-112 report entry produced by
+the targeted driver fetch_mizan_s112_targeted.py — all six span pages
+already cached from session-53, zero page drift on Mizan; expected 8-file
+modified set matched exactly); ingest chain (Qummi 1,328 -> 1,332, Majma
+1,069 -> 1,073, Mizan 1,041 -> 1,045, Ayyashi 46, Kenz 438 -> Imami 3,934)
+-> morphology 1,449 -> coverage 1,449/51 -> verify.py G1-G6 PASS -> SFT
+1,413 -> 1,417 (TRAIN_SURAHS +112 registered), flats 1,417/32/364/32 ->
+QA battery re-baselined (1,449/1,417/51) ALL PASS + new surah-112
+integrity block. DPO/probe deliberately untouched (documented policy).
+
 ## v0.41.0 — Al-Masad (111) joins the KB: 50 surahs / 1,445 verses / KB 8,244 (session 53)
 
 s111 asserts cover all works: 5 verses, 30 units — the FOURTH consecutive
