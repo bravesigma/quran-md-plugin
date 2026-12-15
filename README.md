@@ -30,6 +30,37 @@ npx quran-md verify 36:5   # Live-verify every stored citation for a verse (exit
 ```
 
 
+## v0.41.0 — Al-Masad (111) joins the KB: 50 surahs / 1,445 verses / KB 8,244 (session 53)
+
+s111 asserts cover all works: 5 verses, 30 units — the FOURTH consecutive
+fully-gapless surah. Tabari/Ibn Kathir/Qurtubi 5/5 each (15 fetches, ZERO
+new upstream 404s), Qummi 5/5 ZERO honest gaps (4 anchored [111:1-111:4
+'ns'] + ONE cat2 merged recovery of 111:5 — the TWENTIETH full-Qummi
+surah; the COMPOSITE head+hi+cut override class: the PAREN-MARKER'D Lahab
+head '(111) سُورَةُ اللَّهَبِ مَكِّيَّةٌ' at CHAR 0 of p.448 PAGE-TOP
+natural start with the head key wired belt-and-suspenders + the Ikhlas
+head '(112)' MID-p.448 char 777 -> hi=448 + cut keep-TO, TOC plan end 447
+under-counts — the s91 spill class, documented), Majma 5/5 (3 anchored +
+2 merged 111:4/111:5, vol 10 pp.850-853, refs surfaced 3/4/5, المسد head
+opens p.850 — no cut), Al-Mizan 5/5 ALL anchored (vol 20 pp.383-387,
+HEAD_CUT '( سورة تبت' — one line two roles with END_CUT[110] — and
+END_CUT '( سورة الإخلاص' p.387 char 172 MID-PAGE, NEXT_OPENER (112,1)).
+UPSTREAM NAMING QUIRK documented: surah-111 carries THREE different print
+titles across the sources (Qummi اللَّهَب / Majma المسد / Mizan تبت) —
+all extracted byte-exactly. NEW PRINT-COUNT QUIRK documented: the Qummi
+print apparatus counts surah-112 Al-Ikhlas as 'آيَاتُهَا خَمْسٌ 5' (5
+ayat) vs the Tanzil substrate 4 — the classic basmala-counted Ikhlas
+apparatus, recorded via the ALLOW_PRINT_COUNT_QUIRK_N=112:5 probe gate
+(print_count_quirk_N in the needle JSON); the ayah count still derives
+from Tanzil FIRST (never the print); Majma and Mizan both count Ikhlas 4
+— agreeing with the substrate. Ayah count 5 (substrate-derived FIRST, all
+three print heads agree). Consolidated pre-fetch gate ALL PASS (34
+checks) before any fetch; the documented fetch-re-segmentation GOTCHA
+handled (drift reverted, only the surah-111 report/plan entries re-merged
+via recover_s111_eshia.py, expected 8-file modified set matched exactly);
+dataset verify.py G1–G6 PASS (1,445 raw files); QA battery re-baselined
+(1,445/1,413/50) ALL PASS with a new surah-111 integrity block.
+
 ## v0.40.0 — An-Nasr (110) joins the KB: 49 surahs / 1,440 verses / KB 8,214 (session 52)
 
 s110 asserts cover all works: 3 verses, 17 units. Tabari/Ibn Kathir/

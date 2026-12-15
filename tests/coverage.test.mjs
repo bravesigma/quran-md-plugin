@@ -1230,6 +1230,47 @@ test("list_coverage reports the dataset's true coverage + honest gaps + provenan
     assert.equal((s110.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 110 (key omitted when gapless)");
     assert.equal(s110.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
     assert.equal(s110.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+    // Session 53 (2026-12-15): Al-Masad (111) joins the KB — 50 surahs /
+    // 1,445 verses / KB 8,244. Ayah count 5 (substrate-derived FIRST, all
+    // three print heads agree: Qummi PAREN-MARKER'D '(111) سُورَةُ اللَّهَبِ
+    // مَكِّيَّةٌ آيَاتُهَا خَمْسٌ (5)' at CHAR 0 of p.448 PAGE-TOP, Majma
+    // '(111) سورة المسد' TOP p.850, Mizan '( سورة تبت' MID-p.383 char 1283
+    // — the needle BYTE-IDENTICAL to END_CUT[110] one line two roles).
+    // UPSTREAM NAMING QUIRK: surah-111 carries THREE different print
+    // titles across the sources — Qummi اللَّهَب / Majma المسد / Mizan
+    // تبت — all extracted byte-exactly. NEW PRINT-COUNT QUIRK documented:
+    // the Qummi print apparatus counts surah-112 Al-Ikhlas as
+    // 'آيَاتُهَا خَمْسٌ 5' (5 ayat) vs the Tanzil substrate 4 — the
+    // classic basmala-counted Ikhlas apparatus, recorded via the
+    // ALLOW_PRINT_COUNT_QUIRK_N=112:5 probe gate (print_count_quirk_N in
+    // the needle JSON); the ayah count still derives from Tanzil FIRST
+    // (never the print); Majma and Mizan both count Ikhlas 4 — agreeing
+    // with the substrate. Qummi 5/5 ZERO honest gaps (4 anchored
+    // [111:1/111:2/111:3/111:4 'ns' fold-tolerant] + ONE cat2 merged
+    // recovery of 111:5 — the TWENTIETH full-Qummi surah; COMPOSITE
+    // head+hi+cut override: the Lahab head at CHAR 0 = natural start with
+    // the head key wired belt-and-suspenders + the Ikhlas head '(112)'
+    // MID-p.448 char 777 -> hi=448 + cut keep-TO, TOC plan end 447
+    // under-counts — the s91 spill class, documented); Majma 5/5 (3
+    // anchored + 2 merged 111:4/111:5); Mizan 5/5 ALL anchored (END_CUT
+    // '( سورة الإخلاص' — the Mizan print counts Ikhlas 4, agreeing with
+    // the substrate); Sunni 5/5 each with ZERO new 404s.
+    assert.ok(surahs.includes("111"), "Al-Masad (111) present after session-53 onboarding");
+    const s111 = payload.surahs["111"];
+    assert.equal(s111.name_en, "Al-Masad");
+    assert.equal(s111.ayahs.length, 5);
+    assert.equal(s111.units_per_work.tafsir_tabari, 5, "tabari 5/5 (ZERO new upstream 404s)");
+    assert.equal(s111.units_per_work.tafsir_ibn_kathir_ar, 5, "ibn kathir 5/5");
+    assert.equal(s111.units_per_work.tafsir_qurtubi, 5, "qurtubi 5/5");
+    assert.equal(s111.units_per_work.tafsir_majma_albayan, 5, "majma 5/5 (3 anchored + 2 merged 111:4/111:5 'short/unmatchable ayah' detection limit, vol 10 pp.850-853, المسد head '(111) سورة المسد' TOP p.850 char 6 — the Majma print titles surah-111 المسد — refs pp.850-853 surfaced 3/4/5, Ikhlas head opens p.854 print count 4 AGREES — no cut)");
+    assert.equal((s111.verses_without_unit.tafsir_majma_albayan || []).length, 0, "majma zero honest gaps on surah 111 (key omitted when gapless)");
+    assert.equal(s111.units_per_work.tafsir_al_qummi, 5, "qummi 5/5 (4 anchored [111:1/111:2/111:3/111:4 'ns' fold-tolerant] + ONE cat2 merged recovery of 111:5 — recover_qummi_merged_s111.py, window bounded by anchored-ayah boundaries inside the single-page pericope, page-fallback variant NOT needed — the TWENTIETH full-Qummi surah, ZERO honest gaps; COMPOSITE head+hi+cut override (the session-50 surah-108 belt-and-suspenders form): the PAREN-MARKER'D Lahab head '(111) سُورَةُ اللَّهَبِ مَكِّيَّةٌ' (print count 5 = Tanzil surah-111) at CHAR 0 of p.448 PAGE-TOP natural start with the head key wired belt-and-suspenders + the Ikhlas head '(112) سُورَةُ الْإِخْلَاصِ مَكِّيَّةُ' MID-p.448 char 777 -> hi=448 + cut keep-TO (TOC plan end 447 under-counts — the s91 spill class, documented); DOCUMENTED PRINT-COUNT QUIRK: the Qummi print apparatus counts surah-112 Al-Ikhlas as 'آيَاتُهَا خَمْسٌ 5' (5 ayat) vs the Tanzil substrate 4 — the classic basmala-counted Ikhlas apparatus, count still derived from Tanzil FIRST, head + cut needles count=1, leak-checks clean)");
+    assert.equal((s111.verses_without_unit.tafsir_al_qummi || []).length, 0, "qummi zero honest gaps on surah 111 (key omitted when gapless)");
+    assert.equal(s111.units_per_work.tafsir_al_mizan, 5, "al-mizan 5/5 (5/5 ALL anchored, zero merged, zero honest gaps, vol 20 pp.383-387, HEAD_CUT[111] = '( سورة تبت' — the تبت head sits MID-p.383 char 1283 with the 110 tail preceding, byte-identical to END_CUT[110] one line two roles — the Mizan print titles surah-111 تبت, the THIRD print title variant after Qummi's اللَّهَب and Majma's المسد, documented; END_CUT[111] = '( سورة الإخلاص' char 172 of p.387 MID-PAGE — print count 4 = Tanzil surah-112, extracted never typed, NEXT_OPENER (112,1))");
+    assert.equal((s111.verses_without_unit.tafsir_al_mizan || []).length, 0, "mizan zero honest gaps on surah 111 (key omitted when gapless)");
+    assert.equal(s111.units_per_work.tafsir_kenz_al_daqaiq, 0, "kenz work-scope gap (1407 print hosts surahs 1-4 only)");
+    assert.equal(s111.units_per_work.tafsir_al_ayyashi, 0, "ayyashi work-scope gap (print covers surahs 1-18 only)");
+
 
 
 
